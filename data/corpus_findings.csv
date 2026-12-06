@@ -1,0 +1,534 @@
+audit,id,title
+helm-2020,TOB-HELM-01,Helm does not warn the user about important file permissions that are too broad
+helm-2020,TOB-HELM-02,The ValidName Kubernetes resource name regex may lead to denial of service
+helm-2020,TOB-HELM-03,Helm's Mac OS build keeps a file descriptor to /etc/.mdns_debug file open if this file exists due to bug in mdns/lookup library
+helm-2020,TOB-HELM-04,Lack of name validation in helm create command allows data to be injected into generated yaml files
+helm-2020,TOB-HELM-05,The helm create command does not overwrite files as stated in its help message
+helm-2020,TOB-HELM-06,The helm create command does not warn that a directory or file already exists
+helm-2020,TOB-HELM-07,Helm executes VCS commands as external programs relying on user configuration
+helm-2020,TOB-HELM-08,Plugins can't be installed from VCS if URL ends with archive extractor's extension
+helm-2020,TOB-HELM-09,Plugin command name is not validated; can duplicate other plugin commands and Helm's top-level commands
+helm-2020,TOB-HELM-10,The helm dependency list command won't print correct dependency status for certain dependency names
+helm-2020,TOB-HELM-11,Path traversal through chart's dependency alias
+helm-2020,TOB-HELM-12,Chart repository index.yaml file allows for duplicate entries
+helm-2020,TOB-HELM-13,Adding helm repository may overwrite another one without warning
+helm-2020,TOB-HELM-14,Directories created via os.MkdirAll are not checked for permissions
+argo-2021,TOB-ARGO-01,Redis is outdated
+argo-2021,TOB-ARGO-02,Redis does not leverage passphrases
+argo-2021,TOB-ARGO-03,Redis does not leverage TLS encryption
+argo-2021,TOB-ARGO-04,Lack of container security options
+argo-2021,TOB-ARGO-05,Rollouts: Unhandled error when reconciling Istio Virtual Service
+argo-2021,TOB-ARGO-06,Unhandled deferred file close operations
+argo-2021,TOB-ARGO-07,MinIO container runs as root
+argo-2021,TOB-ARGO-08,File extension comparisons are case sensitive
+argo-2021,TOB-ARGO-09,Workflows: HTTP used by default for Web UI
+argo-2021,TOB-ARGO-10,Weak TLS version/cipher mode configurations
+argo-2021,TOB-ARGO-11,Workflows: HTTP artifact fetcher will fail on self-signed certificates
+argo-2021,TOB-ARGO-12,Workflows: HTTP artifact fetcher will not use TLS by default
+argo-2021,TOB-ARGO-13,Prometheus metrics endpoints do not use TLS
+argo-2021,TOB-ARGO-14,Workflows: Git artifact fetcher does not validate revision names
+argo-2021,TOB-ARGO-15,Rollouts: Use of strconv.Atoi when a fixed-width integer is desired
+argo-2021,TOB-ARGO-16,The zJWT auth tokens allow for denial of service in Argo CD
+argo-2021,TOB-ARGO-17,Non-cryptographically secure random function documented as CSPRNG
+argo-2021,TOB-ARGO-18,Symlink in a Git repository allows including files outside of the Git repository path on the Argo CD repo server
+argo-2021,TOB-ARGO-19,Providing repository URL in the app creation form clones the repo even if the app is not created
+argo-2021,TOB-ARGO-20,Incorrect logging of command arguments in the RunCommandExt convenience function
+argo-2021,TOB-ARGO-21,An application path may contain path traversal payload that ends up in the application's resulting path
+argo-2021,TOB-ARGO-22,Argo CD CLI suggests that it is possible to create the same application twice
+argo-2021,TOB-ARGO-23,Argo CD file descriptor leak that may lead to exhausting opened file descriptor limit
+argo-2021,TOB-ARGO-24,Argo CD contributing guide suggests adding user to the docker group without explaining its security risks © 2021 Trail of Bits Argo Security Assessment |
+argo-2021,TOB-ARGO-25,Argo CD command line does not warn about too broad permissions of Argo token file
+argo-2021,TOB-ARGO-26,Argo CD website lacks Content Security Policy and uses the X-XSS-Protection: 1 header
+argo-2021,TOB-ARGO-27,Argo Events authentication token generated using weak PRNG
+argo-2021,TOB-ARGO-28,Argo Events NATS streaming service does not use TLS by default
+argo-2021,TOB-ARGO-29,Argo CD may return an incorrect error message for a missing claim in the numField function
+argo-2021,TOB-ARGO-30,Argo CD: the getToken function parses multiple tokens instead of using the first valid one
+argo-2021,TOB-ARGO-31,The WaitPID function is vulnerable to a PID-reuse attack
+argo-2021,TOB-ARGO-32,Argo CD Web UI does not support changing local admin password
+argo-2021,TOB-ARGO-33,Argo CD does not invalidate token for local admin on logout
+argo-2021,TOB-ARGO-34,Argo projects do not provide documentation for release cycle
+argo-2021,TOB-ARGO-35,Packages with security vulnerabilities in Argo-CD and Argo Workflows UI
+curl-2022,TOB-CURL-01,Bad recommendation in libcurl cookie documentation 22 Trail of Bits 3 cURL Security Assessment PUBLIC
+curl-2022,TOB-CURL-02,Libcurl URI parser accepts invalid characters
+curl-2022,TOB-CURL-03,libcurl Alt-Svc parser accepts invalid port numbers
+curl-2022,TOB-CURL-04,Non-constant-time comparison of secrets
+curl-2022,TOB-CURL-05,Tab injection in cookie file
+curl-2022,TOB-CURL-06,Standard output/input/error may not be opened
+curl-2022,TOB-CURL-07,Double free when using HTTP proxy with specific protocols
+curl-2022,TOB-CURL-08,Some flags override previous instances of themselves
+curl-2022,TOB-CURL-09,Cookies are not stripped after redirect
+curl-2022,TOB-CURL-10,Use after free while using parallel option and sequences
+curl-2022,TOB-CURL-11,Unused memory blocks are not freed resulting in memory leaks
+curl-2022,TOB-CURL-12,Referer header is generated in insecure manner
+curl-2022,TOB-CURL-13,Redirect to localhost and local network is possible (Server-side request forgery like)
+curl-2022,TOB-CURL-14,URL parsing from redirect is incorrect when no path separator is provided
+falco-2019,FAL-01-001,Driver: Undetected crash disables Falco monitoring
+falco-2019,FAL-01-002,Falco: Bypassing various rules with different techniques
+falco-2019,FAL-01-003,Falco: HTTP request with incorrect data leads to crashes
+falco-2019,FAL-01-004,Falco: Dependencies pulled via hard-coded HTTP links
+falco-2019,FAL-01-005,Falco: Security flags not enforced by Makefile
+envoy-2018,EP-01-001,HTTP: Lacking Admin-Interface Security allows CSRF and DOS
+envoy-2018,EP-01-002,HTTP: Potential BoF with HeaderStrings and Inline Buffers
+envoy-2018,EP-01-003,HTTP: Potential UaF with HeaderStrings and Ref. Buffers
+envoy-2018,EP-01-004,HTTP: Potential Integer Overflow during Header Encoding
+envoy-2018,EP-01-005,Common: strlcpy does not check for zero-sized Parameters
+envoy-2018,EP-01-006,Redis: User-Controlled Allocation leads to DoS
+envoy-2018,EP-01-007,MongoDB: Stack Exhaustion via unbounded Recursion
+envoy-2018,EP-01-008,MongoDB: Lax Parsing when processing malformed Messages
+notation-2023,ADA-NOT-23-1,Potential endless data attack in `notation ls` Endless data attack
+notation-2023,ADA-NOT-23-2,Max number signatures allowed enables an Endless data attack
+notation-2023,ADA-NOT-23-3,Overwriting global variable
+notation-2023,ADA-NOT-23-4,Insufficient security-relevant documentation
+notation-2023,ADA-NOT-23-5,Cleartext Storage of Sensitive Information in
+notation-2023,ADA-NOT-23-6,Insufficient Verification of Fetched Artifact
+notation-2023,ADA-NOT-23-7,Denial of Service From Resource Exhaustion in Resource exhaustion
+argo-2022,ADA-ARGO-SA-01,ADA-ARGO-SA-01: XSS in Argo CD Chat No
+argo-2022,ADA-ARGO-SA-02,XSS: External URLs for Deployments can include javascript
+argo-2022,ADA-ARGO-SA-03,XSS in Argo Workflows chat url No
+argo-2022,ADA-ARGO-SA-04,XSS in Workflows workflow link No
+argo-2022,ADA-ARGO-SA-05,XSS in Pod Logs link No
+argo-2022,ADA-ARGO-SA-06,XSS in sensor logs link No
+argo-2022,ADA-ARGO-SA-07,XSS in Event Source logs url No
+argo-2022,ADA-ARGO-SA-08,XSS in Pod link url No
+argo-2022,ADA-ARGO-SA-09,XSS through server side rendering Yes
+argo-2022,ADA-ARGO-SA-10,is a good example of why this approach is still insufficient. When it
+argo-2022,ADA-ARGO-SA-11,Insufficient logging when executing a trigger
+argo-2022,ADA-ARGO-SA-12,8 Uses of deprecated API can be used to cause DoS in user-facing
+argo-2022,ADA-ARGO-SA-13,Insecure path traversal in Git Trigger Source can lead to arbitrary file
+argo-2022,ADA-ARGO-SA-14,Insufficient logging if OIDC Provider is created with nil TLS config
+argo-2022,ADA-ARGO-SA-15,Path traversal leading to arbitrary file read with malicious Helm chart
+argo-2022,ADA-ARGO-SA-16,Path traversal leading to reading of out of bounds manifest files
+argo-2022,ADA-ARGO-SA-17,DoS through large manifest files Yes
+argo-2022,ADA-ARGO-SA-18,nil-pointer in 3rd-party library 2 No
+argo-2022,ADA-ARGO-SA-19,DoS through well-crafted Boolean Expression
+argo-2022,ADA-ARGO-SA-20,Unmaintained 3rd-party dependencies No
+argo-2022,ADA-ARGO-SA-21,Unused function parameters Yes
+argo-2022,ADA-ARGO-SA-22,Functions always returning nil Yes
+argo-2022,ADA-ARGO-SA-23,Nil-pointer dereferences in sensor controller
+argo-2022,ADA-ARGO-SA-24,Use of math/rand in production code Yes
+argo-2022,ADA-ARGO-SA-25,Improper use of InsecureSkipVerify Partially
+argo-2022,ADA-ARGO-SA-26,Insecure production use of crypto/ssh.InsecureIgnoreHostKey
+cri-o-2022,ADA-CRIO-22-01,Cluster DOS by way of memory exhaustion
+cri-o-2022,ADA-CRIO-22-02,Temporary exhaustion of disk resources on
+cri-o-2022,ADA-CRIO-22-03,Use of deprecated library io/ioutil
+cri-o-2022,ADA-CRIO-22-04,Timeouts in container creation routines due
+cri-o-2022,ADA-CRIO-22-05,Unhandled errors from deferred file close
+cri-o-2022,ADA-CRIO-22-06,Missing nil-pointer checks in json
+crossplane-2023,ADA-XP-23-1,Denial of service from 3rd-party vulnerability
+crossplane-2023,ADA-XP-23-2,Possible OOM in internal/xpkg
+crossplane-2023,ADA-XP-23-3,"in root cause, attack vector and impact."
+crossplane-2023,ADA-XP-23-4,Possible OOM when reading Xfn command
+crossplane-2023,ADA-XP-23-5,Dockerfiles do not follow best practices
+crossplane-2023,ADA-XP-23-6,Insufficient documentation on security
+crossplane-2023,ADA-XP-23-7,Crossplane's OCI store does not validate for
+crossplane-2023,ADA-XP-23-8,gPRC connection not closed
+crossplane-2023,ADA-XP-23-9,Possible endless data attack in Crossplane's
+crossplane-2023,ADA-XP-23-10,Denial of service from malicious Crossplane
+crossplane-2023,ADA-XP-23-11,Possible image tampering from CVE-2023-38495
+crossplane-2023,ADA-XP-23-12,Possible endless data attack in
+crossplane-2023,ADA-XP-23-13,"in attack vector, impact and root cause but affects the"
+crossplane-2023,ADA-XP-23-14,Possible endless data attack in Crossplane's
+crossplane-2023,ADA-XP-23-15,Possible endless data attack in Crossplane's
+crossplane-2023,ADA-XP-23-16,Denial of service from large image CVE-2023-37900
+knative-2023,ADA-KNATIVE-23-1,Issue in third-party dependency
+knative-2023,ADA-KNATIVE-23-2,3rd-party dependency uses insecure
+knative-2023,ADA-KNATIVE-23-3,Slice bound out of range in 3rd-party
+knative-2023,ADA-KNATIVE-23-4,Two potential slowloris attacks in
+knative-2023,ADA-KNATIVE-23-5,Security Guard exposes profiling
+knative-2023,ADA-KNATIVE-23-6,Two potential slowloris attacks in
+knative-2023,ADA-KNATIVE-23-7,Remote code execution from lack of
+knative-2023,ADA-KNATIVE-23-8,Lack of logging in case image is
+knative-2023,ADA-KNATIVE-23-9,Possible infinity loop over untrusted
+knative-2023,ADA-KNATIVE-23-10,Attacker-controlled pod can cause denial
+knative-2023,ADA-KNATIVE-23-11,Out of bounds read panic in
+knative-2023,ADA-KNATIVE-23-12,Missing SECURITY.md file
+knative-2023,ADA-KNATIVE-23-13,Possible DoS in Security Guard /sync
+knative-2023,ADA-KNATIVE-23-14,Possible DoS in Security Guard /mutate
+knative-2023,ADA-KNATIVE-23-15,Potential slowloris attack in
+knative-2023,ADA-KNATIVE-23-16,Hard-coded insecure protocol used by
+kubeedge-2022,ADA-KE-01,Edge ServiceBus module: DoS by exhausting memory of node with http
+kubeedge-2022,ADA-KE-02,Cloud AdmissionController component: DoS by exhausting memory of node
+kubeedge-2022,ADA-KE-03,Nil-pointer dereferences can crash multiple packages in CloudCore
+kubeedge-2022,ADA-KE-04,Deprecated 3rd party libraries Low Y
+kubeedge-2022,ADA-KE-05,DoS when signing the CSR from CVE-2022-3 Moderate Y
+kubeedge-2022,ADA-KE-06,InsecureSkipVerify: true unsuitable for production
+kubeedge-2022,ADA-KE-7,Use of weak cryptographic primitive Informati Y
+kubeedge-2022,ADA-KE-8,Missing error check for unsafe method Low Y
+kubeedge-2022,ADA-KE-9,CloudCore Router: Large HTTP response can exhaust memory in REST
+kubeedge-2022,ADA-KE-10,Cloud Stream and Edge Stream: DoS from large stream message
+kubeedge-2022,ADA-KE-11,Websocket Client in package Viaduct: DoS from large response message
+kubeedge-2022,ADA-KE-12,Possible type confusions Low Y
+vitess-2023,ADA-VIT-SA23-1,Missing documentation on deploying
+vitess-2023,ADA-VIT-SA23-2,Insecure cryptographic primitives
+vitess-2023,ADA-VIT-SA23-3,SQL injection in sqlutils
+vitess-2023,ADA-VIT-SA23-4,Path traversal in VtctldServers GetBackups
+vitess-2023,ADA-VIT-SA23-5,Users that can create keyspaces can deny
+vitess-2023,ADA-VIT-SA23-6,VTAdmin-web ui is not authenticated by
+vitess-2023,ADA-VIT-SA23-7,Critical 3rd-party dependency is archived
+vitess-2023,ADA-VIT-SA23-8,VTAdmin not protected by a rate limiter
+vitess-2023,ADA-VIT-SA23-9,Profiling endpoints exposed by default
+vitess-2023,ADA-VIT-SA23-10,Unsanitized parameters in html could lead
+vitess-2023,ADA-VIT-SA23-11,Zip bomb in k8stopo
+vitess-2023,ADA-VIT-SA23-12,VTAdmin users that can create shards can
+backstage-2022,CR-22-01,No Expiration Claim for JWT Access Token
+backstage-2022,CR-22-02,Constant Subject Claim for JWT Access Token
+backstage-2022,CR-22-03,Missing Rate Limiting for Backend Components
+backstage-2022,CR-22-04,Unauthenticated DoS Situation Due to Scaﬀolder Event
+backstage-2022,CR-22-05,Information Leakage through Misconfiguration via Tem
+backstage-2022,CR-22-06,Potential Information Leakage through Symlinks in Repos
+backstage-2022,CR-22-08,DoS Situation for catalog-backend Through Processing
+backstage-2022,CR-22-09,Authentication of Unknown Users in Auth-Backend
+backstage-2022,CR-22-10,Account Hijacking Due to Support of Multiple Authen
+backstage-2022,CR-22-11,Execution of Arbitrary Docker Images in Scaﬀolder
+backstage-2022,CR-22-12,Arbitrary Writes to File System of techdocs-backend
+backstage-2022,CR-22-13,DoS Situation Due to multiple Techdoc Builds
+backstage-2022,CR-22-100,Log Injection
+backstage-2022,CR-22-101,Missing Archive Validation Leads to Potential Remote
+backstage-2022,CR-22-102,Copying of Workspace to Arbitrary File System Loca
+backstage-2022,CR-22-103,No Authentication Required for scaﬀolder-backend
+backstage-2022,CR-22-104,Wrong Age Check for Server Certificate
+backstage-2022,CR-22-105,No Check Whether File for Location Spec Exists on
+backstage-2022,CR-22-106,Yarn Installation Instructions Deprecated
+backstage-2022,CR-22-107,nvm Installation Unverified
+backstage-2022,CR-22-108,Use of Privileged Docker User
+backstage-2022,CR-22-109,Docker Best Practices Not Applied
+backstage-2022,CR-22-110,Expired Public Key Cleanup Only on Listing Public
+backstage-2022,CR-22-111,Missing Operational Security Guidelines
+backstage-2022,CR-22-112,Insecure Kubernetes Examples in contrib Folder
+backstage-2022,CR-22-113,Recommended Firewalling of Back-End
+backstage-2022,CR-22-114,Missing/Broken Authentication for Ancestry Endoint
+cilium-2023,ADA-CIL-01,Out of bounds file read in certificate manager GetSecrets()
+cilium-2023,ADA-CIL-02,Missing central documentation on using Cilium securely
+cilium-2023,ADA-CIL-03,Handlers of the Cilium Docker plugin do not limit the size of the http request body before decoding it.
+cilium-2023,ADA-CIL-04,Possible memory exhaustion from CNI template rendering
+cilium-2023,ADA-CIL-05,Possible excessive memory allocation
+cilium-2023,ADA-CIL-06,Race condition in Hubble Relay Peer Manager
+cilium-2023,ADA-CIL-07,Race condition in pkg/policy.Repository.LocalEndpointIdentityRemoved()
+cilium-2023,ADA-CIL-08,Deprecated 3rd-party library
+cilium-2023,ADA-CIL-09,TOCTOU race condition in endpoint file move helper function
+cilium-2023,ADA-CIL-10,Redundant return statements
+cilium-2023,ADA-CIL-11,Redundant imports
+cilium-2023,ADA-CIL-12,Redundant function parameters
+cilium-2023,ADA-CIL-13,TOCTOU race condition in sockops bpftoolLoad
+cilium-2023,ADA-CIL-14,Level of trust for input from cloud providers is too high
+cilium-2023,ADA-CIL-15,BGP configuration file is read entirely into memory
+cilium-2023,ADA-CIL-16,Race condition when starting operator apiserver
+cilium-2023,ADA-CIL-17,Bad code practice: Identical identifier of import and variable
+cilium-2023,ADA-CIL-18,Deadlock from locked mutex
+cilium-2023,ADA-CIL-19,Possible type confusions
+cilium-2023,ADA-CIL-20,Ill-defined contexts
+cilium-2023,ADA-CIL-21,Use of deprecated TLS version
+cilium-2023,ADA-CIL-22,Deprecated function calls
+kyverno-2023,ADA-KYV-01,Denial of service from malicious index manifest
+kyverno-2023,ADA-KYV-02,Denial of service from malicious index manifest
+kyverno-2023,ADA-KYV-03,Denial of service from malicious manifest layer
+kyverno-2023,ADA-KYV-04,Denial of service from malicious signature
+kyverno-2023,ADA-KYV-05,Index out of range panic in third-party dependency
+kyverno-2023,ADA-KYV-06,Missing closing of HTTP response body
+kyverno-2023,ADA-KYV-07,Missing size check when making call to remote services.
+kyverno-2023,ADA-KYV-08,Possible endless data attack from attacker-controlled registry
+kyverno-2023,ADA-KYV-09,Remote user can make Kyverno users consume incorrect image
+cubefs-2024,ADA-CUBEFS-01,Authenticated users can crash the CubeFS servers with maliciously crafted requests
+cubefs-2024,ADA-CUBEFS-02,CubeFS leaks magic secret key when starting Blobstore access service
+cubefs-2024,ADA-CUBEFS-03,CubeFS leaks users key in logs
+cubefs-2024,ADA-CUBEFS-04,Insecure cryptographic primitive used for sensitive data
+cubefs-2024,ADA-CUBEFS-05,Insecure random string generator used for sensitive data
+cubefs-2024,ADA-CUBEFS-06,Lack of security-best-practices documentation
+cubefs-2024,ADA-CUBEFS-07,Possible deadlocks
+cubefs-2024,ADA-CUBEFS-08,Possible nil-dereference from unmarshalling double pointer
+cubefs-2024,ADA-CUBEFS-09,Potential Slowloris attacks
+cubefs-2024,ADA-CUBEFS-10,Releases are not signed
+cubefs-2024,ADA-CUBEFS-11,Security Disclosure Email Does Not Work
+cubefs-2024,ADA-CUBEFS-12,Timing attack can leak user passwords
+falco-2023,MEDIUM-1,Potential buffer overflow due to not null terminated output of readlink in libscap/scap_proc_file_root
+falco-2023,LOW-1,Memory leak on error structure in libMemory Leak scap/engine/bpf/scap_bpf.c:513
+falco-2023,LOW-3,Memory leak on handle structure in libMemory Leak scap/scap.c:146
+falco-2023,LOW-4,Memory leak on pAdapterInfo structure in libscap/windows_hal.c:342
+falco-2023,LOW-5,"Multiple unchecked return value from malNull dereference loc, calloc and realloc"
+falco-2023,LOW-6,"Multiple unchecked return value from loNull dereference caltime, sinsp_threadinfo::get_fd_table and scap_write_proclist_begin that can return Nullptr"
+falco-2023,LOW-7,in libscap/scap.c function scap_open
+falco-2023,LOW-9,Four null terminations of buffers written out of range by one in libscap/scan_fds.c
+falco-2023,INFO-1,Multiple bad handling of realloc return value in libsinsp/filterchecks.cpp
+falco-2023,INFO-2,Missing va_end() after va_copy() in test file sinsp_with_test_input.h
+falco-2023,INFO-3,Returned heap allocated buffer resolved after being deallocated
+falco-2023,INFO-4,Multiple potential Null pointer dereferences in macro HASH_ADD_INT64
+falco-2023,INFO-6,Dangerous construct in a vforked process in libscap/engine/gvisor/runsc.cpp
+falco-2023,INFO-7,with not null terminated output of readlink in debug code in libsinsp/parsers.cpp
+falco-2023,INFO-9,Multiple crashes in the parsing of scap files and event buffer with malformed files
+linkerd-2022,TOB-LNKD-1,Various unhandled errors
+linkerd-2022,TOB-LNKD-2,The use of time.After() in select statements can lead to memory leaks
+linkerd-2022,TOB-LNKD-3,Use of string.Contains instead of string.HasPrefix to check for prefixes
+linkerd-2022,TOB-LNKD-4,Risk of resource exhaustion due to the use of defer inside a loop
+linkerd-2022,TOB-LNKD-5,Lack of maximum request and response body constraint
+linkerd-2022,TOB-LNKD-6,Potential goroutine leak in Kubernetes port-forwarding initialization logic
+linkerd-2022,TOB-LNKD-7,Risk of log injection in TAP service API
+linkerd-2022,TOB-LNKD-8,TLS configuration does not enforce minimum TLS version
+linkerd-2022,TOB-LNKD-9,Nil dereferences in the webhook server
+keda-2023,TOB-KEDA-1,Use of fmt.Sprintf to build host:port string
+keda-2023,TOB-KEDA-2,MongoDB scaler does not encode username and password in connection string
+keda-2023,TOB-KEDA-3,Prometheus metrics server does not support TLS
+keda-2023,TOB-KEDA-4,Return value is dereferenced before error check
+keda-2023,TOB-KEDA-5,Unescaped components in PostgreSQL connection string
+keda-2023,TOB-KEDA-6,Redis scalers set InsecureSkipVerify when TLS is enabled
+keda-2023,TOB-KEDA-8,Prometheus metrics server does not support authentication
+flux-2023,TOB-FLUX-1,SetExpiration does not set the expiration for the given key
+flux-2023,TOB-FLUX-2,Inappropriate string trimming function
+flux-2023,TOB-FLUX-3,Go's default HTTP client uses a shared value that can be modified by other components
+flux-2023,TOB-FLUX-4,Unhandled error value
+flux-2023,TOB-FLUX-5,Potential implicit memory aliasing in for loops
+flux-2023,TOB-FLUX-6,Directories created via os.MkdirAll are not checked for permissions
+flux-2023,TOB-FLUX-7,Directories and files created with overly lenient permissions
+flux-2023,TOB-FLUX-8,No restriction on minimum SSH RSA public key bit size
+flux-2023,TOB-FLUX-9,Flux macOS release binary susceptible to .dylib injection
+flux-2023,TOB-FLUX-10,Path traversal in SecureJoin implementation
+istio-2020,NCC-GOIST2005-001,Default Sidecar Image Not Hardened
+istio-2020,NCC-GOIST2005-002,Pilot Debug Interface Exposes Sensitive Information
+istio-2020,NCC-GOIST2005-003,Default Production Profile Not Sufficiently Hardened
+istio-2020,NCC-GOIST2005-004,Inability To Secure Control Plane Network Communications
+istio-2020,NCC-GOIST2005-005,The Sidecar Does Not Use Apparmor/Seccomp By Default
+istio-2020,NCC-GOIST2005-007,Insecure File Permissions Set
+istio-2020,NCC-GOIST2005-008,Execution of System Commands without Validation
+istio-2020,NCC-GOIST2005-009,Weak Hash Used for Integrity
+istio-2020,NCC-GOIST2005-013,Go Trace Profiling Enabled By Default
+istio-2020,NCC-GOIST2005-014,Istio Client-Side Bypasses
+istio-2020,NCC-GOIST2005-015,Permissive Kubernetes RBAC within a Namespace
+istio-2020,NCC-GOIST2005-016,Lack of Security Related Documentation
+istio-2020,NCC-GOIST2005-017,Lack of VirtualService Gateway Field Validation Enables Request Hijacking
+istio-2020,NCC-GOIST2005-018,Sidecar Envoy Administrative Interface Exposed To Workload Containers
+istio-2020,NCC-GOIST2005-019,DestinationRules Without CA Certificates Field Do Not Validate Certificates
+istio-2020,NCC-GOIST2005-021,Default Injected Init Container Requires Sensitive Capabilities
+istio-2020,NCC-GOIST2005-022,Weak Trust Boundary Between Workload Container and Proxy Sidecar
+istio-2020,NCC-GOIST2005-023,Ingress Gateway Configuration Generation Enables Route Hijacking
+istio-2023,ADA-IST-1,Possible disk exhaustion when extracting archive file
+istio-2023,ADA-IST-2,Arbitrary file write during archive extraction
+istio-2023,ADA-IST-3,File left opened
+istio-2023,ADA-IST-4,Length of new byte slice controlled by potentially untrusted file size
+istio-2023,ADA-IST-5,Possible memory exhaustions in http utilities
+istio-2023,ADA-IST-6,Communication between Istio control plane components skips certificate verification
+istio-2023,ADA-IST-7,Unhandled errors
+istio-2023,ADA-IST-8,Use of deprecated 3rd party library
+istio-2023,ADA-IST-9,TOCTOU race conditions in file utils
+istio-2023,ADA-IST-10,H2c handlers are uncapped
+istio-2023,ADA-IST-11,STS server is susceptible to DoS if debug mode is enabled
+mosquitto-2023,TOB-MOSQ-01,Insufficient default number of PBKDF2 iterations
+mosquitto-2023,TOB-MOSQ-02,Improper implementation of constant-time comparison
+mosquitto-2023,TOB-MOSQ-03,mosquitto_passwd creates world-readable password files
+mosquitto-2023,TOB-MOSQ-04,mosquitto_passwd trusts existing backup files
+mosquitto-2023,TOB-MOSQ-05,Heap buffer overread issue in persist__chunk_client_write_v6
+mosquitto-2023,TOB-MOSQ-06,mosquitto_ctrl dynsec init creates world-readable config
+mosquitto-2023,TOB-MOSQ-07,Race condition in file existence check by mosquitto_ctrl dynsec init
+mosquitto-2023,TOB-MOSQ-08,Use-after-free instances in dynsec_groups__find and dynsec_clients__find
+mosquitto-2023,TOB-MOSQ-09,NULL pointer dereference in dynsec_roles__config_load
+mosquitto-2023,TOB-MOSQ-10,Broker creates world-readable TLS key log files
+mosquitto-2023,TOB-MOSQ-11,Broker trusts existing TLS key log files
+mosquitto-2023,TOB-MOSQ-12,libmosquitto accepts wildcard certificates for public suffixes
+mosquitto-2023,TOB-MOSQ-13,Username characters not validated when taken from client certificate
+mosquitto-2023,TOB-MOSQ-14,Improper parsing of X-Forwarded-For header
+mosquitto-2023,TOB-MOSQ-15,Logger registers with DLT when DLT is not a log destination
+mosquitto-2023,TOB-MOSQ-16,Documentation recommends insecure encryption practices for TLS private key48
+pypi-2023,TOB-PYPI-01,"Unsafe input handling in ""Combine PRs"" workflow"
+pypi-2023,TOB-PYPI-02,Weak signatures used in AWS SNS verification
+pypi-2023,TOB-PYPI-03,Vulnerable dependencies in Cabotage
+pypi-2023,TOB-PYPI-04,Lack of rate limiting on endpoints that send email
+pypi-2023,TOB-PYPI-05,Account status information leak for frozen and disabled accounts
+pypi-2023,TOB-PYPI-06,Potential race conditions in search locking
+pypi-2023,TOB-PYPI-07,Use of multiple distinct URL parsers
+pypi-2023,TOB-PYPI-08,Overly permissive CSP headers on XML views
+pypi-2023,TOB-PYPI-09,Missing Permissions-Policy
+pypi-2023,TOB-PYPI-10,Domain separation in file digests
+pypi-2023,TOB-PYPI-11,Object storage susceptible to TOC/TOU due to temporary files
+pypi-2023,TOB-PYPI-12,HTTP header is silently trusted if token mismatches 42 Trail of Bits 3 Warehouse and Cabotage SecurityAssessment PUBLIC
+pypi-2023,TOB-PYPI-13,Bleach library is deprecated
+pypi-2023,TOB-PYPI-14,Weak hashing in storage backends
+pypi-2023,TOB-PYPI-15,Uncaught exception with crafted README
+pypi-2023,TOB-PYPI-16,ReDoS via zxcvbn-python dependency
+pypi-2023,TOB-PYPI-17,Use of shell=True in subprocesses
+pypi-2023,TOB-PYPI-18,Use of HMAC with SHA1 for GitHub webhook payload validation
+pypi-2023,TOB-PYPI-19,Potential container image manipulation through malicious Procfile
+pypi-2023,TOB-PYPI-20,Repository confusion during image building
+pypi-2023,TOB-PYPI-21,Brittle X.509 certificate rewriting
+pypi-2023,TOB-PYPI-22,Unused dependencies in Cabotage
+pypi-2023,TOB-PYPI-23,Insecure XML processing in XMLRPC server
+pypi-2023,TOB-PYPI-24,Missing resource integrity check of third-party resources
+pypi-2023,TOB-PYPI-25,Brittle secret filtering in logs
+pypi-2023,TOB-PYPI-26,Routes missing access controls
+pypi-2023,TOB-PYPI-27,Denial-of-service risk on tar.gz uploads
+pypi-2023,TOB-PYPI-28,Deployment hook susceptible to race condition due to temporary files
+pypi-2023,TOB-PYPI-29,Unescaped values in LIKE SQL queries
+yolov7-2023,TOB-YOLO-01,Multiple uses of subprocess.check_output with shell=True could allow command injection
+yolov7-2023,TOB-YOLO-02,Models are stored and loaded as pickle files throughout the YOLO codebase
+yolov7-2023,TOB-YOLO-03,Parsing of YAML config file can lead to arbitrary code execution
+yolov7-2023,TOB-YOLO-04,Untrusted pre-trained models can lead to arbitrary code execution
+yolov7-2023,TOB-YOLO-05,Multiple uses of os.system could allow command injection 36 Trail of Bits 3 YOLO Security Assessment PUBLIC
+yolov7-2023,TOB-YOLO-06,Use of unencrypted HTTP protocol
+yolov7-2023,TOB-YOLO-07,Insecure origin check
+yolov7-2023,TOB-YOLO-08,The check_dataset function downloads and unzips files from arbitrary URLs
+yolov7-2023,TOB-YOLO-09,Insufficient input validation in triton inference server could result in uncaught exception at runtime
+yolov7-2023,TOB-YOLO-10,Improper use of TorchScript tracing leads to model differentials
+yolov7-2023,TOB-YOLO-11,Project lacks adequate testing framework
+yolov7-2023,TOB-YOLO-12,Flaw in detect.py will cause runtime exceptions to occur when using a traced
+wasmcloud-2023,TOB-WASMCLOUD-01,Out-of-bounds crash in extract_claims
+wasmcloud-2023,TOB-WASMCLOUD-02,Stack overflow while enumerating containers in blobstore-fs
+wasmcloud-2023,TOB-WASMCLOUD-03,Denial of service in blobstore-s3 using malicious actor
+wasmcloud-2023,TOB-WASMCLOUD-04,Unexpected panic in validate_token
+wasmcloud-2023,TOB-WASMCLOUD-05,Incorrect error message when starting actor from file
+dragonfly2-2023,TOB-DF2-01,Authentication is not enabled for some Manager's endpoints
+dragonfly2-2023,TOB-DF2-02,Server-side request forgery vulnerabilities
+dragonfly2-2023,TOB-DF2-03,Manager makes requests to external endpoints with disabled TLS authentication
+dragonfly2-2023,TOB-DF2-04,Incorrect handling of a task structure's usedTraﬃc field
+dragonfly2-2023,TOB-DF2-05,Directories created via os.MkdirAll are not checked for permissions
+dragonfly2-2023,TOB-DF2-06,Slicing operations with hard-coded indexes and without explicit length validation
+dragonfly2-2023,TOB-DF2-07,Files are closed without error check
+dragonfly2-2023,TOB-DF2-08,Timing attacks against Proxy's basic authentication are possible
+dragonfly2-2023,TOB-DF2-09,Possible panics due to nil pointer dereference when using variables created alongside an error
+dragonfly2-2023,TOB-DF2-10,TrimLeft is used instead of TrimPrefix
+dragonfly2-2023,TOB-DF2-11,Vertex.DeleteInEdges and Vertex.DeleteOutEdges functions are not thread safe
+dragonfly2-2023,TOB-DF2-12,Arbitrary file read and write on a peer machine
+dragonfly2-2023,TOB-DF2-13,Manager generates mTLS certificates for arbitrary IP addresses
+dragonfly2-2023,TOB-DF2-14,gRPC requests are weakly validated
+dragonfly2-2023,TOB-DF2-15,Weak integrity checks for downloaded files
+dragonfly2-2023,TOB-DF2-16,"Invalid error handling, missing return statement"
+dragonfly2-2023,TOB-DF2-17,Tiny file download uses hard coded HTTP protocol
+dragonfly2-2023,TOB-DF2-18,Incorrect log message 54 Trail of Bits 3 DragonFly2 Security Assessment PUBLIC
+dragonfly2-2023,TOB-DF2-19,Usage of architecture-dependent int type
+safetensors-2023,TOB-ST-01,Tensor offsets are not checked against the total size of the tensor data
+safetensors-2023,TOB-ST-02,Tensor size calculations may overflow in Metadata::validate
+safetensors-2023,TOB-ST-03,The safetensors library allows zero-sized tensors
+safetensors-2023,TOB-ST-04,The SliceIterator type does not validate tensor indexers against the tensor shape
+safetensors-2023,TOB-ST-05,Insufficient test coverage against adversarial inputs
+safetensors-2023,TOB-ST-06,Serialization can panic on malformed JSON
+safetensors-2023,TOB-ST-07,Underspecified JSON behavior can lead to parser differentials
+safetensors-2023,TOB-ST-08,PyTorch conversion utility is vulnerable to arbitrary code execution
+safetensors-2023,TOB-ST-09,Python dependencies are not semantically versioned
+safetensors-2023,TOB-ST-10,The safetensors library does not check for exceptional values
+openvpn-2022,TOB-OVPN-1,Broken fuzzing harnesses
+openvpn-2022,TOB-OVPN-2,Certain error paths do not free allocated memory leading to memory leaks
+openvpn-2022,TOB-OVPN-4,Stack buffer out-of-bounds read in command line options parsing
+openvpn-2022,TOB-OVPN-7,Support of weak proxy authentication algorithm
+openvpn-2022,TOB-OVPN-8,Decoding username can silently cause truncated or empty username
+openvpn-2022,TOB-OVPN-11,Lack of TLS support by the HTTP and SOCKS proxy may lead to compromise of a user's proxy authentication credentials
+openvpn-2022,TOB-OVPN-12,Implicit conversions that lose integer precision
+openvpn-2022,TOB-OVPN-13,The OpenVPN build system does not enable compiler security mitigations
+openvpn-2022,TOB-OVPN-14,The ntlm_phase_3 function does not verify if it received the correct length of the challenge data
+openvpn-2022,TOB-OVPN-15,The establish_http_proxy_passthru function proxy-authenticate header check is insufficient
+jetty-2023,TOB-JETTY-2,Cookie parser accepts unmatched quotation marks
+jetty-2023,TOB-JETTY-3,Errant command quoting in CGI servlet
+jetty-2023,TOB-JETTY-4,Symlink-allowed alias checker ignores protected targets list
+jetty-2023,TOB-JETTY-6,WebSocket frame length represented with 32-bit integer
+jetty-2023,TOB-JETTY-7,WebSocket parser does not check for negative payload lengths
+jetty-2023,TOB-JETTY-8,WebSocket parser greedily allocates ByteBuffers for large frames
+jetty-2023,TOB-JETTY-9,Risk of integer overflow in HPACK's NBitInteger.decode
+jetty-2023,TOB-JETTY-10,MetaDataBuilder.checkSize accepts headers of negative lengths
+jetty-2023,TOB-JETTY-12,LiteralNameEntryInstruction incorrectly encodes value length
+jetty-2023,TOB-JETTY-13,FileInitializer does not check for symlinks
+jetty-2023,TOB-JETTY-14,FileInitializer permits downloading files via plaintext HTTP
+jetty-2023,TOB-JETTY-15,NullPointerException thrown by FastCGI parser on invalid frame type
+jetty-2023,TOB-JETTY-17,HttpStreamOverFCGI internally marks all requests as plaintext HTTP
+jetty-2023,TOB-JETTY-20,Use of deprecated AccessController class
+jetty-2023,TOB-JETTY-21,QUIC server writes SSL private key to temporary plaintext file
+jetty-2023,TOB-JETTY-22,Repeated code between HPACK and QPACK
+jetty-2023,TOB-JETTY-23,Various exceptions in HpackDecoder.decode and QpackDecoder.decode
+jetty-2023,TOB-JETTY-24,Incorrect QPACK encoding when multi-byte characters are used
+jetty-2023,TOB-JETTY-25,No limits on maximum capacity in QPACK decoder
+nats-2025,TOB-NATS-01,Ignored error values during file store operations​
+nats-2025,TOB-NATS-02,User and NKeyUser clone() methods can fail to deep copy an empty allowed connection types list​
+nats-2025,TOB-NATS-03,Non–constant time comparison of plaintext passwords​
+nats-2025,TOB-NATS-04,Risk of denial of service when restoring Streams​
+nats-2025,TOB-NATS-05,Inconsistent behavior around \r character in parser​
+nats-2025,TOB-NATS-06,Use of unpinned third-party workflow​
+nats-2025,TOB-NATS-07,Use of non-TLS download in Travis CI configuration file​
+nats-2025,TOB-NATS-08,Missing mutex unlocks before return statements​
+nats-2025,TOB-NATS-09,Windows DLL loading susceptible to DLL hijacking attacks​
+nats-2025,TOB-NATS-10,HTTP servers are vulnerable to Slowloris denial-of-service attacks​
+libvlc-2026,TOB-VLC-01,Weak public key in self-update signature verification​
+libvlc-2026,TOB-VLC-02,Self-update APIs are HTTP-only​
+libvlc-2026,TOB-VLC-03,HTTP-only key lookup in self-update signature verification​
+libvlc-2026,TOB-VLC-04,Weak and attacker-controlled hash functions in self-update signature verification​
+libvlc-2026,TOB-VLC-05,Public key parameter malleability during self-updates​
+libvlc-2026,TOB-VLC-06,HTTP-only downloads during tool and contrib bootstrapping​
+libvlc-2026,TOB-VLC-07,Docker images are specified by tag instead of by digest​
+libvlc-2026,TOB-VLC-08,CI build might not be using the latest contribs prebuilt for MacOS​
+libvlc-2026,TOB-VLC-09,Insecure use of Docker CLI when authenticating to VideoLAN's container registry​
+libvlc-2026,TOB-VLC-10,Build dependency is downloaded from an out-of-date repository URL​
+libvlc-2026,TOB-VLC-11,Weak CSPRNG implementation on POSIX hosts​
+libvlc-2026,TOB-VLC-12,Weak CSPRNG implementation on OS/2 hosts​
+libvlc-2026,TOB-VLC-13,Weak public key in use of Sparkle framework on macOS​
+libvlc-2026,TOB-VLC-14,Outdated cryptographic dependencies​
+libvlc-2026,TOB-VLC-15,Weak cryptography in sftp module​
+libvlc-2026,TOB-VLC-16,File-based keystore uses default file mode​
+libvlc-2026,TOB-VLC-17,Weak TLS defaults in GnuTLS module​
+libvlc-2026,TOB-VLC-18,GnuTLS module susceptible to Logjam​
+libvlc-2026,TOB-VLC-19,Undocumented proxy server used for AcoustID lookups​
+libvlc-2026,TOB-VLC-20,VLC mirrors use plaintext rsync​
+libvlc-2026,TOB-VLC-21,Undefined behavior for specific Musicbrainz API responses​
+libvlc-2026,TOB-VLC-22,Address disclosure in ddummy decoder​
+libvlc-2026,TOB-VLC-23,Pervasive address disclosure in logging components​
+libvlc-2026,TOB-VLC-24,Undefined behavior in SAT>IP port parsing​
+backstage-2024,CR-24-01,Possible Account Hijacking Via OAuth When Using Built
+backstage-2024,CR-24-02,Server-Side Prototype Pollution via Filters Request Pa
+backstage-2024,CR-24-03,Circumvention of XSS Protection
+backstage-2024,CR-24-04,Directory Traversal in TechDocs
+backstage-2024,CR-24-100,Assessing CSRF Risks in GraphQL Content Type Han
+backstage-2024,CR-24-101,Path Disclosure
+backstage-2024,CR-24-102,Vulnerable Node.js Modules
+backstage-2024,CR-24-103,Express Responses without Explicit Content-Type
+backstage-2024,CR-24-104,Local File Path Resolution
+backstage-2024,CR-24-105,Lowercasing Emails in AWS Auth
+backstage-2024,CR-24-106,Dependency Conflicts during Backstage TechDocs Plu
+notation-2025,MEDIUM-5,Revocation in certificate chain unchecked while signing verification
+notation-2025,LOW-11,Non-portable way of creating temporary files for CRL's CRL cache
+notation-2025,INFO-4,Abort TSP HTTP Request Response Validation if invalid Time-stamping signature
+notation-2025,INFO-6,Non-compliant to the RFC for verification of signed Time-stamping attributes
+notation-2025,INFO-7,Abort Counter-signature verification if invalid signature with stamping
+notation-2025,INFO-8,Shallow Verification of TSA trust store certificates fication
+notation-2025,INFO-9,No proper error handling when OCSP or CRL are not Revocation staavailable
+notation-2025,INFO-10,Non-compliant use of HTTP Status Code
+linkerd-2024,LNK-01-001,Enhanced Security Against MitM via TLS MinVersion
+linkerd-2024,LNK-01-002,Possible DYLIB Injection on MacOS Client
+linkerd-2024,LNK-01-003,Possible RCE via clear-text HTTP Instructions in Script
+linkerd-2024,LNK-01-004,Possible WebSocket Hijacking via missing Validation
+linkerd-2024,LNK-01-005,Possible MitM via Insecure gRPC without TLS
+linkerd-2024,LNK-01-006,Multiple Vulnerabilities Found in Docker Images
+linkerd-2024,LNK-01-007,Multiple Vulnerable Dependencies
+pypi-2026,TOB-PYPI26-1,OIDC JTI anti-replay lock expires before JWT leeway window closes
+pypi-2026,TOB-PYPI26-2,OIDC token minting is vulnerable to a TOCTOU race in JTI anti-replay
+pypi-2026,TOB-PYPI26-3,Verification badge bypass on the home page and download URLs
+pypi-2026,TOB-PYPI26-4,Project-level token deletion audit events silently dropped due to data structure mismatch
+pypi-2026,TOB-PYPI26-5,Password reset leaks privileged account status
+pypi-2026,TOB-PYPI26-6,IP ban bypass via macaroon API token authentication
+pypi-2026,TOB-PYPI26-7,Moderators can modify organization applications due to a missing write permission check
+pypi-2026,TOB-PYPI26-8,Organization members can invite new owners due to a missing manage permission check
+pypi-2026,TOB-PYPI26-9,TOTP replay prevention bypass via space normalization mismatch between validation and storage
+pypi-2026,TOB-PYPI26-10,Wheel METADATA is served to installers without validation against upload metadata
+pypi-2026,TOB-PYPI26-11,IDOR in API token deletion allows any authenticated user to delete other users' macaroons
+pypi-2026,TOB-PYPI26-12,GitHub OIDC publisher lookup lacks issuer URL isolation for custom GHES issuers
+pypi-2026,TOB-PYPI26-13,Organization-scoped project associations persist after project transfer or removal
+pypi-2026,TOB-PYPI26-14,Admin flag changes lack audit logging
+kubeflow-2026,ADA-KUBEFL-01,Server-Side Request Forgery (SSRF) in Kubeflow Pipelines CreatePipelineV1 API
+kubeflow-2026,ADA-KUBEFL-02,Component Kserve HTTPSProvider
+kubeflow-2026,ADA-KUBEFL-03,Path Traversal in KServe GCS Downloader
+kubeflow-2026,ADA-KUBEFL-04,Kubeflow Pipelines: MinioObjectStore.GetFile – Reliability and Security Issues
+kubeflow-2026,ADA-KUBEFL-05,Katib uses weak image reference validation
+kubeflow-2026,ADA-KUBEFL-06,Possible DoS from malicious tar archive
+kubeflow-2026,ADA-KUBEFL-07,Pipelines v2 component launcher users vulnerable to path traversal from malicious Object name
+kubeflow-2026,ADA-KUBEFL-08,Resources missing network policies
+kubeflow-2026,ADA-KUBEFL-09,Command injection can lead to RCE in Pipelines's CI
+kubeflow-2026,ADA-KUBEFL-10,Attacker can leak GitHub secret leading to repository takeover
+kubeflow-2026,ADA-KUBEFL-11,Private key included in source code by default
+kubeflow-2026,ADA-KUBEFL-12,was found with the help of Gosec. We recommend adding the Gosec GitHub workflow to the Kubeflow
+kubeflow-2026,ADA-KUBEFL-13,Code intends to authenticate but does not do so
+kubeflow-2026,ADA-KUBEFL-14,Stack-overflow bugs in 3rd-party dependency
+sigstore-rust-2026,TOB-SIGSTORE-1,Duplicate getters for transparency key information
+sigstore-rust-2026,TOB-SIGSTORE-2,Verification is unsafe with skip_tlog
+sigstore-rust-2026,TOB-SIGSTORE-3,Verifier uses Rekor integratedTime before SET verification
+sigstore-rust-2026,TOB-SIGSTORE-4,Verifier only checks certificate against earliest timestamp in bundle
+sigstore-rust-2026,TOB-SIGSTORE-5,Trust root validity period checks are incorrect
+sigstore-rust-2026,TOB-SIGSTORE-6,Inconsistent API surface for signature verification
+sigstore-rust-2026,TOB-SIGSTORE-7,Default verifier configuration accepts future Rekor integrated time
+sigstore-rust-2026,TOB-SIGSTORE-8,Raw artifact signing performs potentially blocking actions in async context
+sigstore-rust-2026,TOB-SIGSTORE-9,DSSE timestamps can authenticate a different signature than payload verification
+sigstore-rust-2026,TOB-SIGSTORE-10,Offline TUF mode trusts mutable cached targets without authentication
+sigstore-rust-2026,TOB-SIGSTORE-11,TSA timestamps can borrow an unrelated authority's validity interval
+sigstore-rust-2026,TOB-SIGSTORE-12,Verifier expects proposed in-toto entries instead of canonical log entries
+sigstore-rust-2026,TOB-SIGSTORE-13,Delegation wildcards can match path separators
+sigstore-rust-2026,TOB-SIGSTORE-14,Cached delegated roles can bypass a delegator's authority

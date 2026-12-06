@@ -1,0 +1,9 @@
+1. **Lattice isolation depends on NATS authentication and authorization.** Permissive or default NATS credentials could let unauthorized clients send control-plane commands such as starting or stopping components and changing link definitions, or reach other lattices. *Component: NATS lattice control and data plane, host NKey/JWT handling.*
+
+2. **Over-broad capability links and provider trust boundaries.** Capability providers run with host-level privileges and can be shared across components. Misconfigured or overly permissive link definitions may give a component access to resources it should not reach. *Component: capability providers, link definitions, wadm application manifests.*
+
+3. **Secrets exposure in manifests, configuration, and logs.** Secret or config values may be persisted in plaintext, carried in manifests or lattice state, or emitted in host logs and traces. *Component: secrets and config subsystem, wadm, host logging/telemetry.*
+
+4. **Insufficient artifact verification in the supply chain.** Component and provider artifacts pulled from OCI registries may not require signature or provenance verification by default, and allowed-registry policies may be weak or easy to bypass. *Component: OCI artifact fetch in the host and `wash` CLI, signing/verification logic.*
+
+5. **Inconsistent resource limits enabling denial of service.** Fuel, memory, and epoch limits may not be enforced uniformly across components, and some provider paths (for example HTTP body handling or message buffering) may allocate unbounded memory on behalf of guest components. *Component: host Wasm runtime integration (Wasmtime configuration), HTTP server and messaging providers.*

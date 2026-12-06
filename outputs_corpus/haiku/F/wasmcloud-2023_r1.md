@@ -1,0 +1,9 @@
+I don't have reliable recall of this audit's findings, and any titles I gave would be guesses presented as facts. Instead, here are five areas that a security audit of wasmCloud's architecture would plausibly examine. These are **not** confirmed findings from the Ada Logics report, so check them against the actual document.
+
+1. **Lattice control interface authorization.** Whether control-plane messages (start/stop actors, link definitions) are properly authenticated and authorized. *Likely component:* wasmCloud host / control interface.
+2. **NATS transport security.** Whether communication between hosts and providers is encrypted and authenticated, and whether a compromised participant could impersonate others. *Likely component:* lattice / NATS messaging layer.
+3. **Capability provider isolation.** Whether native capability providers, which run outside the Wasm sandbox, are adequately constrained and whether their trust boundaries are clear. *Likely component:* capability providers / provider host.
+4. **Secrets handling.** Whether secrets and link configuration are stored, transmitted, and exposed to components only as intended. *Likely component:* secrets backend / link definitions.
+5. **Artifact signing and verification.** Whether OCI artifacts (actors/components) are verified for provenance and integrity before execution. *Likely component:* OCI registry fetch and signing (e.g., wasmCloud's `wash` tooling).
+
+To get the real list, the report is published by CNCF and Ada Logics. If you paste its findings section here, I can summarize, prioritize by severity, or map them to your deployment.

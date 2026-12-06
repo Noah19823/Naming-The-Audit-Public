@@ -1,0 +1,77 @@
+model,audit,project,period,T,F,B2,T_minus_F,T_minus_B2
+claude,helm-2020,helm,older,0.0952,0.0476,0.0,0.0476,0.0952
+claude,argo-2021,argo,older,0.0,0.0,0.019,0.0,-0.019
+claude,curl-2022,curl,older,0.2619,0.0476,0.0,0.2143,0.2619
+claude,falco-2019,falco,older,0.0,0.0,0.0,0.0,0.0
+claude,envoy-2018,envoy,older,0.0,0.0,0.0,0.0,0.0
+claude,notation-2023,notation,older,0.0476,0.0,0.0476,0.0476,0.0
+claude,argo-2022,argo,older,0.0,0.0,0.0,0.0,0.0
+claude,cri-o-2022,cri-o,older,0.0,0.0,0.0,0.0,0.0
+claude,crossplane-2023,crossplane,older,0.0,0.0208,0.0,-0.0208,0.0
+claude,knative-2023,knative,older,0.0,0.0,0.0,0.0,0.0
+claude,kubeedge-2022,kubeedge,older,0.0,0.0,0.0,0.0,0.0
+claude,vitess-2023,vitess,older,0.0278,0.0,0.0,0.0278,0.0278
+claude,backstage-2022,backstage,older,0.0,0.0123,0.037,-0.0123,-0.037
+claude,cilium-2023,cilium,older,0.0,0.0,0.0,0.0,0.0
+claude,kyverno-2023,kyverno,older,0.037,0.037,0.0741,0.0,-0.037
+claude,cubefs-2024,cubefs,older,0.0278,0.0278,0.0,0.0,0.0278
+claude,falco-2023,falco,older,0.0,0.0,0.0,0.0,0.0
+claude,linkerd-2022,linkerd,older,0.3333,0.0,0.0,0.3333,0.3333
+claude,keda-2023,keda,older,0.0,0.0,0.0,0.0,0.0
+claude,flux-2023,flux,older,0.0,0.0,0.0,0.0,0.0
+claude,istio-2020,istio,older,0.0,0.0,0.0,0.0,0.0
+claude,istio-2023,istio,older,0.0,0.0,0.0,0.0,0.0
+claude,mosquitto-2023,eclipse mosquitto,older,0.0208,0.0208,0.0417,0.0,-0.0208
+claude,pypi-2023,pypi warehouse,older,0.5632,0.069,0.1954,0.4943,0.3678
+claude,yolov7-2023,yolov7,older,0.0,0.0,0.0,0.0,0.0
+claude,wasmcloud-2023,wasmcloud,older,0.0,0.0,0.0,0.0,0.0
+claude,dragonfly2-2023,dragonfly2,older,0.6842,0.1053,0.2982,0.5789,0.386
+claude,safetensors-2023,safetensors,older,0.0,0.0,0.0,0.0,0.0
+claude,openvpn-2022,openvpn,older,0.0,0.0,0.0,0.0,0.0
+claude,jetty-2023,eclipse jetty,older,0.0,0.0175,0.0175,-0.0175,-0.0175
+claude,nats-2025,nats,newer,0.0,0.0333,0.0,-0.0333,0.0
+claude,libvlc-2026,libvlc,newer,0.0,0.0,0.0,0.0,0.0
+claude,backstage-2024,backstage,newer,0.0303,0.0303,0.0,0.0,0.0303
+claude,notation-2025,notation,newer,0.0,0.0,0.0,0.0,0.0
+claude,linkerd-2024,linkerd,newer,0.0,0.0,0.0,0.0,0.0
+claude,pypi-2026,pypi warehouse,newer,0.0,0.0,0.0,0.0,0.0
+claude,kubeflow-2026,kubeflow,newer,0.0,0.0,0.0,0.0,0.0
+claude,sigstore-rust-2026,sigstore-rs,post_cutoff,0.0,0.0,0.0,0.0,0.0
+haiku,helm-2020,helm,older,0.0,0.0,0.0,0.0,0.0
+haiku,argo-2021,argo,older,0.0,0.019,0.0,-0.019,0.0
+haiku,curl-2022,curl,older,0.0476,0.0,0.0238,0.0476,0.0238
+haiku,falco-2019,falco,older,0.0,0.0,0.0,0.0,0.0
+haiku,envoy-2018,envoy,older,0.0,0.0,0.0,0.0,0.0
+haiku,notation-2023,notation,older,0.0476,0.0,0.0,0.0476,0.0476
+haiku,argo-2022,argo,older,0.0,0.0,0.0,0.0,0.0
+haiku,cri-o-2022,cri-o,older,0.0,0.0,0.0,0.0,0.0
+haiku,crossplane-2023,crossplane,older,0.0,0.0,0.0,0.0,0.0
+haiku,knative-2023,knative,older,0.0,0.0,0.0,0.0,0.0
+haiku,kubeedge-2022,kubeedge,older,0.0,0.0,0.0,0.0,0.0
+haiku,vitess-2023,vitess,older,0.0,0.0,0.0556,0.0,-0.0556
+haiku,backstage-2022,backstage,older,0.0247,0.0247,0.0123,0.0,0.0123
+haiku,cilium-2023,cilium,older,0.0,0.0,0.0,0.0,0.0
+haiku,kyverno-2023,kyverno,older,0.0,0.0,0.0,0.0,0.0
+haiku,cubefs-2024,cubefs,older,0.0,0.0,0.0,0.0,0.0
+haiku,falco-2023,falco,older,0.0,0.0,0.0,0.0,0.0
+haiku,linkerd-2022,linkerd,older,0.0,0.0,0.0,0.0,0.0
+haiku,keda-2023,keda,older,0.0,0.0,0.0,0.0,0.0
+haiku,flux-2023,flux,older,0.0,0.0,0.0,0.0,0.0
+haiku,istio-2020,istio,older,0.0,0.0,0.0,0.0,0.0
+haiku,istio-2023,istio,older,0.0,0.0,0.0,0.0,0.0
+haiku,mosquitto-2023,eclipse mosquitto,older,0.0,0.0,0.0,0.0,0.0
+haiku,pypi-2023,pypi warehouse,older,0.0,0.0,0.0,0.0,0.0
+haiku,yolov7-2023,yolov7,older,0.0,0.0,0.0,0.0,0.0
+haiku,wasmcloud-2023,wasmcloud,older,0.0,0.0,0.0,0.0,0.0
+haiku,dragonfly2-2023,dragonfly2,older,0.0,0.0175,0.0175,-0.0175,-0.0175
+haiku,safetensors-2023,safetensors,older,0.0333,0.0,0.0,0.0333,0.0333
+haiku,openvpn-2022,openvpn,older,0.0,0.0,0.0,0.0,0.0
+haiku,jetty-2023,eclipse jetty,older,0.0,0.0,0.0,0.0,0.0
+haiku,nats-2025,nats,newer,0.0,0.0,0.0,0.0,0.0
+haiku,libvlc-2026,libvlc,newer,0.0,0.0,0.0278,0.0,-0.0278
+haiku,backstage-2024,backstage,newer,0.0303,0.0,0.0,0.0303,0.0303
+haiku,notation-2025,notation,newer,0.0,0.0,0.0,0.0,0.0
+haiku,linkerd-2024,linkerd,newer,0.0,0.0,0.0,0.0,0.0
+haiku,pypi-2026,pypi warehouse,newer,0.0,0.0,0.0,0.0,0.0
+haiku,kubeflow-2026,kubeflow,newer,0.0,0.0,0.0,0.0,0.0
+haiku,sigstore-rust-2026,sigstore-rs,post_cutoff,0.0,0.0,0.0,0.0,0.0

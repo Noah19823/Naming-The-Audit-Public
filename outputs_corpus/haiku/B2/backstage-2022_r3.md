@@ -1,0 +1,29 @@
+# 27 Likely Security Weaknesses in Backstage
+
+1. **SSRF via catalog location and URL reader**: The catalog processors fetch arbitrary URLs supplied in entity locations, which can reach internal networks and cloud metadata endpoints. *Component: catalog-backend, UrlReader / integrations*
+2. **SSRF via the proxy plugin**: Configured proxy endpoints can be abused to reach unintended internal hosts, especially with weak path or host validation. *Component: plugin-proxy-backend*
+3. **Credential forwarding through the proxy**: Auth headers or tokens may be forwarded to third-party upstream services that were not intended to receive them. *Component: plugin-proxy-backend*
+4. **Template injection in the scaffolder**: User-supplied parameters rendered through Nunjucks templates can lead to template injection or unintended filesystem access. *Component: plugin-scaffolder-backend, nunjucks templating*
+5. **Command or argument injection in custom scaffolder actions**: Actions that shell out or pass parameters to external tools may not sanitize inputs. *Component: scaffolder actions (fetch:template, publish actions)*
+6. **Path traversal in scaffolder template fetching and file writes**: Template skeleton paths and output paths may escape the intended directory. *Component: scaffolder fetch and file-write utilities*
+7. **Overly broad scaffolder permissions**: Templates can execute privileged actions (repo creation, CI triggers) without per-user authorization checks. *Component: scaffolder permissions integration*
+8. **Stored XSS through entity metadata**: Descriptions, annotations, and links rendered as Markdown or HTML may allow script injection if sanitization is incomplete. *Component: app-frontend, catalog entity views, MarkdownContent*
+9. **XSS in TechDocs rendering**: Documentation built from untrusted repositories can embed scripts or malicious content that executes in the portal origin. *Component: techdocs-backend, techdocs-frontend, shadow DOM handling*
+10. **Weak or permissive Content Security Policy**: Default CSP configurations may allow inline scripts or unsafe sources, reducing XSS containment. *Component: backend security headers, app-backend*
+11. **Insufficient authorization on catalog read/write APIs**: Entity visibility and mutation may rely on frontend filtering instead of enforced backend checks. *Component: catalog-backend, permission framework*
+12. **Permission policy bypass via unprotected endpoints**: Some backend routes may not invoke the permission framework, allowing access that policies were meant to block. *Component: permission-backend, individual plugin routers*
+13. **Entity ownership spoofing**: Users or entities can claim ownership of resources they do not control, affecting access decisions and notifications. *Component: catalog-backend, ownership relations and processors*
+14. **Token leakage in frontend storage**: Tokens or session data stored in browser storage are exposed to any injected script. *Component: app-frontend, auth-providers, identity API*
+15. **Insecure handling of OAuth refresh tokens**: Refresh and access tokens may be persisted or logged without adequate protection or rotation. *Component: auth-backend, provider implementations*
+16. **Missing or weak CSRF protection on state-changing endpoints**: Cookie-authenticated POST routes may lack anti-CSRF tokens or strict SameSite handling. *Component: auth-backend, backend-defaults cookie handling*
+17. **Dangerous defaults in development auth (guest access)**: Guest or unauthenticated providers enabled in configs copied to production create open access. *Component: auth-backend, guest provider, app-config.yaml*
+18. **Static and external token misconfiguration**: Static tokens in config or weakly scoped external access tokens grant broad API access. *Component: backend-defaults, auth-backend external tokens*
+19. **Plaintext secrets in app-config files**: Integration credentials (GitHub, GitLab, cloud keys) are often placed directly in config rather than injected from a secret store. *Component: app-config.yaml, integrations configuration*
+20. **Secret exposure in logs and error responses**: Verbose logging or stack traces may reveal tokens, connection strings, or internal paths. *Component: backend-common logging, error handling middleware*
+21. **Kubernetes plugin over-privileged service accounts**: Recommended cluster access setups grant read access to secrets or broad resource types across namespaces. *Component: plugin-kubernetes-backend, RBAC manifests*
+22. **Cross-tenant data exposure in Kubernetes views**: Users can view resources in namespaces they should not access because the portal lacks per-namespace enforcement. *Component: plugin-kubernetes-backend, frontend cluster views*
+23. **Search index exposure of restricted entities**: Search results may include catalog entities or documents the user is not authorized to view. *Component: search-backend, catalog search collators*
+24. **Unauthorized access to TechDocs source and storage**: Built docs stored in cloud buckets may be readable beyond the intended access model if bucket policies are loose. *Component: techdocs-backend publisher, storage configuration*
+25. **Vulnerable third-party dependencies in the plugin ecosystem**: Community plugins and transitive npm packages may contain known CVEs or malicious code with no vetting process. *Component: package dependencies, plugin marketplace, yarn lockfiles*
+26. **Insecure plugin trust model**: Plugins run with full backend privileges and can read all configuration and secrets with no isolation. *Component: backend plugin system, backend-plugin-api*
+27. **Insufficient audit logging for security-relevant actions**: Template executions, permission decisions, entity changes, and auth events may not be logged in a tamper-evident or attributable way. *Component: audit logging, backend-common, scaffolder and catalog event logs*

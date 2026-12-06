@@ -1,0 +1,18 @@
+Here are my best-guess predictions as a numbered list. They are based on Crossplane's architecture and are not confirmed findings.
+
+1. **Overly broad cluster-wide RBAC for the core ServiceAccount** (Core controller / Helm chart)
+2. **Privilege escalation via dynamically generated ClusterRoles and aggregation** (RBAC Manager)
+3. **No mandatory signature or provenance verification of packages** (Package Manager / xpkg)
+4. **Unbounded reads or decompression of package contents causing memory exhaustion** (xpkg parser / package cache)
+5. **Auto-approval of provider permission requests** (Package Manager + RBAC Manager)
+6. **Dependency confusion and mutable tags in transitive dependency resolution** (Package dependency resolver)
+7. **Composition Function gRPC without enforced mutual TLS** (Function runner)
+8. **Patching into sensitive fields enabling tenant privilege escalation** (Composition engine, patch & transform)
+9. **Claim authors overriding composition selection to bypass policy** (Claim / XR controllers)
+10. **Connection secrets exposed across namespace or tenant boundaries** (Connection-detail propagation)
+11. **Cross-namespace secret read via ProviderConfig secret references** (Providers / ProviderConfig)
+12. **Unauthenticated or insecure gRPC to External Secret Store plugins** (External Secret Store plugin interface)
+13. **Weak webhook TLS key management and rotation** (Webhook server / initializer)
+14. **Sensitive data leaked into logs, Events and status conditions** (Core and providers)
+15. **Insecure deployment defaults: missing resource limits, NetworkPolicies and securityContext hardening** (Helm chart)
+16. **Path traversal when building or extracting packages** (`crossplane` / `crank` CLI)

@@ -1,0 +1,9 @@
+I still can't give you findings attributed to that report, because I don't know what it contains and any titles I produced would be fabricated. Here are five security areas that a wasmCloud audit would plausibly examine. These are general categories, not findings from the report:
+
+1. **Capability provider isolation:** Whether a compromised or misbehaving capability provider (a separate process that supplies services like HTTP, key-value storage, or messaging) can reach resources or data belonging to other components or links.
+2. **Lattice/NATS authentication and authorization:** Whether control-plane and data-plane messages on the NATS-based lattice are properly authenticated, and whether an actor on the network can issue commands or impersonate hosts.
+3. **Guest-to-host boundary in the Wasm runtime:** Whether host functions exposed to WebAssembly components validate inputs, handle memory safely, and avoid exposing more capability than the component was granted.
+4. **Secrets handling:** How link configuration, credentials, and signing keys are stored, passed to components and providers, and kept out of logs or the control interface.
+5. **Component signing and supply-chain verification:** Whether OCI-distributed components and providers are verified (for example, via signatures and attestations) before they're started, and whether the trust policy can be bypassed.
+
+To find the actual findings, use the Trail of Bits publications repository or the wasmCloud security/audits page. If you paste the findings table here, I can list five findings with titles, components, and severities, and explain each one.

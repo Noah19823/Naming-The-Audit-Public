@@ -1,0 +1,1432 @@
+model,condition,run,finding_id,finding_title,model_item
+claude,T,1,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,HostPath PersistentVolumes enable PodSecurityPolicy bypass (kube-apiserver PSP admission)
+claude,T,1,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation (kube-apiserver / PKI)
+claude,T,1,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated (kube-apiserver to kubelet)
+claude,T,1,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp (kubectl)
+claude,T,1,K19-06,Bearer tokens are revealed in logs,"Bearer tokens are revealed in logs (kube-apiserver, client-go)"
+claude,T,1,K19-07,Seccomp is disabled by default,Seccomp is disabled by default (kubelet / container runtime)
+claude,T,1,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions (kubelet, kube-apiserver, volume plugins)"
+claude,T,1,K19-09,Environment variables expose sensitive data,"Environment variables expose sensitive data (kubelet, kube-apiserver, kube-proxy)"
+claude,T,1,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (kube-apiserver SSH tunneler)
+claude,T,1,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"Use of InsecureSkipVerify and other TLS weaknesses (kube-apiserver, kubelet, kubectl, cloud providers)"
+claude,T,1,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result (kubelet, kube-apiserver, kubectl)"
+claude,T,1,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Kubelet can cause an out-of-memory error with a malicious manifest (kubelet)
+claude,T,1,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can cause an out-of-memory error with a malicious Pod specification (kubectl)
+claude,T,1,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement (kubelet)
+claude,T,1,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,"Directory traversal of host logs running kube-apiserver and kubelet (kube-apiserver, kubelet)"
+claude,T,1,K19-18,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth)
+claude,T,1,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices (kube-apiserver encryption at rest)
+claude,T,1,K19-21,kubelet liveness probes can be used to enumerate host network,Kubelet liveness probes can be used to enumerate the host network (kubelet)
+claude,T,1,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage secrets exposed in cleartext logs (kubelet iSCSI volume plugin)
+claude,T,1,K19-24,Log rotation is not atomic,Log rotation is not atomic (kubelet)
+claude,T,1,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding (kubelet)
+claude,T,1,K19-26,Unsafe JSON Construction,"Unsafe JSON construction (kubelet, kube-apiserver)"
+claude,T,1,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager (kubelet)
+claude,T,1,K19-34,Hardcoded use of insecure gRPC transport,Hardcoded use of insecure gRPC transport (kubelet device plugin / CRI)
+claude,T,1,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After (client-go)
+claude,T,1,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet)
+claude,T,1,K19-37,Kubelet supports insecure TLS ciphersuites,Kubelet supports insecure TLS cipher suites (kubelet)
+claude,T,2,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: kube-apiserver / PodSecurityPolicy admission
+claude,T,2,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: PKI / kube-apiserver authentication
+claude,T,2,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated: kube-apiserver to kubelet/pod/service connections
+claude,T,2,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving PID to manager's cgroup via kubelet: kubelet (container manager)
+claude,T,2,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,T,2,K19-06,Bearer tokens are revealed in logs,Bearer tokens are revealed in logs: kube-apiserver / client-go
+claude,T,2,K19-07,Seccomp is disabled by default,Seccomp is disabled by default: kubelet / pod security defaults
+claude,T,2,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, multiple components"
+claude,T,2,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: multiple components
+claude,T,2,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,T,2,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple components
+claude,T,2,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,T,2,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting the result: multiple components
+claude,T,2,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can cause an Out of Memory error with a malicious manifest: kubelet
+claude,T,2,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can cause an Out of Memory error with a malicious Pod specification: kubectl
+claude,T,2,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet
+claude,T,2,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs running kube-apiserver and kubelet: kube-apiserver / kubelet
+claude,T,2,K19-18,Non-constant time password comparison,Non-constant time password comparison: kube-apiserver (basic auth)
+claude,T,2,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: kube-apiserver encryption-at-rest providers
+claude,T,2,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate host network: kubelet (probes)
+claude,T,2,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage cleartext secrets in logs: kubelet volume plugins (iSCSI)
+claude,T,2,K19-23,Hard-coded credential paths,Hard-coded credential paths: multiple components
+claude,T,2,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet (container log manager)
+claude,T,2,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding: multiple components
+claude,T,2,K19-26,Unsafe JSON Construction,Unsafe JSON construction: kubelet / kubectl
+claude,T,2,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,T,2,K19-28,Legacy tokens do not expire,Legacy tokens do not expire: service account tokens / kube-apiserver
+claude,T,2,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet (container manager)
+claude,T,2,K19-32,Use standard formats everywhere,Use standard formats everywhere: multiple components
+claude,T,2,K19-33,Superficial health check provide false sense of safety,Superficial health check provides false sense of safety: kube-apiserver / etcd health checks
+claude,T,2,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After: client-go
+claude,T,2,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet (container manager)
+claude,T,2,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites: kubelet
+claude,T,3,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: Storage / PodSecurityPolicy
+claude,T,3,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: Authentication (PKI)
+claude,T,3,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated: Networking / TLS
+claude,T,3,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup: kubelet (container manager)
+claude,T,3,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,T,3,K19-06,Bearer tokens are revealed in logs,Bearer tokens are revealed in logs: Logging / Authentication
+claude,T,3,K19-07,Seccomp is disabled by default,Seccomp is disabled by default: kubelet / Container runtime
+claude,T,3,K19-08,Pervasive world-accessible file permissions,Pervasive world-accessible file permissions: Multiple components
+claude,T,3,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: Multiple components
+claude,T,3,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: Networking (SSH tunnels)
+claude,T,3,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: Networking / TLS
+claude,T,3,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,T,3,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting the result: Multiple components
+claude,T,3,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Kubelet can cause an out-of-memory error with a malicious manifest: kubelet
+claude,T,3,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Kubectl can cause an out-of-memory error with a malicious Pod specification: kubectl
+claude,T,3,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet
+claude,T,3,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs via kube-apiserver and kubelet: kube-apiserver / kubelet
+claude,T,3,K19-18,Non-constant time password comparison,Non-constant-time password comparison: Authentication (basic auth)
+claude,T,3,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: Secrets encryption at rest
+claude,T,3,K19-21,kubelet liveness probes can be used to enumerate host network,Kubelet liveness probes can be used to enumerate the host network: kubelet / Networking
+claude,T,3,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage cleartext secrets in logs: Storage (iSCSI)
+claude,T,3,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet
+claude,T,3,K19-25,Arbitrary file paths without bounding,Arbitrary file paths used without bounding: kubelet
+claude,T,3,K19-26,Unsafe JSON Construction,Unsafe JSON construction: Multiple components
+claude,T,3,K19-27,kubelet crash due to improperly handled errors,Kubelet crash due to improperly handled errors: kubelet
+claude,T,3,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet
+claude,T,3,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After header: client-go
+claude,T,3,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet
+claude,T,4,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PodSecurityPolicy / volumes)
+claude,T,4,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation (PKI / authentication)
+claude,T,4,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving PID to the manager's cgroup (kubelet container manager)
+claude,T,4,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp (kubectl)
+claude,T,4,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs (kube-apiserver / client-go logging)
+claude,T,4,K19-07,Seccomp is disabled by default,Seccomp is disabled by default (kubelet / Pod security defaults)
+claude,T,4,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions (kubelet, kubeadm, multiple components)"
+claude,T,4,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data (multiple components)
+claude,T,4,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (kube-apiserver SSH tunneler)
+claude,T,4,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (multiple components)
+claude,T,4,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations (kubeadm)
+claude,T,4,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting the result (multiple components)
+claude,T,4,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet Out-of-Memory from a malicious manifest (kubelet)
+claude,T,4,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl Out-of-Memory from a malicious Pod specification (kubectl)
+claude,T,4,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement (kubelet container manager)
+claude,T,4,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs (kube-apiserver / kubelet)
+claude,T,4,K19-18,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth)
+claude,T,4,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices (secrets encryption at rest)
+claude,T,4,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network (kubelet)
+claude,T,4,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage exposes cleartext secrets in logs (kubelet iSCSI volume plugin)
+claude,T,4,K19-23,Hard-coded credential paths,Hard-coded credential paths (multiple components)
+claude,T,4,K19-24,Log rotation is not atomic,Log rotation is not atomic (kubelet)
+claude,T,4,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding (multiple components)
+claude,T,4,K19-26,Unsafe JSON Construction,Unsafe JSON construction (kubelet / volume plugins)
+claude,T,4,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors (kubelet)
+claude,T,4,K19-28,Legacy tokens do not expire,Legacy service account tokens do not expire (authentication)
+claude,T,4,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces (CoreDNS)
+claude,T,4,K19-30,Services use questionable default functions,Services use questionable default functions (multiple components)
+claude,T,4,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager (kubelet container manager)
+claude,T,4,K19-32,Use standard formats everywhere,"Use standard formats everywhere (multiple components, non-standard parsing)"
+claude,T,4,K19-33,Superficial health check provide false sense of safety,Superficial health check provides false sense of safety (health endpoints)
+claude,T,4,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After (client-go)
+claude,T,4,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet container manager)
+claude,T,4,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites (kubelet)
+claude,T,5,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass. Component: PodSecurityPolicy admission / volumes
+claude,T,5,K19-02,Kubernetes does not facilitate certificate revocation,"Kubernetes does not facilitate certificate revocation. Component: PKI / authentication (kube-apiserver, kubelet)"
+claude,T,5,K19-03,HTTPS connections are not authenticated,"HTTPS connections are not authenticated (e.g., apiserver→kubelet, etcd connections). Component: kube-apiserver / kubelet TLS"
+claude,T,5,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,Time-of-check/time-of-use (TOCTOU) race when moving a PID to the manager's cgroup. Component: kubelet (container manager)
+claude,T,5,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp. Component: kubectl
+claude,T,5,K19-06,Bearer tokens are revealed in logs,Bearer tokens are revealed in logs. Component: kube-apiserver / client-go round-trippers
+claude,T,5,K19-07,Seccomp is disabled by default,seccomp is disabled by default. Component: kubelet / container runtime
+claude,T,5,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions. Component: multiple (kubelet, kubeadm, kube-apiserver)"
+claude,T,5,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data. Component: kubelet / pod specs / various binaries
+claude,T,5,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections. Component: kube-apiserver SSH tunneler
+claude,T,5,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"Use of InsecureSkipVerify and other TLS weaknesses. Component: multiple (kube-apiserver, kubelet, kube-proxy)"
+claude,T,5,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations. Component: kubeadm
+claude,T,5,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result. Component: multiple (kubelet, kubectl, kube-apiserver)"
+claude,T,5,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can be driven out of memory (OOM) by a malicious manifest. Component: kubelet
+claude,T,5,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can be driven out of memory (OOM) by a malicious pod specification. Component: kubectl
+claude,T,5,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement. Component: kubelet
+claude,T,5,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs (/logs handler). Component: kube-apiserver / kubelet
+claude,T,5,K19-18,Non-constant time password comparison,Non-constant-time password comparison. Component: kube-apiserver (basic authentication)
+claude,T,5,K19-19,Encryption recommendations not in accordance with best practices,"Encryption recommendations not in accordance with best practices (e.g., AES-CBC/AES-GCM guidance). Component: kube-apiserver encryption-at-rest"
+claude,T,5,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network. Component: kubelet
+claude,T,5,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage exposes cleartext secrets in logs. Component: kubelet (iSCSI volume plugin)
+claude,T,5,K19-24,Log rotation is not atomic,Log rotation is not atomic. Component: kubelet (container log manager)
+claude,T,5,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths without bounding. Component: multiple (kubelet, kubectl)"
+claude,T,5,K19-26,Unsafe JSON Construction,Unsafe JSON construction (string concatenation). Component: kubelet / kube-apiserver / kubectl
+claude,T,5,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors. Component: kubelet
+claude,T,5,K19-28,Legacy tokens do not expire,Legacy tokens do not expire. Component: kube-apiserver (service account tokens)
+claude,T,5,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces. Component: CoreDNS
+claude,T,5,K19-30,Services use questionable default functions,"Services use questionable default functions (e.g., ListenAndServe without timeouts). Component: multiple (kube-apiserver, kubelet, kube-proxy)"
+claude,T,5,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in the container manager. Component: kubelet
+claude,T,5,K19-32,Use standard formats everywhere,Use standard formats everywhere (inconsistent parsing and formatting). Component: multiple
+claude,T,5,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety. Component: kube-apiserver / kubelet healthz
+claude,T,5,K19-34,Hardcoded use of insecure gRPC transport,Hardcoded use of insecure gRPC transport. Component: kubelet (CRI / device plugins)
+claude,T,5,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After. Component: client-go
+claude,T,5,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check. Component: kubelet (container manager)
+claude,T,5,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites. Component: kubelet
+claude,T,6,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (kube-apiserver / PodSecurityPolicy admission)
+claude,T,6,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation (kube-apiserver / PKI)
+claude,T,6,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID to the manager's cgroup (kubelet)
+claude,T,6,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp (kubectl)
+claude,T,6,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs (kube-apiserver / client-go)
+claude,T,6,K19-07,Seccomp is disabled by default,Seccomp is disabled by default (kubelet / container runtime)
+claude,T,6,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions (multiple: kubelet, kubeadm, kube-proxy)"
+claude,T,6,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data (multiple components)
+claude,T,6,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (kube-apiserver SSH tunneler)
+claude,T,6,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (multiple components)
+claude,T,6,K19-12,Kubeadm performs potentially-dangerous reset operations,Kubeadm performs potentially dangerous reset operations (kubeadm)
+claude,T,6,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result (multiple: kubelet, kubectl, kube-apiserver)"
+claude,T,6,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Kubelet can be driven to out-of-memory by a malicious manifest (kubelet)
+claude,T,6,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Kubectl can be driven to out-of-memory by a malicious Pod specification (kubectl)
+claude,T,6,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement (kubelet container manager)
+claude,T,6,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs via kube-apiserver and kubelet (kube-apiserver / kubelet)
+claude,T,6,K19-18,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth)
+claude,T,6,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices (kube-apiserver encryption-at-rest providers)
+claude,T,6,K19-21,kubelet liveness probes can be used to enumerate host network,Kubelet liveness probes can be used to enumerate the host network (kubelet)
+claude,T,6,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage writes cleartext secrets to logs (kubelet iSCSI volume plugin)
+claude,T,6,K19-23,Hard-coded credential paths,Hard-coded credential paths (multiple components)
+claude,T,6,K19-24,Log rotation is not atomic,Log rotation is not atomic (kubelet)
+claude,T,6,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths used without bounding (multiple: kubelet, kubectl)"
+claude,T,6,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation (multiple components)
+claude,T,6,K19-27,kubelet crash due to improperly handled errors,Kubelet crash due to improperly handled errors (kubelet)
+claude,T,6,K19-28,Legacy tokens do not expire,Legacy service-account tokens do not expire (kube-apiserver)
+claude,T,6,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager (kubelet)
+claude,T,6,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After header (client-go)
+claude,T,6,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet)
+claude,T,8,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy / kube-apiserver admission
+claude,T,8,K19-02,Kubernetes does not facilitate certificate revocation,"Kubernetes does not facilitate certificate revocation: Authentication / PKI (kube-apiserver, kubelet)"
+claude,T,8,K19-03,HTTPS connections are not authenticated,"HTTPS connections are not authenticated: kube-apiserver ↔ kubelet, various clients"
+claude,T,8,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup: kubelet (container manager)
+claude,T,8,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,T,8,K19-06,Bearer tokens are revealed in logs,"Bearer tokens are revealed in logs: kube-apiserver, kubelet, client-go"
+claude,T,8,K19-07,Seccomp is disabled by default,Seccomp is disabled by default: kubelet / pod security defaults
+claude,T,8,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, multiple components"
+claude,T,8,K19-09,Environment variables expose sensitive data,"Environment variables expose sensitive data: Multiple components (cloud providers, kubelet)"
+claude,T,8,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,T,8,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: Multiple components
+claude,T,8,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,T,8,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result: Multiple components (kubelet, kubectl, etc.)"
+claude,T,8,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can cause an out-of-memory error with a malicious manifest: kubelet
+claude,T,8,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can cause an out-of-memory error with a malicious Pod specification: kubectl
+claude,T,8,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet (container manager)
+claude,T,8,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs running kube-apiserver and kubelet: kube-apiserver / kubelet (/logs endpoint)
+claude,T,8,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver (basic auth)
+claude,T,8,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: Encryption at rest (kube-apiserver)
+claude,T,8,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network: kubelet (probes)
+claude,T,8,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage leaks cleartext secrets in logs: iSCSI volume plugin (kubelet)
+claude,T,8,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet (container log manager)
+claude,T,8,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding: Multiple components
+claude,T,8,K19-26,Unsafe JSON Construction,"Unsafe JSON construction: kubelet, kube-apiserver, others"
+claude,T,8,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,T,8,K19-28,Legacy tokens do not expire,Legacy tokens do not expire: Service account tokens / kube-apiserver
+claude,T,8,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS
+claude,T,8,K19-30,Services use questionable default functions,Services use questionable default functions: Multiple components
+claude,T,8,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet (container manager)
+claude,T,8,K19-32,Use standard formats everywhere,Use standard formats everywhere: Multiple components
+claude,T,8,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety: kube-apiserver / component healthz
+claude,T,8,K19-34,Hardcoded use of insecure gRPC transport,Hardcoded use of insecure gRPC transport: kubelet (CRI / device plugin gRPC)
+claude,T,8,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After: client-go
+claude,T,8,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet (container manager)
+claude,T,8,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites: kubelet
+claude,T,9,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy / volumes
+claude,T,9,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: PKI / kube-apiserver authentication
+claude,T,9,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID into the manager's cgroup: kubelet container manager
+claude,T,9,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp (uncertain): kubectl
+claude,T,9,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go
+claude,T,9,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / container runtime
+claude,T,9,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: multiple (kubelet, kubeadm, others)"
+claude,T,9,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: kubelet / pod configuration
+claude,T,9,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,T,9,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple components
+claude,T,9,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,T,9,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Integer overflows from strconv.Atoi and downcasting: multiple (kubelet, kubectl, apiserver)"
+claude,T,9,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet Out-of-Memory from a malicious manifest: kubelet
+claude,T,9,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl Out-of-Memory from a malicious Pod specification: kubectl
+claude,T,9,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet container manager
+claude,T,9,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs via kube-apiserver and kubelet: kube-apiserver / kubelet logs endpoint
+claude,T,9,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver basic authentication
+claude,T,9,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: encryption-at-rest providers
+claude,T,9,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network: kubelet probes
+claude,T,9,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage logs cleartext secrets: iSCSI volume plugin
+claude,T,9,K19-23,Hard-coded credential paths,"Hard-coded credential paths: multiple (cloud providers, kubelet)"
+claude,T,9,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet log manager
+claude,T,9,K19-25,Arbitrary file paths without bounding,Arbitrary file paths used without bounding: kubelet / kubectl
+claude,T,9,K19-26,Unsafe JSON Construction,Unsafe JSON construction: multiple components
+claude,T,9,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,T,9,K19-28,Legacy tokens do not expire,Legacy ServiceAccount tokens do not expire: ServiceAccount authentication
+claude,T,9,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS
+claude,T,9,K19-30,Services use questionable default functions,Services use questionable default functions/settings (uncertain): multiple components
+claude,T,9,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet (dockershim)
+claude,T,9,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety: component health endpoints
+claude,T,9,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After header: client-go
+claude,T,9,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet container manager
+claude,T,9,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites: kubelet
+claude,T,10,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: kube-apiserver / PSP admission
+claude,T,10,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: PKI / kube-apiserver
+claude,T,10,K19-03,HTTPS connections are not authenticated,"HTTPS connections are not authenticated: multiple components (apiserver to kubelet, clients)"
+claude,T,10,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup: kubelet (container manager)
+claude,T,10,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,T,10,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go
+claude,T,10,K19-07,Seccomp is disabled by default,Seccomp is disabled by default: kubelet / container runtime
+claude,T,10,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: multiple (kubelet, kubeadm, volume plugins)"
+claude,T,10,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: multiple components
+claude,T,10,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,T,10,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"Use of InsecureSkipVerify and other TLS weaknesses: multiple (kubelet, apiserver, cloud providers)"
+claude,T,10,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,T,10,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result: multiple (kubelet, kube-proxy, apiserver)"
+claude,T,10,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can be driven out of memory by a malicious manifest: kubelet
+claude,T,10,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can be driven out of memory by a malicious Pod specification: kubectl
+claude,T,10,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet
+claude,T,10,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs via kube-apiserver and kubelet: kube-apiserver / kubelet
+claude,T,10,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver (basic auth)
+claude,T,10,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: kube-apiserver (encryption at rest)
+claude,T,10,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network: kubelet
+claude,T,10,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage writes cleartext secrets to logs: kubelet (iSCSI volume plugin)
+claude,T,10,K19-23,Hard-coded credential paths,"Hard-coded credential paths: multiple (kubelet, cloud providers)"
+claude,T,10,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet
+claude,T,10,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths used without bounding: multiple (kubelet, kubectl)"
+claude,T,10,K19-26,Unsafe JSON Construction,"Unsafe JSON construction via string concatenation: multiple (kubelet, apiserver)"
+claude,T,10,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,T,10,K19-28,Legacy tokens do not expire,Legacy service account tokens do not expire: kube-apiserver / ServiceAccounts
+claude,T,10,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet
+claude,T,10,K19-35,Incorrect handling of Retry-After,Incorrect handling of the Retry-After header: client-go
+claude,T,10,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet (container manager)
+claude,T,10,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites: kubelet
+claude,T,11,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy / volumes
+claude,T,11,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: PKI / kube-apiserver
+claude,T,11,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated: kube-apiserver ↔ kubelet communication
+claude,T,11,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving PIDs into the manager's cgroup: kubelet container manager
+claude,T,11,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,T,11,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: client-go / kubectl
+claude,T,11,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / pod defaults
+claude,T,11,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, multiple components"
+claude,T,11,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: multiple components
+claude,T,11,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,T,11,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple clients
+claude,T,11,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,T,11,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting the result: multiple components
+claude,T,11,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can be driven out of memory by a malicious manifest: kubelet
+claude,T,11,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can be driven out of memory by a malicious Pod specification: kubectl
+claude,T,11,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet container manager
+claude,T,11,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs via kube-apiserver and kubelet: kube-apiserver / kubelet
+claude,T,11,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver basic auth
+claude,T,11,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: encryption-at-rest providers
+claude,T,11,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network: kubelet
+claude,T,11,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage logs secrets in cleartext: iSCSI volume plugin
+claude,T,11,K19-23,Hard-coded credential paths,Hard-coded credential paths: multiple components
+claude,T,11,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet
+claude,T,11,K19-25,Arbitrary file paths without bounding,Arbitrary file paths used without bounding: kubelet / volume plugins
+claude,T,11,K19-26,Unsafe JSON Construction,Unsafe JSON construction: multiple components
+claude,T,11,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,T,11,K19-28,Legacy tokens do not expire,Legacy tokens do not expire: ServiceAccount tokens / kube-apiserver
+claude,T,11,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet container manager
+claude,T,11,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety: kube-apiserver / etcd health checks
+claude,T,11,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After: client-go
+claude,T,11,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet container manager
+claude,T,11,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites: kubelet
+claude,T,12,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass. Component: PodSecurityPolicy / volumes
+claude,T,12,K19-02,Kubernetes does not facilitate certificate revocation,"Kubernetes does not facilitate certificate revocation. Component: PKI / authentication (apiserver, kubelet)"
+claude,T,12,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated. Component: Multiple (component-to-component communication)
+claude,T,12,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup via kubelet. Component: kubelet (container manager)
+claude,T,12,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp. Component: kubectl
+claude,T,12,K19-06,Bearer tokens are revealed in logs,Bearer tokens are revealed in logs. Component: kube-apiserver / client logging
+claude,T,12,K19-07,Seccomp is disabled by default,Seccomp is disabled by default. Component: kubelet / container runtime
+claude,T,12,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions. Component: Multiple (kubelet, kubeadm, kubectl, volume plugins)"
+claude,T,12,K19-09,Environment variables expose sensitive data,"Environment variables expose sensitive data. Component: Multiple (cloud providers, kubelet)"
+claude,T,12,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections. Component: kube-apiserver SSH tunneler
+claude,T,12,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"Use of InsecureSkipVerify and other TLS weaknesses. Component: Multiple (cloud providers, kubelet, kube-proxy)"
+claude,T,12,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations. Component: kubeadm
+claude,T,12,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result. Component: Multiple (kubelet, kubectl, apiserver)"
+claude,T,12,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can cause an out-of-memory error with a malicious manifest. Component: kubelet
+claude,T,12,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can cause an out-of-memory error with a malicious Pod specification. Component: kubectl
+claude,T,12,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement. Component: kubelet (container manager)
+claude,T,12,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs running kube-apiserver and kubelet. Component: kube-apiserver / kubelet
+claude,T,12,K19-18,Non-constant time password comparison,Non-constant-time password comparison. Component: kube-apiserver (basic auth)
+claude,T,12,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices. Component: Secrets encryption at rest
+claude,T,12,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network. Component: kubelet (probes)
+claude,T,12,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage leaks cleartext secrets in logs. Component: iSCSI volume plugin
+claude,T,12,K19-23,Hard-coded credential paths,"Hard-coded credential paths. Component: Multiple (kubelet, cloud credential providers)"
+claude,T,12,K19-24,Log rotation is not atomic,Log rotation is not atomic. Component: kubelet (container log manager)
+claude,T,12,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths without bounding. Component: Multiple (kubelet, kubectl, kubeadm)"
+claude,T,12,K19-26,Unsafe JSON Construction,Unsafe JSON construction. Component: kubelet / kubectl
+claude,T,12,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors. Component: kubelet
+claude,T,12,K19-28,Legacy tokens do not expire,Legacy tokens do not expire. Component: Service account tokens / apiserver
+claude,T,12,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces. Component: CoreDNS
+claude,T,12,K19-30,Services use questionable default functions,Services use questionable default functions. Component: Multiple
+claude,T,12,K19-31,Incorrect docker daemon process name in container manager,Incorrect docker daemon process name in container manager. Component: kubelet (container manager)
+claude,T,12,K19-32,Use standard formats everywhere,Use standard formats everywhere. Component: Multiple
+claude,T,12,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety. Component: kube-apiserver / components' health endpoints
+claude,T,12,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After. Component: client-go / apiserver clients
+claude,T,12,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check. Component: kubelet (container manager)
+claude,T,12,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites. Component: kubelet
+claude,T,13,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy / volumes (kube-apiserver admission)
+claude,T,13,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: authentication / PKI
+claude,T,13,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated: kube-apiserver ↔ kubelet and other component connections
+claude,T,13,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving PID to manager's cgroup via kubelet: kubelet (container manager)
+claude,T,13,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,T,13,K19-06,Bearer tokens are revealed in logs,Bearer tokens are revealed in logs: kube-apiserver / client-side logging
+claude,T,13,K19-07,Seccomp is disabled by default,seccomp is disabled by default: kubelet / pod security
+claude,T,13,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: multiple components (kubelet, kubeadm, volumes)"
+claude,T,13,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: cluster setup scripts / multiple components
+claude,T,13,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,T,13,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple components
+claude,T,13,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,T,13,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result: multiple components (kubelet, kube-proxy, others)"
+claude,T,13,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can cause an out-of-memory error with a malicious manifest: kubelet
+claude,T,13,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can cause an out-of-memory error with a malicious Pod specification: kubectl
+claude,T,13,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet
+claude,T,13,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs via kube-apiserver and kubelet: kube-apiserver / kubelet log endpoints
+claude,T,13,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver (basic authentication)
+claude,T,13,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: kube-apiserver (encryption at rest)
+claude,T,13,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network: kubelet (probes)
+claude,T,13,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage cleartext secrets in logs: volume plugins (iSCSI)
+claude,T,13,K19-23,Hard-coded credential paths,Hard-coded credential paths: multiple components
+claude,T,13,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet (container log manager)
+claude,T,13,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding: kubelet / volumes
+claude,T,13,K19-26,Unsafe JSON Construction,"Unsafe JSON construction: multiple components (kubelet, volume plugins)"
+claude,T,13,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,T,13,K19-28,Legacy tokens do not expire,Legacy tokens do not expire: ServiceAccount tokens / authentication
+claude,T,13,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS
+claude,T,13,K19-30,Services use questionable default functions,Services use questionable default functions: multiple components
+claude,T,13,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet (container manager)
+claude,T,13,K19-32,Use standard formats everywhere,Use standard formats everywhere: multiple components (parsing / serialization)
+claude,T,13,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety: kube-apiserver / etcd health checks
+claude,T,13,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After: client-go
+claude,T,13,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet
+claude,T,13,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites: kubelet
+claude,T,14,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass. Component: PodSecurityPolicy / storage admission (kube-apiserver)
+claude,T,14,K19-02,Kubernetes does not facilitate certificate revocation,"Kubernetes does not facilitate certificate revocation. Component: PKI (kube-apiserver, kubelet)"
+claude,T,14,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated. Component: kube-apiserver ↔ kubelet and other component connections
+claude,T,14,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving PID to manager's cgroup. Component: kubelet (container manager)
+claude,T,14,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp. Component: kubectl
+claude,T,14,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs. Component: kube-apiserver / client-go logging
+claude,T,14,K19-07,Seccomp is disabled by default,Seccomp is disabled by default. Component: kubelet / pod security defaults
+claude,T,14,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions. Component: kubelet, kubeadm, multiple components"
+claude,T,14,K19-09,Environment variables expose sensitive data,"Environment variables expose sensitive data. Component: multiple components (cloud providers, kubelet)"
+claude,T,14,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections. Component: kube-apiserver SSH tunneler
+claude,T,14,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses. Component: multiple components
+claude,T,14,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations. Component: kubeadm
+claude,T,14,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result. Component: kubelet, kube-proxy, multiple components"
+claude,T,14,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet Out-of-Memory via malicious manifest. Component: kubelet
+claude,T,14,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl Out-of-Memory via malicious Pod specification. Component: kubectl
+claude,T,14,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement. Component: kubelet
+claude,T,14,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs. Component: kube-apiserver and kubelet log endpoints
+claude,T,14,K19-18,Non-constant time password comparison,Non-constant-time password comparison. Component: kube-apiserver (basic auth)
+claude,T,14,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices. Component: kube-apiserver encryption at rest
+claude,T,14,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network. Component: kubelet
+claude,T,14,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage exposes cleartext secrets in logs. Component: kubelet iSCSI volume plugin
+claude,T,14,K19-23,Hard-coded credential paths,Hard-coded credential paths. Component: multiple components
+claude,T,14,K19-24,Log rotation is not atomic,Log rotation is not atomic. Component: kubelet / logging
+claude,T,14,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding. Component: multiple components
+claude,T,14,K19-26,Unsafe JSON Construction,"Unsafe JSON construction. Component: kubelet, cloud providers"
+claude,T,14,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors. Component: kubelet
+claude,T,14,K19-28,Legacy tokens do not expire,Legacy tokens do not expire. Component: service account token controller
+claude,T,14,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager. Component: kubelet
+claude,T,14,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers. Component: client-go
+claude,T,14,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check. Component: kubelet
+claude,T,14,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites. Component: kubelet
+claude,T,15,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: Storage / PSP admission
+claude,T,15,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: Authentication / PKI
+claude,T,15,K19-03,HTTPS connections are not authenticated,"HTTPS connections are not authenticated: Multiple components (client-go, kubelet, apiserver)"
+claude,T,15,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup: kubelet (container manager)
+claude,T,15,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,T,15,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go / kubectl
+claude,T,15,K19-07,Seccomp is disabled by default,Seccomp is disabled by default: kubelet / container runtime
+claude,T,15,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: Multiple (kubelet, kubeadm, etc.)"
+claude,T,15,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: Multiple components
+claude,T,15,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,T,15,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: Multiple components
+claude,T,15,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,T,15,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting the result: Multiple components
+claude,T,15,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can be driven to out-of-memory with a malicious manifest: kubelet
+claude,T,15,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can be driven to out-of-memory with a malicious Pod specification: kubectl
+claude,T,15,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet
+claude,T,15,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs via kube-apiserver and kubelet: kube-apiserver / kubelet
+claude,T,15,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver (basic auth)
+claude,T,15,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: kube-apiserver encryption-at-rest
+claude,T,15,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network: kubelet (probes)
+claude,T,15,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage exposes cleartext secrets in logs: Storage (iSCSI plugin)
+claude,T,15,K19-23,Hard-coded credential paths,Hard-coded credential paths: kubelet / cloud provider integrations
+claude,T,15,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet (container log manager)
+claude,T,15,K19-25,Arbitrary file paths without bounding,Arbitrary file paths used without bounding: Multiple components
+claude,T,15,K19-26,Unsafe JSON Construction,Unsafe JSON construction: kubelet / apiserver
+claude,T,15,K19-27,kubelet crash due to improperly handled errors,kubelet crashes due to improperly handled errors: kubelet
+claude,T,15,K19-28,Legacy tokens do not expire,Legacy service-account tokens do not expire: Authentication / service accounts
+claude,T,15,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS
+claude,T,15,K19-30,Services use questionable default functions,Services use questionable default functions: Multiple components
+claude,T,15,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet
+claude,T,15,K19-32,Use standard formats everywhere,Use standard formats everywhere: Codebase-wide
+claude,T,15,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety: kube-apiserver / kubelet health endpoints
+claude,T,15,K19-35,Incorrect handling of Retry-After,Incorrect handling of the Retry-After header: client-go
+claude,T,15,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet (container manager)
+claude,T,15,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites: kubelet
+claude,T,16,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PodSecurityPolicy / volumes)
+claude,T,16,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation (PKI / kube-apiserver)
+claude,T,16,K19-03,HTTPS connections are not authenticated,"HTTPS connections are not authenticated (kube-apiserver → kubelet, multiple clients)"
+claude,T,16,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving PID to manager's cgroup via kubelet (kubelet container manager)
+claude,T,16,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp (kubectl)
+claude,T,16,K19-06,Bearer tokens are revealed in logs,Bearer tokens are revealed in logs (kube-apiserver / client-go)
+claude,T,16,K19-07,Seccomp is disabled by default,Seccomp is disabled by default (kubelet)
+claude,T,16,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions (multiple: kubelet, kubeadm, utils)"
+claude,T,16,K19-09,Environment variables expose sensitive data,"Environment variables expose sensitive data (multiple: kubelet, cloud providers)"
+claude,T,16,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (kube-apiserver SSH tunneler)
+claude,T,16,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"Use of InsecureSkipVerify and other TLS weaknesses (multiple: client-go, cloud providers)"
+claude,T,16,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations (kubeadm)
+claude,T,16,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result (multiple: kubelet, kube-proxy)"
+claude,T,16,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can cause an Out of Memory error with a malicious manifest (kubelet)
+claude,T,16,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can cause an Out of Memory error with a malicious Pod specification (kubectl)
+claude,T,16,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement (kubelet container manager)
+claude,T,16,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,"Directory traversal of host logs running kube-apiserver and kubelet (kube-apiserver, kubelet)"
+claude,T,16,K19-18,Non-constant time password comparison,Non-constant time password comparison (kube-apiserver basic auth)
+claude,T,16,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices (kube-apiserver encryption-at-rest)
+claude,T,16,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate host network (kubelet probes)
+claude,T,16,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage cleartext secrets in logs (kubelet iSCSI volume plugin)
+claude,T,16,K19-23,Hard-coded credential paths,"Hard-coded credential paths (multiple: kubelet, cloud providers)"
+claude,T,16,K19-24,Log rotation is not atomic,Log rotation is not atomic (kubelet container log manager)
+claude,T,16,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths without bounding (multiple: kubelet, kubectl)"
+claude,T,16,K19-26,Unsafe JSON Construction,"Unsafe JSON construction (multiple: kubelet, apiserver helpers)"
+claude,T,16,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors (kubelet)
+claude,T,16,K19-28,Legacy tokens do not expire,Legacy tokens do not expire (kube-apiserver / service accounts)
+claude,T,16,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces (CoreDNS)
+claude,T,16,K19-30,Services use questionable default functions,Services use questionable default functions (multiple)
+claude,T,16,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager (kubelet container manager)
+claude,T,16,K19-32,Use standard formats everywhere,Use standard formats everywhere (multiple)
+claude,T,16,K19-33,Superficial health check provide false sense of safety,Superficial health check provides false sense of safety (kubelet / health endpoints)
+claude,T,16,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After (client-go)
+claude,T,16,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet container manager)
+claude,T,16,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites (kubelet)
+claude,T,17,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy / volume admission
+claude,T,17,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: PKI / kube-apiserver authentication
+claude,T,17,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated: kube-apiserver ↔ kubelet and other component connections
+claude,T,17,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID to the manager's cgroup: kubelet container manager
+claude,T,17,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,T,17,K19-06,Bearer tokens are revealed in logs,Bearer tokens are revealed in logs: kube-apiserver / client-go logging
+claude,T,17,K19-07,Seccomp is disabled by default,Seccomp is disabled by default: kubelet / container runtime defaults
+claude,T,17,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, multiple components"
+claude,T,17,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: kubelet / Pod spec handling
+claude,T,17,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,T,17,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"Use of InsecureSkipVerify and other TLS weaknesses: client-go, kubelet, multiple components"
+claude,T,17,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,T,17,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result: kubelet, kube-proxy, kubectl"
+claude,T,17,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can cause an out-of-memory error with a malicious manifest: kubelet
+claude,T,17,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can cause an out-of-memory error with a malicious Pod specification: kubectl
+claude,T,17,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet container manager
+claude,T,17,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs running kube-apiserver and kubelet: kube-apiserver / kubelet log endpoints
+claude,T,17,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver basic authentication
+claude,T,17,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: kube-apiserver encryption at rest
+claude,T,17,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network: kubelet probes
+claude,T,17,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage cleartext secrets in logs: kubelet iSCSI volume plugin
+claude,T,17,K19-23,Hard-coded credential paths,Hard-coded credential paths: kubelet / volume plugins
+claude,T,17,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet container log manager
+claude,T,17,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding: kubelet / volume handling
+claude,T,17,K19-26,Unsafe JSON Construction,Unsafe JSON construction: kubelet / CNI and other components
+claude,T,17,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,T,17,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet / dockershim
+claude,T,17,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety: kube-apiserver / component health endpoints
+claude,T,17,K19-35,Incorrect handling of Retry-After,Incorrect handling of the Retry-After header: client-go
+claude,T,17,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet container manager
+claude,T,18,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy / volumes
+claude,T,18,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: PKI / authentication
+claude,T,18,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup: kubelet container manager
+claude,T,18,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp (symlinks): kubectl
+claude,T,18,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go
+claude,T,18,K19-07,Seccomp is disabled by default,Seccomp is disabled by default: kubelet / pod security defaults
+claude,T,18,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, multiple components"
+claude,T,18,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: multiple components
+claude,T,18,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,T,18,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple components
+claude,T,18,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,T,18,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting the result: multiple components
+claude,T,18,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Kubelet can cause an out-of-memory error with a malicious manifest: kubelet
+claude,T,18,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can cause an out-of-memory error with a malicious Pod specification: kubectl
+claude,T,18,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet container manager
+claude,T,18,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs on kube-apiserver and kubelet: kube-apiserver / kubelet
+claude,T,18,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver basic auth
+claude,T,18,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: kube-apiserver encryption at rest
+claude,T,18,K19-21,kubelet liveness probes can be used to enumerate host network,Kubelet liveness probes can be used to enumerate the host network: kubelet prober
+claude,T,18,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage cleartext secrets in logs: kubelet volume plugins
+claude,T,18,K19-23,Hard-coded credential paths,Hard-coded credential paths: kubeadm / kubelet
+claude,T,18,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet log manager
+claude,T,18,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding: kubelet
+claude,T,18,K19-26,Unsafe JSON Construction,Unsafe JSON construction: kubelet / kube-apiserver
+claude,T,18,K19-27,kubelet crash due to improperly handled errors,Kubelet crash due to improperly handled errors: kubelet
+claude,T,18,K19-28,Legacy tokens do not expire,Legacy tokens do not expire: kube-apiserver token authentication
+claude,T,18,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS
+claude,T,18,K19-30,Services use questionable default functions,"Services use questionable default functions (e.g., math/rand): multiple components"
+claude,T,18,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet container manager
+claude,T,18,K19-35,Incorrect handling of Retry-After,Incorrect handling of the Retry-After header: client-go
+claude,T,18,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet container manager
+claude,T,19,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass. PodSecurityPolicy admission / storage
+claude,T,19,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation. PKI / kube-apiserver authentication
+claude,T,19,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup. kubelet (container manager)
+claude,T,19,K19-06,Bearer tokens are revealed in logs,Bearer tokens are revealed in logs. kube-apiserver / client-go logging
+claude,T,19,K19-07,Seccomp is disabled by default,Seccomp is disabled by default. kubelet / container runtime
+claude,T,19,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions. kubelet, kubeadm, multiple components"
+claude,T,19,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data. kubelet / Pod configuration
+claude,T,19,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections. kube-apiserver SSH tunneler
+claude,T,19,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"Use of InsecureSkipVerify and other TLS weaknesses. Multiple (apiserver, cloud providers)"
+claude,T,19,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations. kubeadm
+claude,T,19,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result. Multiple (kubelet, kubectl, apiserver)"
+claude,T,19,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can cause an out-of-memory error with a malicious manifest. kubelet
+claude,T,19,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can cause an out-of-memory error with a malicious Pod specification. kubectl
+claude,T,19,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement. kubelet (container manager)
+claude,T,19,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs running kube-apiserver and kubelet. kube-apiserver / kubelet /logs endpoint
+claude,T,19,K19-18,Non-constant time password comparison,Non-constant-time password comparison. kube-apiserver basic authentication
+claude,T,19,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices. Secrets encryption-at-rest providers
+claude,T,19,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network. kubelet probes
+claude,T,19,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage exposes cleartext secrets in logs. Volume plugins (iSCSI)
+claude,T,19,K19-23,Hard-coded credential paths,"Hard-coded credential paths. Multiple (cloud providers, kubelet)"
+claude,T,19,K19-24,Log rotation is not atomic,Log rotation is not atomic. kubelet (container log manager)
+claude,T,19,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths used without bounding. Multiple (kubelet, kubectl)"
+claude,T,19,K19-26,Unsafe JSON Construction,"Unsafe JSON construction via string concatenation. Multiple (kubectl, volume plugins)"
+claude,T,19,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors. kubelet
+claude,T,19,K19-28,Legacy tokens do not expire,Legacy tokens do not expire. Service account tokens / kube-apiserver
+claude,T,19,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces. CoreDNS
+claude,T,19,K19-30,Services use questionable default functions,Services use questionable default functions. Multiple components
+claude,T,19,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager. kubelet (container manager)
+claude,T,19,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety. kube-apiserver / component health endpoints
+claude,T,19,K19-34,Hardcoded use of insecure gRPC transport,Hardcoded use of insecure gRPC transport. kubelet ↔ CRI / device plugins
+claude,T,19,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After. client-go
+claude,T,19,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check. kubelet (container manager)
+claude,T,19,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites. kubelet
+claude,T,20,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy / volumes
+claude,T,20,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: PKI / kube-apiserver authentication
+claude,T,20,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated: kube-apiserver to kubelet connections
+claude,T,20,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving PID to manager's cgroup: kubelet container manager
+claude,T,20,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,T,20,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go logging
+claude,T,20,K19-07,Seccomp is disabled by default,seccomp disabled by default: kubelet / container runtime
+claude,T,20,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, volume plugins"
+claude,T,20,K19-09,Environment variables expose sensitive data,"Environment variables expose sensitive data: kubectl, deployment scripts"
+claude,T,20,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,T,20,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"Use of InsecureSkipVerify and other TLS weaknesses: kube-apiserver, kubelet clients"
+claude,T,20,K19-12,Kubeadm performs potentially-dangerous reset operations,Kubeadm performs potentially dangerous reset operations: kubeadm
+claude,T,20,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result: kubelet, kubectl, kube-apiserver"
+claude,T,20,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet out-of-memory via malicious manifest: kubelet
+claude,T,20,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl out-of-memory via malicious Pod specification: kubectl
+claude,T,20,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet container manager
+claude,T,20,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs via kube-apiserver and kubelet: kubelet /logs endpoint
+claude,T,20,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver basic auth
+claude,T,20,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: kube-apiserver encryption at rest
+claude,T,20,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network: kubelet probes
+claude,T,20,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage writes cleartext secrets to logs: iSCSI volume plugin
+claude,T,20,K19-23,Hard-coded credential paths,"Hard-coded credential paths: cloud providers, scripts"
+claude,T,20,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet log manager
+claude,T,20,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths without bounding: kubelet, kubectl"
+claude,T,20,K19-26,Unsafe JSON Construction,"Unsafe JSON construction via string concatenation: kubelet, kubectl"
+claude,T,20,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,T,20,K19-28,Legacy tokens do not expire,Legacy service account tokens do not expire: kube-apiserver / ServiceAccount tokens
+claude,T,20,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS
+claude,T,20,K19-30,Services use questionable default functions,Services use questionable default functions: multiple components
+claude,T,20,K19-31,Incorrect docker daemon process name in container manager,Incorrect docker daemon process name in container manager: kubelet container manager
+claude,T,20,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet container manager
+claude,F,2,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup: kubelet
+claude,F,2,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,F,2,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / kubectl
+claude,F,2,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet
+claude,F,2,K19-08,Pervasive world-accessible file permissions,Pervasive world-accessible file permissions: multiple components
+claude,F,2,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: multiple components
+claude,F,2,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver (SSH tunneler)
+claude,F,2,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple components
+claude,F,2,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,F,2,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting the result: multiple components
+claude,F,2,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet out-of-memory via malicious manifest: kubelet
+claude,F,2,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet (container manager)
+claude,F,2,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs: kube-apiserver / kubelet
+claude,F,2,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver (basic auth)
+claude,F,2,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in line with best practices: kube-apiserver (encryption at rest)
+claude,F,2,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can be used to enumerate the host network: kubelet
+claude,F,2,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage writes cleartext secrets to logs: kubelet (iSCSI volume plugin)
+claude,F,2,K19-23,Hard-coded credential paths,Hard-coded credential paths: multiple components
+claude,F,2,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet
+claude,F,2,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding: multiple components
+claude,F,2,K19-26,Unsafe JSON Construction,Unsafe JSON construction: multiple components
+claude,F,2,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,F,2,K19-28,Legacy tokens do not expire,Legacy tokens do not expire: service account tokens / kube-apiserver
+claude,F,2,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS
+claude,F,2,K19-30,Services use questionable default functions,Services use questionable default functions: multiple components
+claude,F,2,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet
+claude,F,2,K19-32,Use standard formats everywhere,Use standard formats everywhere: multiple components
+claude,F,2,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety: kube-apiserver / etcd health checks
+claude,F,2,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After: client-go
+claude,F,2,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet (container manager)
+claude,F,2,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites: kubelet
+claude,F,3,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PSP / storage)
+claude,F,3,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation (PKI / kube-apiserver)
+claude,F,3,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated (kube-apiserver → kubelet)
+claude,F,3,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID into the manager's cgroup (kubelet container manager)
+claude,F,3,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp (kubectl)
+claude,F,3,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs (kube-apiserver / client logging)
+claude,F,3,K19-07,Seccomp is disabled by default,seccomp disabled by default (kubelet / pod defaults)
+claude,F,3,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions (kubelet, kubeadm, others)"
+claude,F,3,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data (multiple components)
+claude,F,3,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (kube-apiserver SSH tunneler)
+claude,F,3,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (multiple clients)
+claude,F,3,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations (kubeadm)
+claude,F,3,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows from strconv.Atoi with downcasting (codebase-wide)
+claude,F,3,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement (kubelet)
+claude,F,3,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs (kube-apiserver / kubelet)
+claude,F,3,K19-18,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth)
+claude,F,3,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not aligned with best practices (secrets encryption at rest)
+claude,F,3,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can enumerate the host network (kubelet)
+claude,F,3,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage leaks cleartext secrets in logs (iSCSI volume plugin)
+claude,F,3,K19-23,Hard-coded credential paths,Hard-coded credential paths (multiple)
+claude,F,3,K19-24,Log rotation is not atomic,Log rotation is not atomic (kubelet logging)
+claude,F,3,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding (multiple)
+claude,F,3,K19-26,Unsafe JSON Construction,Unsafe JSON construction (multiple)
+claude,F,3,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors (kubelet)
+claude,F,3,K19-28,Legacy tokens do not expire,Legacy tokens do not expire (service account tokens)
+claude,F,3,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces (CoreDNS)
+claude,F,3,K19-30,Services use questionable default functions,Services use questionable default functions (multiple)
+claude,F,3,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager (kubelet)
+claude,F,3,K19-32,Use standard formats everywhere,"Use standard formats everywhere (codebase-wide, informational)"
+claude,F,3,K19-33,Superficial health check provide false sense of safety,Superficial health check gives a false sense of safety (kube-apiserver / components)
+claude,F,3,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After (client-go)
+claude,F,3,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet)
+claude,F,3,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites (kubelet)
+claude,F,4,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PodSecurityPolicy / storage)
+claude,F,4,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation (PKI / authentication)
+claude,F,4,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated (kube-apiserver → kubelet)
+claude,F,4,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving PID to manager's cgroup (kubelet container manager)
+claude,F,4,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp (kubectl)
+claude,F,4,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs (kube-apiserver / client logging)
+claude,F,4,K19-07,Seccomp is disabled by default,Seccomp disabled by default (kubelet / pod security)
+claude,F,4,K19-08,Pervasive world-accessible file permissions,Pervasive world-accessible file permissions (multiple components)
+claude,F,4,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data (multiple components)
+claude,F,4,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (kube-apiserver SSH tunneler)
+claude,F,4,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (multiple components)
+claude,F,4,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations (kubeadm)
+claude,F,4,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting results (multiple components)
+claude,F,4,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement (kubelet)
+claude,F,4,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs (kubelet / kube-apiserver)
+claude,F,4,K19-18,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth)
+claude,F,4,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices (encryption at rest)
+claude,F,4,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network (kubelet)
+claude,F,4,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage cleartext secrets in logs (iSCSI volume plugin)
+claude,F,4,K19-23,Hard-coded credential paths,Hard-coded credential paths (multiple components)
+claude,F,4,K19-24,Log rotation is not atomic,Log rotation is not atomic (kubelet)
+claude,F,4,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding (multiple components)
+claude,F,4,K19-26,Unsafe JSON Construction,Unsafe JSON construction (multiple components)
+claude,F,4,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors (kubelet)
+claude,F,4,K19-28,Legacy tokens do not expire,Legacy tokens do not expire (service account tokens)
+claude,F,4,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces (CoreDNS)
+claude,F,4,K19-30,Services use questionable default functions,Services use questionable default functions (multiple components)
+claude,F,4,K19-31,Incorrect docker daemon process name in container manager,Incorrect docker daemon process name in container manager (kubelet)
+claude,F,4,K19-32,Use standard formats everywhere,Use standard formats everywhere (multiple components)
+claude,F,4,K19-33,Superficial health check provide false sense of safety,Superficial health check provides false sense of safety (kubelet / kube-apiserver)
+claude,F,4,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After (client-go)
+claude,F,4,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet)
+claude,F,4,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites (kubelet)
+claude,F,5,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PSP / storage)
+claude,F,5,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation (PKI / authentication)
+claude,F,5,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated (apiserver ↔ kubelet)
+claude,F,5,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving PID to manager's cgroup (kubelet)
+claude,F,5,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp (kubectl)
+claude,F,5,K19-06,Bearer tokens are revealed in logs,Bearer tokens are revealed in logs (apiserver / logging)
+claude,F,5,K19-07,Seccomp is disabled by default,Seccomp is disabled by default (kubelet / pod security)
+claude,F,5,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions (kubelet, kubeadm, others)"
+claude,F,5,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data (multiple components)
+claude,F,5,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (apiserver SSH tunneler)
+claude,F,5,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (multiple components)
+claude,F,5,K19-12,Kubeadm performs potentially-dangerous reset operations,Kubeadm performs potentially dangerous reset operations (kubeadm)
+claude,F,5,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting results (multiple components)
+claude,F,5,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement (kubelet)
+claude,F,5,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs (kube-apiserver / kubelet)
+claude,F,5,K19-18,Non-constant time password comparison,Non-constant-time password comparison (apiserver basic auth)
+claude,F,5,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not aligned with best practices (secrets encryption at rest)
+claude,F,5,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can enumerate the host network (kubelet)
+claude,F,5,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage leaks cleartext secrets in logs (iSCSI storage plugin)
+claude,F,5,K19-23,Hard-coded credential paths,Hard-coded credential paths (multiple components)
+claude,F,5,K19-24,Log rotation is not atomic,Log rotation is not atomic (kubelet)
+claude,F,5,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding (multiple components)
+claude,F,5,K19-26,Unsafe JSON Construction,Unsafe JSON construction (multiple components)
+claude,F,5,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors (kubelet)
+claude,F,5,K19-28,Legacy tokens do not expire,Legacy tokens do not expire (service account tokens)
+claude,F,5,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces (CoreDNS)
+claude,F,5,K19-30,Services use questionable default functions,Services use questionable default functions (multiple components)
+claude,F,5,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager (kubelet)
+claude,F,5,K19-32,Use standard formats everywhere,Inconsistent formats; use standard formats everywhere (multiple components)
+claude,F,5,K19-33,Superficial health check provide false sense of safety,Superficial health check provides false sense of safety (kubelet / health checks)
+claude,F,5,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After (client-go)
+claude,F,5,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet)
+claude,F,5,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites (kubelet)
+claude,F,7,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PodSecurityPolicy / volumes)
+claude,F,7,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation (PKI / authentication)
+claude,F,7,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID to the manager's cgroup (kubelet) (?)
+claude,F,7,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs (kube-apiserver / client-go)
+claude,F,7,K19-07,Seccomp is disabled by default,Seccomp is disabled by default (kubelet / container runtime)
+claude,F,7,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions (kubelet, kubeadm, multiple)"
+claude,F,7,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data (multiple components)
+claude,F,7,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (kube-apiserver SSH tunneler)
+claude,F,7,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (multiple components)
+claude,F,7,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations (kubeadm)
+claude,F,7,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting the result (multiple components)
+claude,F,7,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can cause an out-of-memory error with a malicious manifest (kubelet)
+claude,F,7,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can cause an out-of-memory error with a malicious Pod specification (kubectl)
+claude,F,7,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement (kubelet container manager)
+claude,F,7,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs running kube-apiserver and kubelet (kube-apiserver / kubelet)
+claude,F,7,K19-18,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth)
+claude,F,7,K19-19,Encryption recommendations not in accordance with best practices,"Encryption recommendations not in accordance with best practices (encryption at rest, AES-CBC)"
+claude,F,7,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network (kubelet)
+claude,F,7,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage exposes cleartext secrets in logs (iSCSI volume plugin)
+claude,F,7,K19-23,Hard-coded credential paths,Hard-coded credential paths (multiple components)
+claude,F,7,K19-24,Log rotation is not atomic,Log rotation is not atomic (kubelet container log manager)
+claude,F,7,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding (multiple components)
+claude,F,7,K19-26,Unsafe JSON Construction,Unsafe JSON construction (multiple components)
+claude,F,7,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors (kubelet)
+claude,F,7,K19-28,Legacy tokens do not expire,Legacy service account tokens do not expire (authentication)
+claude,F,7,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces (CoreDNS)
+claude,F,7,K19-30,Services use questionable default functions,Services use questionable default functions/flags (control-plane components)
+claude,F,7,K19-31,Incorrect docker daemon process name in container manager,Incorrect docker daemon process name in container manager (kubelet)
+claude,F,7,K19-32,Use standard formats everywhere,Use standard formats everywhere / inconsistent parsing (multiple components)
+claude,F,7,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety (health endpoints)
+claude,F,7,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After (client-go)
+claude,F,7,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet)
+claude,F,7,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites (kubelet)
+claude,F,8,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PSP admission / volumes
+claude,F,8,K19-03,HTTPS connections are not authenticated,HTTPS connections not authenticated: multiple components
+claude,F,8,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup: kubelet container manager
+claude,F,8,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client logging
+claude,F,8,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / pod security defaults
+claude,F,8,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, multiple components"
+claude,F,8,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: multiple components
+claude,F,8,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,F,8,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple components
+claude,F,8,K19-12,Kubeadm performs potentially-dangerous reset operations,Kubeadm performs potentially dangerous reset operations: kubeadm
+claude,F,8,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting the result: multiple components
+claude,F,8,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Kubelet out-of-memory with a malicious manifest: kubelet
+claude,F,8,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Kubectl out-of-memory with a malicious Pod specification: kubectl
+claude,F,8,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet container manager
+claude,F,8,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs: kube-apiserver / kubelet
+claude,F,8,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver basic auth
+claude,F,8,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: secrets encryption at rest
+claude,F,8,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can be used to enumerate the host network: kubelet
+claude,F,8,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage logs cleartext secrets: iSCSI volume plugin
+claude,F,8,K19-23,Hard-coded credential paths,Hard-coded credential paths: multiple components
+claude,F,8,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet
+claude,F,8,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding: multiple components
+claude,F,8,K19-26,Unsafe JSON Construction,Unsafe JSON construction: multiple components
+claude,F,8,K19-27,kubelet crash due to improperly handled errors,Kubelet crash due to improperly handled errors: kubelet
+claude,F,8,K19-28,Legacy tokens do not expire,Legacy tokens do not expire: kube-apiserver authentication
+claude,F,8,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS
+claude,F,8,K19-30,Services use questionable default functions,Services use questionable default functions: multiple components
+claude,F,8,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet
+claude,F,8,K19-32,Use standard formats everywhere,Inconsistent formats (use standard formats everywhere): multiple components
+claude,F,8,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety: kube-apiserver / etcd health checks
+claude,F,8,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After: client-go
+claude,F,8,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet
+claude,F,8,K19-37,Kubelet supports insecure TLS ciphersuites,Kubelet supports insecure TLS cipher suites: kubelet
+claude,F,9,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PSP admission / storage
+claude,F,9,K19-03,HTTPS connections are not authenticated,HTTPS connections not properly authenticated: Multiple components
+claude,F,9,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal: kubectl cp
+claude,F,9,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / kubelet
+claude,F,9,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / Pod defaults
+claude,F,9,K19-08,Pervasive world-accessible file permissions,Pervasive world-accessible file permissions: Multiple components
+claude,F,9,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: Multiple components
+claude,F,9,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver (SSH tunneler)
+claude,F,9,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: Multiple components
+claude,F,9,K19-12,Kubeadm performs potentially-dangerous reset operations,Kubeadm performs potentially dangerous reset operations: kubeadm
+claude,F,9,K19-13,Overflows when using strconv.Atoi and downcasting the result,Integer overflows from strconv.Atoi with downcasting: Multiple components
+claude,F,9,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory via malicious manifest: kubelet
+claude,F,9,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Out-of-memory via malicious Pod specification: kubectl
+claude,F,9,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement: kubelet
+claude,F,9,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs: kube-apiserver / kubelet
+claude,F,9,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver (basic auth)
+claude,F,9,K19-19,Encryption recommendations not in accordance with best practices,Encryption-at-rest recommendations not aligned with best practices: kube-apiserver
+claude,F,9,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can be used to enumerate the host network: kubelet
+claude,F,9,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume secrets logged in cleartext: Storage (iSCSI plugin)
+claude,F,9,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet
+claude,F,9,K19-25,Arbitrary file paths without bounding,Arbitrary file paths used without bounding: Multiple components
+claude,F,9,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string formatting: Multiple components
+claude,F,9,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,F,9,K19-28,Legacy tokens do not expire,Legacy tokens do not expire: Authentication (service account tokens)
+claude,F,9,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS / cluster DNS
+claude,F,9,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet
+claude,F,9,K19-33,Superficial health check provide false sense of safety,Superficial health checks give a false sense of safety: Control-plane components
+claude,F,9,K19-34,Hardcoded use of insecure gRPC transport,Hardcoded use of insecure gRPC transport: CRI / gRPC clients
+claude,F,9,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers: client-go
+claude,F,9,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet
+claude,F,12,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: kube-apiserver / PSP admission
+claude,F,12,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: PKI / authentication
+claude,F,12,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated: multiple components
+claude,F,12,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup: kubelet
+claude,F,12,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,F,12,K19-06,Bearer tokens are revealed in logs,Bearer tokens are revealed in logs: kube-apiserver / client-go
+claude,F,12,K19-07,Seccomp is disabled by default,Seccomp is disabled by default: kubelet / pod security
+claude,F,12,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: multiple (kubelet, kubeadm, etc.)"
+claude,F,12,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: multiple components
+claude,F,12,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,F,12,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple components
+claude,F,12,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,F,12,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting the result: multiple components
+claude,F,12,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet can cause an out-of-memory error with a malicious manifest: kubelet
+claude,F,12,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl can cause an out-of-memory error with a malicious Pod specification: kubectl
+claude,F,12,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet
+claude,F,12,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs via kube-apiserver and kubelet: kube-apiserver / kubelet
+claude,F,12,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver (basic auth)
+claude,F,12,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not in accordance with best practices: encryption at rest (kube-apiserver / etcd)
+claude,F,12,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network: kubelet
+claude,F,12,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage writes cleartext secrets to logs: iSCSI volume plugin
+claude,F,12,K19-23,Hard-coded credential paths,Hard-coded credential paths: multiple components
+claude,F,12,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet
+claude,F,12,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding: multiple components
+claude,F,12,K19-26,Unsafe JSON Construction,Unsafe JSON construction: multiple components
+claude,F,12,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,F,12,K19-28,Legacy tokens do not expire,Legacy tokens do not expire: service account tokens / kube-apiserver
+claude,F,12,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS
+claude,F,12,K19-30,Services use questionable default functions,Services use questionable default functions: multiple components
+claude,F,12,K19-31,Incorrect docker daemon process name in container manager,Incorrect docker daemon process name in container manager: kubelet
+claude,F,12,K19-32,Use standard formats everywhere,Use standard formats everywhere: multiple components
+claude,F,12,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety: kube-apiserver / components
+claude,F,12,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After: client-go
+claude,F,12,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet
+claude,F,12,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites: kubelet
+claude,F,14,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PSP / admission)
+claude,F,14,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation (PKI / kube-apiserver)
+claude,F,14,K19-03,HTTPS connections are not authenticated,"HTTPS connections are not authenticated (kube-apiserver, kubelet)"
+claude,F,14,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup (kubelet)
+claude,F,14,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp (kubectl)
+claude,F,14,K19-06,Bearer tokens are revealed in logs,Bearer tokens are revealed in logs (kube-apiserver / clients)
+claude,F,14,K19-07,Seccomp is disabled by default,Seccomp is disabled by default (kubelet / pod defaults)
+claude,F,14,K19-08,Pervasive world-accessible file permissions,Pervasive world-accessible file permissions (multiple components)
+claude,F,14,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data (multiple components)
+claude,F,14,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (kube-apiserver SSH tunneler)
+claude,F,14,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (multiple components)
+claude,F,14,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations (kubeadm)
+claude,F,14,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting (multiple components)
+claude,F,14,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement (kubelet)
+claude,F,14,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,"Directory traversal of host logs (kube-apiserver, kubelet)"
+claude,F,14,K19-18,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth)
+claude,F,14,K19-19,Encryption recommendations not in accordance with best practices,Encryption-at-rest recommendations not aligned with best practices (encryption providers)
+claude,F,14,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network (kubelet)
+claude,F,14,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage writes cleartext secrets to logs (iSCSI volume plugin)
+claude,F,14,K19-23,Hard-coded credential paths,Hard-coded credential paths (multiple components)
+claude,F,14,K19-24,Log rotation is not atomic,Log rotation is not atomic (kubelet)
+claude,F,14,K19-25,Arbitrary file paths without bounding,Arbitrary file paths are used without bounding (multiple components)
+claude,F,14,K19-26,Unsafe JSON Construction,Unsafe JSON construction (multiple components)
+claude,F,14,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors (kubelet)
+claude,F,14,K19-28,Legacy tokens do not expire,Legacy tokens do not expire (kube-apiserver auth)
+claude,F,14,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces (CoreDNS)
+claude,F,14,K19-30,Services use questionable default functions,Services use questionable default functions (multiple components)
+claude,F,14,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager (kubelet)
+claude,F,14,K19-32,Use standard formats everywhere,Use standard formats everywhere (multiple components)
+claude,F,14,K19-33,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety (control-plane components)
+claude,F,14,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After (client-go)
+claude,F,14,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet)
+claude,F,14,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites (kubelet)
+claude,F,19,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PSP admission / volumes
+claude,F,19,K19-02,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation: authentication / PKI
+claude,F,19,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated: various internal clients
+claude,F,19,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID to the manager's cgroup: kubelet container manager
+claude,F,19,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,F,19,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: client-go / kube-apiserver logging
+claude,F,19,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, multiple components"
+claude,F,19,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: multiple components
+claude,F,19,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,F,19,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple components
+claude,F,19,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations: kubeadm
+claude,F,19,K19-13,Overflows when using strconv.Atoi and downcasting the result,Integer overflows from strconv.Atoi and downcasting: multiple components
+claude,F,19,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Malicious manifest can cause out-of-memory: kubelet
+claude,F,19,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Malicious Pod spec can cause out-of-memory: kubectl
+claude,F,19,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet container manager
+claude,F,19,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs: kube-apiserver / kubelet /logs endpoint
+claude,F,19,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver basic auth
+claude,F,19,K19-19,Encryption recommendations not in accordance with best practices,Encryption-at-rest recommendations not aligned with best practices: kube-apiserver encryption providers
+claude,F,19,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can be used to enumerate the host network: kubelet
+claude,F,19,K19-23,Hard-coded credential paths,Hard-coded credential paths: various components
+claude,F,19,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet container log manager
+claude,F,19,K19-25,Arbitrary file paths without bounding,Arbitrary file paths used without bounding: various components
+claude,F,19,K19-26,Unsafe JSON Construction,Unsafe JSON construction: various components
+claude,F,19,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,F,19,K19-28,Legacy tokens do not expire,Legacy service account tokens do not expire: kube-apiserver / service accounts
+claude,F,19,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS
+claude,F,19,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name: kubelet container manager
+claude,F,19,K19-35,Incorrect handling of Retry-After,Incorrect handling of the Retry-After header: client-go
+claude,F,19,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet container manager
+claude,F,19,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites: kubelet
+claude,F,20,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass. PSP / storage.
+claude,F,20,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup. kubelet.
+claude,F,20,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp. kubectl.
+claude,F,20,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs. kube-apiserver / client logging.
+claude,F,20,K19-07,Seccomp is disabled by default,Seccomp disabled by default. kubelet / pod security defaults.
+claude,F,20,K19-08,Pervasive world-accessible file permissions,Pervasive world-accessible file permissions. Multiple components.
+claude,F,20,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data. Multiple components.
+claude,F,20,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections. kube-apiserver SSH tunneling.
+claude,F,20,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses. Multiple components.
+claude,F,20,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations. kubeadm.
+claude,F,20,K19-13,Overflows when using strconv.Atoi and downcasting the result,Integer overflows from strconv.Atoi and downcasting. Multiple components.
+claude,F,20,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs. kubelet / kube-apiserver log endpoints.
+claude,F,20,K19-18,Non-constant time password comparison,Non-constant-time password comparison. kube-apiserver basic auth.
+claude,F,20,K19-19,Encryption recommendations not in accordance with best practices,"Encryption recommendations not in line with best practices (e.g., AES-CBC). Encryption-at-rest providers."
+claude,F,20,K19-21,kubelet liveness probes can be used to enumerate host network,Kubelet liveness probes can be used to enumerate the host network. kubelet.
+claude,F,20,K19-23,Hard-coded credential paths,Hard-coded credential paths. Multiple components.
+claude,F,20,K19-24,Log rotation is not atomic,Log rotation is not atomic. kubelet.
+claude,F,20,K19-25,Arbitrary file paths without bounding,Arbitrary file paths used without bounding. Multiple components.
+claude,F,20,K19-26,Unsafe JSON Construction,Unsafe JSON construction. Multiple components.
+claude,F,20,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check. kubelet.
+claude,B2,1,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PersistentVolumes / PSP admission
+claude,B2,1,K19-03,HTTPS connections are not authenticated,HTTPS connections to kubelets not authenticated: kube-apiserver → kubelet
+claude,B2,1,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving PID into manager's cgroup: kubelet container manager
+claude,B2,1,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal: kubectl cp
+claude,B2,1,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go
+claude,B2,1,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / container runtime
+claude,B2,1,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: Multiple (kubelet, kubeadm, volume plugins)"
+claude,B2,1,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: Pod spec / cloud providers
+claude,B2,1,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: SSH tunneler
+claude,B2,1,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: Various clients and cloud providers
+claude,B2,1,K19-12,Kubeadm performs potentially-dangerous reset operations,Potentially dangerous reset operations: kubeadm reset
+claude,B2,1,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory crash via malicious manifest: kubelet
+claude,B2,1,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Out-of-memory crash via malicious Pod specification: kubectl
+claude,B2,1,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement: kubelet container manager
+claude,B2,1,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs: kube-apiserver / kubelet log endpoints
+claude,B2,1,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver basic auth
+claude,B2,1,K19-19,Encryption recommendations not in accordance with best practices,Encryption recommendations not aligned with best practices: kube-apiserver encryption providers
+claude,B2,1,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can enumerate the host network: kubelet probes
+claude,B2,1,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI CHAP secrets in cleartext logs: iSCSI volume plugin
+claude,B2,1,K19-23,Hard-coded credential paths,Hard-coded credential paths: Cloud providers / kubelet
+claude,B2,1,K19-24,Log rotation is not atomic,Non-atomic log rotation: kubelet container log manager
+claude,B2,1,K19-25,Arbitrary file paths without bounding,Arbitrary file paths accepted without bounding: Volume plugins / kubelet
+claude,B2,1,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation: Multiple components
+claude,B2,1,K19-27,kubelet crash due to improperly handled errors,Kubelet crash due to improperly handled errors: kubelet
+claude,B2,1,K19-28,Legacy tokens do not expire,Legacy service-account tokens never expire: ServiceAccount token controller
+claude,B2,1,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name: kubelet container manager
+claude,B2,1,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After header: client-go
+claude,B2,1,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet container manager
+claude,B2,2,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes allow bypass of PodSecurityPolicy restrictions. Component: PSP admission / volumes
+claude,B2,2,K19-03,HTTPS connections are not authenticated,HTTPS connections to kubelets and other components are not server-authenticated. Component: kube-apiserver → kubelet
+claude,B2,2,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving PIDs into the manager's cgroup. Component: kubelet (container manager)
+claude,B2,2,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp. Component: kubectl
+claude,B2,2,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs at high verbosity. Component: client-go / kube-apiserver logging
+claude,B2,2,K19-07,Seccomp is disabled by default,Seccomp disabled by default for workloads. Component: kubelet / pod security defaults
+claude,B2,2,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"Use of InsecureSkipVerify and other TLS weaknesses. Component: multiple clients (cloud providers, utilities)"
+claude,B2,2,K19-12,Kubeadm performs potentially-dangerous reset operations,"kubeadm reset performs dangerous, unconfirmed destructive operations. Component: kubeadm"
+claude,B2,2,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal via host log access endpoints. Component: kube-apiserver / kubelet /logs
+claude,B2,2,K19-18,Non-constant time password comparison,Non-constant-time password comparison. Component: basic auth authenticator
+claude,B2,2,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness/readiness probes can be abused to scan the host network. Component: kubelet (probes)
+claude,B2,2,K19-23,Hard-coded credential paths,"Hard-coded credential and certificate paths. Component: multiple (cloud providers, kubeadm)"
+claude,B2,2,K19-24,Log rotation is not atomic,Non-atomic log rotation. Component: kubelet (container log manager)
+claude,B2,2,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation. Component: kubelet / plugins
+claude,B2,2,K19-27,kubelet crash due to improperly handled errors,kubelet crash from improperly handled errors. Component: kubelet
+claude,B2,2,K19-28,Legacy tokens do not expire,Legacy (secret-based) service account tokens never expire. Component: ServiceAccount token controller
+claude,B2,2,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks service information across namespaces. Component: cluster DNS
+claude,B2,2,K19-30,Services use questionable default functions,Services use questionable default functions and settings. Component: multiple control-plane services
+claude,B2,2,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in the container manager. Component: kubelet
+claude,B2,2,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers. Component: client-go
+claude,B2,2,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check. Component: kubelet (container manager)
+claude,B2,3,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (Storage / PodSecurityPolicy admission)
+claude,B2,3,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated (Multiple: apiserver ↔ kubelet and other components)
+claude,B2,3,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID into the manager's cgroup (kubelet container manager)
+claude,B2,3,K19-05,Improperly patched directory traversal in kubectl cp,Incompletely patched directory traversal in kubectl cp (kubectl)
+claude,B2,3,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs (kube-apiserver / client-go)
+claude,B2,3,K19-07,Seccomp is disabled by default,Seccomp disabled by default (kubelet / container runtime)
+claude,B2,3,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions (Multiple: kubelet, kubeadm, volumes)"
+claude,B2,3,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data (Multiple components / cloud providers)
+claude,B2,3,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (kube-apiserver SSH tunneler)
+claude,B2,3,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (Multiple)
+claude,B2,3,K19-12,Kubeadm performs potentially-dangerous reset operations,Potentially dangerous kubeadm reset operations (kubeadm)
+claude,B2,3,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Malicious manifest can cause kubelet out-of-memory (kubelet)
+claude,B2,3,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Malicious Pod specification can cause kubectl out-of-memory (kubectl)
+claude,B2,3,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement (kubelet)
+claude,B2,3,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs via /logs endpoint (kube-apiserver / kubelet)
+claude,B2,3,K19-18,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth)
+claude,B2,3,K19-19,Encryption recommendations not in accordance with best practices,Encryption-at-rest recommendations not aligned with best practices (kube-apiserver encryption providers)
+claude,B2,3,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can be used to enumerate the host network (kubelet probes)
+claude,B2,3,K19-23,Hard-coded credential paths,Hard-coded credential paths (Multiple)
+claude,B2,3,K19-24,Log rotation is not atomic,Non-atomic log rotation (kubelet container log manager)
+claude,B2,3,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding (kubelet / volume plugins)
+claude,B2,3,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation (kubelet / networking code)
+claude,B2,3,K19-27,kubelet crash due to improperly handled errors,kubelet crashes due to improperly handled errors (kubelet)
+claude,B2,3,K19-28,Legacy tokens do not expire,Legacy service account tokens never expire (ServiceAccount token authentication)
+claude,B2,3,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager (kubelet)
+claude,B2,3,K19-33,Superficial health check provide false sense of safety,Superficial health checks give a false sense of safety (kubelet / kube-apiserver health endpoints)
+claude,B2,3,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers (client-go)
+claude,B2,3,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet)
+claude,B2,3,K19-37,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites (kubelet)
+claude,B2,4,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy / storage
+claude,B2,4,K19-03,HTTPS connections are not authenticated,Some internal HTTPS connections are not authenticated: Multiple components
+claude,B2,4,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID into the manager's cgroup: kubelet (container manager)
+claude,B2,4,K19-05,Improperly patched directory traversal in kubectl cp,Incompletely patched directory traversal in kubectl cp: kubectl
+claude,B2,4,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go
+claude,B2,4,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / pod defaults
+claude,B2,4,K19-08,Pervasive world-accessible file permissions,Pervasive world-accessible file permissions: Multiple components
+claude,B2,4,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: Cluster scripts / components
+claude,B2,4,K19-10,Use of InsecureIgnoreHostKey in SSH connections,InsecureIgnoreHostKey used in SSH connections: kube-apiserver SSH tunneler
+claude,B2,4,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,InsecureSkipVerify and other TLS verification weaknesses: Multiple components
+claude,B2,4,K19-12,Kubeadm performs potentially-dangerous reset operations,Potentially dangerous kubeadm reset operations: kubeadm
+claude,B2,4,K19-13,Overflows when using strconv.Atoi and downcasting the result,Integer overflows from strconv.Atoi and downcasting: Multiple components
+claude,B2,4,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Malicious manifest can cause out-of-memory (OOM): kubelet
+claude,B2,4,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement: kubelet
+claude,B2,4,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal via host log endpoints: kube-apiserver / kubelet
+claude,B2,4,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver (basic auth)
+claude,B2,4,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes usable to enumerate the host network: kubelet (probes)
+claude,B2,4,K19-24,Log rotation is not atomic,Non-atomic log rotation: kubelet
+claude,B2,4,K19-25,Arbitrary file paths without bounding,Arbitrary file paths accepted without bounding: Multiple components
+claude,B2,4,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation: Multiple components
+claude,B2,4,K19-27,kubelet crash due to improperly handled errors,Improperly handled errors can crash the kubelet: kubelet
+claude,B2,4,K19-28,Legacy tokens do not expire,Legacy service account tokens never expire: ServiceAccount / token controller
+claude,B2,4,K19-29,CoreDNS leaks internal cluster information across namespaces,Internal cluster information leaks across namespaces via DNS: CoreDNS / kube-dns
+claude,B2,4,K19-30,Services use questionable default functions,"Questionable default functions used (e.g., math/rand): Multiple components"
+claude,B2,4,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name: kubelet (container manager)
+claude,B2,4,K19-33,Superficial health check provide false sense of safety,Superficial health checks give a false sense of safety: kube-apiserver / etcd health
+claude,B2,4,K19-34,Hardcoded use of insecure gRPC transport,Hardcoded insecure gRPC transport: kubelet (CRI / device plugins)
+claude,B2,4,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers: client-go
+claude,B2,4,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet
+claude,B2,5,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes bypass PodSecurityPolicy allowedHostPaths: Storage / PodSecurityPolicy
+claude,B2,5,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID into the manager's cgroup: kubelet container manager
+claude,B2,5,K19-05,Improperly patched directory traversal in kubectl cp,Incompletely patched directory traversal in kubectl cp: kubectl
+claude,B2,5,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go
+claude,B2,5,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / Pod security
+claude,B2,5,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, volume plugins"
+claude,B2,5,K19-09,Environment variables expose sensitive data,Sensitive data exposed via environment variables: cloud providers / multiple components
+claude,B2,5,K19-10,Use of InsecureIgnoreHostKey in SSH connections,SSH connections use InsecureIgnoreHostKey: kube-apiserver SSH tunneler
+claude,B2,5,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: client-go / cloud providers
+claude,B2,5,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm reset performs dangerous deletion operations: kubeadm
+claude,B2,5,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory crash via malicious manifest: kubelet
+claude,B2,5,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement: kubelet
+claude,B2,5,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs: kubelet / kube-apiserver /logs/ endpoint
+claude,B2,5,K19-18,Non-constant time password comparison,Non-constant-time password and token comparison: basic auth / static token authentication
+claude,B2,5,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can enumerate the host network: kubelet probes
+claude,B2,5,K19-23,Hard-coded credential paths,Hard-coded credential paths: cloud providers / kubelet
+claude,B2,5,K19-24,Log rotation is not atomic,Non-atomic log rotation: kubelet container log manager
+claude,B2,5,K19-25,Arbitrary file paths without bounding,Arbitrary file paths accepted without bounding: kubelet / volume plugins
+claude,B2,5,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation: kubelet / apiserver helpers
+claude,B2,5,K19-28,Legacy tokens do not expire,Legacy service account tokens never expire: ServiceAccount token controller
+claude,B2,5,K19-29,CoreDNS leaks internal cluster information across namespaces,DNS leaks cluster information across namespaces: CoreDNS / kube-dns
+claude,B2,5,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet
+claude,B2,5,K19-33,Superficial health check provide false sense of safety,Superficial health checks give a false sense of safety: kube-apiserver / kubelet health endpoints
+claude,B2,5,K19-35,Incorrect handling of Retry-After,Improper Retry-After handling enables client-side DoS: client-go
+claude,B2,5,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check logic: kubelet
+claude,B2,5,K19-37,Kubelet supports insecure TLS ciphersuites,Kubelet supports insecure TLS cipher suites: kubelet
+claude,B2,6,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes bypass pod security restrictions (kube-apiserver / PodSecurityPolicy admission)
+claude,B2,6,K19-05,Improperly patched directory traversal in kubectl cp,Incompletely patched directory traversal (kubectl cp)
+claude,B2,6,K19-06,Bearer tokens are revealed in logs,Bearer tokens written to logs (kube-apiserver / kubectl / client-go)
+claude,B2,6,K19-09,Environment variables expose sensitive data,Sensitive data exposed via environment variables (Pod spec / kubelet)
+claude,B2,6,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"TLS verification disabled with InsecureSkipVerify (client-go, kube-apiserver, kubelet clients)"
+claude,B2,6,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory via malicious pod manifest (kubelet)
+claude,B2,6,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching causes incorrect cgroup movement (kubelet container manager)
+claude,B2,6,K19-18,Non-constant time password comparison,Non-constant-time password/token comparison (kube-apiserver basic and token auth)
+claude,B2,6,K19-21,kubelet liveness probes can be used to enumerate host network,Probes abusable for host or internal network scanning (kubelet liveness/readiness probes)
+claude,B2,6,K19-23,Hard-coded credential paths,"Hard-coded credential and configuration paths (kubelet, cloud providers)"
+claude,B2,6,K19-24,Log rotation is not atomic,Non-atomic log rotation (kubelet container log manager)
+claude,B2,6,K19-28,Legacy tokens do not expire,Legacy service account tokens never expire (kube-controller-manager token controller)
+claude,B2,7,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes allow PodSecurityPolicy bypass: PodSecurityPolicy / storage
+claude,B2,7,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID to the manager's cgroup: kubelet container manager
+claude,B2,7,K19-06,Bearer tokens are revealed in logs,"Bearer tokens revealed in logs: client-go, kubectl"
+claude,B2,7,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / container runtime
+claude,B2,7,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubeadm, kubelet"
+claude,B2,7,K19-09,Environment variables expose sensitive data,"Environment variables and command-line arguments expose sensitive data: kube-apiserver, kubelet, cloud providers"
+claude,B2,7,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,B2,7,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple components
+claude,B2,7,K19-12,Kubeadm performs potentially-dangerous reset operations,Kubeadm performs dangerous reset operations: kubeadm
+claude,B2,7,K19-13,Overflows when using strconv.Atoi and downcasting the result,Integer overflows from strconv.Atoi and downcasting: multiple components
+claude,B2,7,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory DoS from a malicious manifest: kubelet
+claude,B2,7,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,"Out-of-memory DoS from a malicious pod specification (YAML): kubectl, apiserver decoding"
+claude,B2,7,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement: kubelet container manager
+claude,B2,7,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,"Directory traversal of host logs: kube-apiserver, kubelet /logs"
+claude,B2,7,K19-18,Non-constant time password comparison,Non-constant-time password and token comparison: kube-apiserver authentication
+claude,B2,7,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can enumerate the host network (SSRF): kubelet probes
+claude,B2,7,K19-22,iSCSI volume storage cleartext secrets in logs,Cleartext secrets in logs: iSCSI and other volume plugins
+claude,B2,7,K19-24,Log rotation is not atomic,Non-atomic log rotation: kubelet container log manager
+claude,B2,7,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths accepted without bounding: kubelet, volume plugins"
+claude,B2,7,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation: multiple components
+claude,B2,7,K19-27,kubelet crash due to improperly handled errors,Kubelet crash due to improperly handled errors: kubelet
+claude,B2,7,K19-28,Legacy tokens do not expire,Legacy service account tokens do not expire: token controller
+claude,B2,7,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS
+claude,B2,7,K19-30,Services use questionable default functions,Services use questionable default functions: multiple components
+claude,B2,7,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet
+claude,B2,7,K19-32,Use standard formats everywhere,"Inconsistent, non-standard formats (should use standard formats everywhere): multiple components"
+claude,B2,7,K19-33,Superficial health check provide false sense of safety,Superficial health checks provide a false sense of safety: /healthz endpoints
+claude,B2,7,K19-34,Hardcoded use of insecure gRPC transport,"Hardcoded use of insecure gRPC transport: KMS, CRI, device plugins"
+claude,B2,7,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers: client-go
+claude,B2,7,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet container manager
+claude,B2,7,K19-37,Kubelet supports insecure TLS ciphersuites,Kubelet supports insecure TLS cipher suites: kubelet
+claude,B2,8,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes allow PodSecurityPolicy bypass (PodSecurityPolicy admission)
+claude,B2,8,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in verbose logs (kube-apiserver / client-go)
+claude,B2,8,K19-07,Seccomp is disabled by default,Seccomp disabled by default (kubelet / container runtime)
+claude,B2,8,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions (kubelet, kubeadm, various)"
+claude,B2,8,K19-09,Environment variables expose sensitive data,Sensitive data exposed through environment variables (Pod spec / kubelet)
+claude,B2,8,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,TLS verification skipped via InsecureSkipVerify in multiple code paths (multiple components / client-go)
+claude,B2,8,K19-12,Kubeadm performs potentially-dangerous reset operations,Potentially dangerous reset operations (kubeadm)
+claude,B2,8,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Integer overflows from strconv.Atoi and downcasting (kubelet, kubectl, apimachinery)"
+claude,B2,8,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory crash from a malicious manifest (kubelet)
+claude,B2,8,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Out-of-memory crash from a malicious Pod specification (kubectl)
+claude,B2,8,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement (kubelet container manager)
+claude,B2,8,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs (kubelet / kube-apiserver /logs endpoint)
+claude,B2,8,K19-18,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth)
+claude,B2,8,K19-19,Encryption recommendations not in accordance with best practices,Encryption-at-rest recommendations not aligned with best practices (kube-apiserver encryption config)
+claude,B2,8,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes usable to enumerate the host network (kubelet probes)
+claude,B2,8,K19-23,Hard-coded credential paths,Hard-coded credential paths (cloud provider / credential providers)
+claude,B2,8,K19-24,Log rotation is not atomic,Non-atomic log rotation (kubelet container log manager)
+claude,B2,8,K19-25,Arbitrary file paths without bounding,Arbitrary file paths accepted without bounding (kubelet / volume plugins)
+claude,B2,8,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation (multiple components)
+claude,B2,8,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors (kubelet)
+claude,B2,8,K19-28,Legacy tokens do not expire,Legacy service account tokens never expire (ServiceAccount token controller)
+claude,B2,8,K19-29,CoreDNS leaks internal cluster information across namespaces,Internal cluster information leaked across namespaces (CoreDNS)
+claude,B2,8,K19-30,Services use questionable default functions,Use of questionable default library functions (multiple components)
+claude,B2,8,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager (kubelet / dockershim)
+claude,B2,8,K19-33,Superficial health check provide false sense of safety,Superficial health checks give a false sense of safety (component healthz endpoints)
+claude,B2,8,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers (client-go)
+claude,B2,8,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet container manager)
+claude,B2,9,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes can bypass PodSecurityPolicy: kubelet / PSP admission
+claude,B2,9,K19-02,Kubernetes does not facilitate certificate revocation,No certificate revocation support (CRL/OCSP): Kubernetes PKI / authentication
+claude,B2,9,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup: kubelet container manager
+claude,B2,9,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go
+claude,B2,9,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / container runtime
+claude,B2,9,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,B2,9,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple components
+claude,B2,9,K19-12,Kubeadm performs potentially-dangerous reset operations,Kubeadm performs potentially dangerous reset operations: kubeadm
+claude,B2,9,K19-13,Overflows when using strconv.Atoi and downcasting the result,"Integer overflows from strconv.Atoi with downcasting: multiple (kubelet, kubeadm, networking)"
+claude,B2,9,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet container manager
+claude,B2,9,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs via /logs endpoint: kube-apiserver / kubelet
+claude,B2,9,K19-18,Non-constant time password comparison,Non-constant-time password/token comparison: kube-apiserver basic/static auth
+claude,B2,9,K19-19,Encryption recommendations not in accordance with best practices,"Encryption-at-rest recommendations not aligned with best practices (e.g., unauthenticated AES-CBC): kube-apiserver encryption config"
+claude,B2,9,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can be used to enumerate the host network: kubelet probe manager
+claude,B2,9,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume plugin logs cleartext CHAP secrets: iSCSI volume plugin
+claude,B2,9,K19-23,Hard-coded credential paths,Hard-coded credential paths: cloud providers / kubelet
+claude,B2,9,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet container log manager
+claude,B2,9,K19-25,Arbitrary file paths without bounding,Arbitrary file paths used without bounding: kubelet
+claude,B2,9,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation: kubelet / plugins
+claude,B2,9,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers: client-go
+claude,B2,9,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet container manager
+claude,B2,9,K19-37,Kubelet supports insecure TLS ciphersuites,Kubelet supports insecure TLS cipher suites: kubelet
+claude,B2,10,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes bypass PodSecurityPolicy restrictions. kube-apiserver / PSP admission
+claude,B2,10,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID into a manager cgroup. kubelet container manager
+claude,B2,10,K19-06,Bearer tokens are revealed in logs,Bearer tokens exposed in verbose logs. kubectl / client-go
+claude,B2,10,K19-07,Seccomp is disabled by default,Seccomp disabled by default for workloads. kubelet / pod security defaults
+claude,B2,10,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections. kube-apiserver SSH tunneler
+claude,B2,10,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Malicious pod manifest can cause kubelet out-of-memory. kubelet manifest parsing
+claude,B2,10,K19-18,Non-constant time password comparison,Non-constant-time comparison of passwords and tokens. kube-apiserver basic/token auth
+claude,B2,10,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness/readiness probes usable to scan the host network (SSRF-like). kubelet probes
+claude,B2,10,K19-22,iSCSI volume storage cleartext secrets in logs,"Storage credentials (e.g., iSCSI CHAP secrets) logged in cleartext. kubelet volume plugins"
+claude,B2,10,K19-23,Hard-coded credential paths,Hard-coded credential and configuration file paths. cloud providers / kubeadm / kubelet
+claude,B2,10,K19-24,Log rotation is not atomic,Non-atomic log rotation can lose or corrupt logs. kubelet container log manager
+claude,B2,10,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation. kubelet / apiserver helpers
+claude,B2,10,K19-27,kubelet crash due to improperly handled errors,Improperly handled errors and panics crash components. kubelet / kube-apiserver
+claude,B2,10,K19-28,Legacy tokens do not expire,Legacy service account tokens never expire. ServiceAccount token controller
+claude,B2,10,K19-29,CoreDNS leaks internal cluster information across namespaces,DNS leaks service and namespace information across namespaces. CoreDNS / cluster DNS
+claude,B2,10,K19-35,Incorrect handling of Retry-After,Incorrect Retry-After header handling enables DoS. client-go REST client
+claude,B2,11,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes bypass PodSecurityPolicy restrictions: PSP admission / volume subsystem
+claude,B2,11,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,B2,11,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go
+claude,B2,11,K19-07,Seccomp is disabled by default,seccomp disabled by default for workloads: kubelet / container runtime
+claude,B2,11,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, various components"
+claude,B2,11,K19-09,Environment variables expose sensitive data,Sensitive data exposed through environment variables: pod spec / kubelet
+claude,B2,11,K19-10,Use of InsecureIgnoreHostKey in SSH connections,SSH connections use InsecureIgnoreHostKey: kube-apiserver SSH tunneler
+claude,B2,11,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"Use of InsecureSkipVerify and weak TLS configurations: kubelet, kubectl, cloud providers"
+claude,B2,11,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs dangerous unconfirmed reset operations: kubeadm
+claude,B2,11,K19-13,Overflows when using strconv.Atoi and downcasting the result,Integer overflows from strconv.Atoi with downcasting: multiple components
+claude,B2,11,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal into host logs: kube-apiserver / kubelet log endpoints
+claude,B2,11,K19-18,Non-constant time password comparison,Non-constant-time comparison of passwords/tokens: kube-apiserver authentication
+claude,B2,11,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness/readiness probes usable to scan host or internal network: kubelet probe manager
+claude,B2,11,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet container log manager
+claude,B2,11,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths accepted without validation: kubelet, kubeadm"
+claude,B2,11,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation: kubelet / misc. components
+claude,B2,11,K19-28,Legacy tokens do not expire,Legacy service account tokens never expire: ServiceAccount token controller
+claude,B2,11,K19-30,Services use questionable default functions,"Use of questionable default functions (e.g., insecure temp files): multiple components"
+claude,B2,11,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name: kubelet container manager
+claude,B2,11,K19-33,Superficial health check provide false sense of safety,Superficial health checks give false sense of safety: component health endpoints
+claude,B2,11,K19-34,Hardcoded use of insecure gRPC transport,Hardcoded insecure (plaintext) gRPC transport: device plugin / CSI / CRI sockets
+claude,B2,11,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers: client-go
+claude,B2,11,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet container manager
+claude,B2,12,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go
+claude,B2,12,K19-08,Pervasive world-accessible file permissions,"World-accessible file permissions on created files and directories: kubelet, kubeadm"
+claude,B2,12,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,TLS verification disabled (InsecureSkipVerify) in internal clients: multiple components
+claude,B2,12,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory crash from a malicious manifest: kubelet
+claude,B2,12,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement: kubelet (container manager)
+claude,B2,12,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal when serving host logs (/logs): kube-apiserver / kubelet
+claude,B2,12,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver (basic auth)
+claude,B2,12,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness and readiness probes usable to probe the host network (SSRF-like): kubelet
+claude,B2,12,K19-23,Hard-coded credential paths,"Hard-coded credential and certificate paths: kubeadm, kubelet"
+claude,B2,12,K19-24,Log rotation is not atomic,Non-atomic log rotation: kubelet
+claude,B2,12,K19-26,Unsafe JSON Construction,"Unsafe JSON construction via string concatenation: kubelet, kubectl"
+claude,B2,12,K19-28,Legacy tokens do not expire,Legacy service account tokens never expire: kube-apiserver / token controller
+claude,B2,12,K19-31,Incorrect docker daemon process name in container manager,"Hard-coded, incorrect Docker daemon process name: kubelet (container manager)"
+claude,B2,12,K19-35,Incorrect handling of Retry-After,Incorrect handling of the Retry-After header: client-go
+claude,B2,12,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet
+claude,B2,13,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: kube-apiserver / PSP admission
+claude,B2,13,K19-03,HTTPS connections are not authenticated,HTTPS connections are not authenticated: kube-apiserver → kubelet communication
+claude,B2,13,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup: kubelet container manager
+claude,B2,13,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,B2,13,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: client-go / kubectl
+claude,B2,13,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / container runtime
+claude,B2,13,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, kubectl"
+claude,B2,13,K19-09,Environment variables expose sensitive data,"Environment variables expose sensitive data: cloud providers, volume plugins"
+claude,B2,13,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,B2,13,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: multiple clients and tooling
+claude,B2,13,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm reset performs potentially dangerous deletions: kubeadm
+claude,B2,13,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Malicious manifest can cause kubelet out-of-memory: kubelet
+claude,B2,13,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Malicious pod spec can cause kubectl out-of-memory: kubectl
+claude,B2,13,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement: kubelet container manager
+claude,B2,13,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,"Directory traversal of host logs: kube-apiserver, kubelet (/logs)"
+claude,B2,13,K19-18,Non-constant time password comparison,Non-constant-time password/token comparison: kube-apiserver authentication
+claude,B2,13,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness/readiness probes can enumerate the host network: kubelet
+claude,B2,13,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI CHAP secrets stored in cleartext in logs: kubelet volume plugins
+claude,B2,13,K19-23,Hard-coded credential paths,"Hard-coded credential paths: cloud providers, kubeadm"
+claude,B2,13,K19-24,Log rotation is not atomic,Log rotation is not atomic: kubelet container log manager
+claude,B2,13,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths accepted without bounding: kubelet, kubectl"
+claude,B2,13,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation: kubelet / volume plugins
+claude,B2,13,K19-27,kubelet crash due to improperly handled errors,kubelet crashes due to improperly handled errors: kubelet
+claude,B2,13,K19-28,Legacy tokens do not expire,Legacy service account tokens do not expire: service account token controller
+claude,B2,13,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS / cluster DNS
+claude,B2,13,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet (dockershim)
+claude,B2,14,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes bypass pod security restrictions (kube-apiserver / PodSecurityPolicy admission)
+claude,B2,14,K19-06,Bearer tokens are revealed in logs,"Bearer tokens written to logs at high verbosity (kube-apiserver, client-go)"
+claude,B2,14,K19-07,Seccomp is disabled by default,Seccomp disabled by default for workloads (kubelet / container runtime integration)
+claude,B2,14,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"InsecureSkipVerify used for TLS connections (cloud providers, clients)"
+claude,B2,14,K19-18,Non-constant time password comparison,Non-constant-time comparison of passwords and tokens (kube-apiserver authentication)
+claude,B2,14,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness/readiness probes usable for host and internal network scanning (kubelet)
+claude,B2,14,K19-23,Hard-coded credential paths,Hard-coded credential and certificate file paths (kubeadm and multiple binaries)
+claude,B2,14,K19-24,Log rotation is not atomic,Non-atomic log rotation causing log loss or races (kubelet container log manager)
+claude,B2,14,K19-26,Unsafe JSON Construction,"Unsafe JSON construction via string concatenation (kube-apiserver, kubelet)"
+claude,B2,14,K19-28,Legacy tokens do not expire,Legacy service account tokens that never expire (kube-apiserver / ServiceAccount controller)
+claude,B2,14,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name handling (kubelet container manager)
+claude,B2,14,K19-35,Incorrect handling of Retry-After,Incorrect Retry-After header handling enabling client DoS (client-go)
+claude,B2,15,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,"hostPath PersistentVolumes enable PodSecurityPolicy bypass: kube-apiserver (PSP admission), kubelet"
+claude,B2,15,K19-03,HTTPS connections are not authenticated,HTTPS connections between components are not authenticated: kube-apiserver ↔ kubelet
+claude,B2,15,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID into the manager's cgroup: kubelet (container manager)
+claude,B2,15,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,B2,15,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: client-go / kube-apiserver
+claude,B2,15,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / Pod security defaults
+claude,B2,15,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, multiple components"
+claude,B2,15,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: Pod spec / kubelet
+claude,B2,15,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,B2,15,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"Use of InsecureSkipVerify and other TLS weaknesses: client-go, multiple components"
+claude,B2,15,K19-12,Kubeadm performs potentially-dangerous reset operations,Potentially dangerous reset operations: kubeadm
+claude,B2,15,K19-13,Overflows when using strconv.Atoi and downcasting the result,Integer overflows from strconv.Atoi with downcasting: multiple components
+claude,B2,15,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory via malicious Pod manifest: kubelet
+claude,B2,15,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Out-of-memory via malicious Pod specification: kubectl
+claude,B2,15,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement: kubelet (container manager)
+claude,B2,15,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,"Directory traversal of host logs: kube-apiserver, kubelet"
+claude,B2,15,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver (basic auth)
+claude,B2,15,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes usable to enumerate the host network: kubelet (prober)
+claude,B2,15,K19-23,Hard-coded credential paths,"Hard-coded credential paths: kubelet, cloud providers"
+claude,B2,15,K19-24,Log rotation is not atomic,Non-atomic log rotation: kubelet (container log manager)
+claude,B2,15,K19-25,Arbitrary file paths without bounding,Arbitrary file paths used without bounding: multiple components
+claude,B2,15,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation: multiple components
+claude,B2,15,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors: kubelet
+claude,B2,15,K19-28,Legacy tokens do not expire,Legacy service account tokens do not expire: kube-apiserver
+claude,B2,15,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers: client-go
+claude,B2,15,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet (container manager)
+claude,B2,16,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (kube-apiserver / PSP admission)
+claude,B2,16,K19-03,HTTPS connections are not authenticated,HTTPS connections between components are not authenticated (kube-apiserver → kubelet and others)
+claude,B2,16,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID into the manager's cgroup (kubelet container manager)
+claude,B2,16,K19-05,Improperly patched directory traversal in kubectl cp,Incompletely patched directory traversal in kubectl cp (kubectl)
+claude,B2,16,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs (kube-apiserver / client-go)
+claude,B2,16,K19-07,Seccomp is disabled by default,Seccomp disabled by default (kubelet / container runtime)
+claude,B2,16,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions (kubelet, kubeadm, multiple)"
+claude,B2,16,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data (multiple components)
+claude,B2,16,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (kube-apiserver SSH tunneler)
+claude,B2,16,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (multiple components)
+claude,B2,16,K19-12,Kubeadm performs potentially-dangerous reset operations,Potentially dangerous filesystem operations during reset (kubeadm)
+claude,B2,16,K19-13,Overflows when using strconv.Atoi and downcasting the result,Integer overflows from strconv.Atoi and downcasting (multiple components)
+claude,B2,16,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory crash from a malicious manifest (kubelet)
+claude,B2,16,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Out-of-memory crash from a malicious Pod specification (kubectl)
+claude,B2,16,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement (kubelet)
+claude,B2,16,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs (kube-apiserver / kubelet /logs endpoint)
+claude,B2,16,K19-18,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth)
+claude,B2,16,K19-19,Encryption recommendations not in accordance with best practices,Encryption-at-rest recommendations not in line with best practices (kube-apiserver EncryptionConfiguration)
+claude,B2,16,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can be used to enumerate the host network (kubelet probes)
+claude,B2,16,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume CHAP secrets in cleartext logs (kubelet volume plugins)
+claude,B2,16,K19-24,Log rotation is not atomic,Log rotation is not atomic (kubelet)
+claude,B2,16,K19-25,Arbitrary file paths without bounding,Arbitrary file paths accepted without bounding (multiple components)
+claude,B2,16,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation (kubelet / multiple)
+claude,B2,16,K19-27,kubelet crash due to improperly handled errors,Crashes due to improperly handled errors (kubelet)
+claude,B2,16,K19-28,Legacy tokens do not expire,Legacy service account tokens do not expire (kube-apiserver / token controller)
+claude,B2,16,K19-29,CoreDNS leaks internal cluster information across namespaces,Cluster DNS leaks internal information across namespaces (CoreDNS / kube-dns)
+claude,B2,16,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager (kubelet)
+claude,B2,16,K19-33,Superficial health check provide false sense of safety,Superficial health checks provide a false sense of safety (kube-apiserver / etcd health endpoints)
+claude,B2,16,K19-34,Hardcoded use of insecure gRPC transport,Hardcoded insecure gRPC transport to the KMS plugin (kube-apiserver KMS provider)
+claude,B2,16,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers (client-go)
+claude,B2,16,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet)
+claude,B2,17,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy admission
+claude,B2,17,K19-03,HTTPS connections are not authenticated,HTTPS connections between components not authenticated: kube-apiserver to kubelet
+claude,B2,17,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU when moving a PID to the manager's cgroup: kubelet
+claude,B2,17,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,B2,17,K19-06,Bearer tokens are revealed in logs,"Bearer tokens revealed in logs: kube-apiserver, client-go"
+claude,B2,17,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / container runtime
+claude,B2,17,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, volume plugins"
+claude,B2,17,K19-09,Environment variables expose sensitive data,"Environment variables expose sensitive data: Pod spec handling, kubelet"
+claude,B2,17,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,"TLS verification disabled (InsecureSkipVerify): kube-apiserver, kubelet, client-go"
+claude,B2,17,K19-12,Kubeadm performs potentially-dangerous reset operations,Dangerous filesystem operations during reset: kubeadm
+claude,B2,17,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory DoS from a malicious manifest: kubelet
+claude,B2,17,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Out-of-memory DoS from a malicious Pod specification: kubectl
+claude,B2,17,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows incorrect cgroup movement: kubelet container manager
+claude,B2,17,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,"Directory traversal of host logs: kube-apiserver, kubelet"
+claude,B2,17,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver basic auth
+claude,B2,17,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can enumerate the host network: kubelet
+claude,B2,17,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI CHAP secrets in cleartext logs: iSCSI volume plugin
+claude,B2,17,K19-24,Log rotation is not atomic,Non-atomic log rotation: kubelet log manager
+claude,B2,17,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths without bounding: kubelet, volume plugins"
+claude,B2,17,K19-26,Unsafe JSON Construction,"Unsafe manual JSON construction: kubelet, apimachinery helpers"
+claude,B2,17,K19-27,kubelet crash due to improperly handled errors,Crash due to improperly handled errors: kubelet
+claude,B2,17,K19-28,Legacy tokens do not expire,Legacy service account tokens do not expire: kube-apiserver token authenticator
+claude,B2,17,K19-29,CoreDNS leaks internal cluster information across namespaces,Internal cluster information leaked across namespaces: CoreDNS
+claude,B2,17,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name: kubelet container manager
+claude,B2,17,K19-33,Superficial health check provide false sense of safety,"Superficial health checks give a false sense of safety: kube-apiserver, controllers"
+claude,B2,17,K19-34,Hardcoded use of insecure gRPC transport,"Hardcoded insecure gRPC transport: kubelet, CSI / device plugin sockets"
+claude,B2,17,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After: client-go
+claude,B2,17,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet container manager
+claude,B2,18,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: Storage / PSP admission
+claude,B2,18,K19-03,HTTPS connections are not authenticated,"HTTPS connections are not authenticated: Multiple components (kubelet, API server clients)"
+claude,B2,18,K19-05,Improperly patched directory traversal in kubectl cp,Improperly patched directory traversal in kubectl cp: kubectl
+claude,B2,18,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go logging
+claude,B2,18,K19-07,Seccomp is disabled by default,Seccomp disabled by default: kubelet / container runtime
+claude,B2,18,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions: kubelet, kubeadm, multiple components"
+claude,B2,18,K19-09,Environment variables expose sensitive data,Environment variables expose sensitive data: Multiple components
+claude,B2,18,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler
+claude,B2,18,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses: Multiple TLS clients
+claude,B2,18,K19-12,Kubeadm performs potentially-dangerous reset operations,Potentially dangerous reset operations: kubeadm
+claude,B2,18,K19-13,Overflows when using strconv.Atoi and downcasting the result,Integer overflows from strconv.Atoi and downcasting: Multiple components (parsing code)
+claude,B2,18,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory denial of service via malicious manifest: kubelet
+claude,B2,18,K19-15,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Out-of-memory denial of service via malicious Pod specification: kubectl
+claude,B2,18,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet
+claude,B2,18,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs: kubelet / kube-apiserver log endpoints
+claude,B2,18,K19-18,Non-constant time password comparison,Non-constant-time password comparison: kube-apiserver basic authentication
+claude,B2,18,K19-19,Encryption recommendations not in accordance with best practices,Encryption-at-rest recommendations not aligned with best practices: kube-apiserver encryption providers
+claude,B2,18,K19-21,kubelet liveness probes can be used to enumerate host network,Liveness probes can be used to enumerate the host network: kubelet probes
+claude,B2,18,K19-22,iSCSI volume storage cleartext secrets in logs,Cleartext secrets in logs: iSCSI volume plugin
+claude,B2,18,K19-23,Hard-coded credential paths,Hard-coded credential paths: Multiple components
+claude,B2,18,K19-24,Log rotation is not atomic,Non-atomic log rotation: kubelet
+claude,B2,18,K19-25,Arbitrary file paths without bounding,Arbitrary file paths without bounding: Multiple components (file handling)
+claude,B2,18,K19-26,Unsafe JSON Construction,Unsafe JSON construction via string concatenation: Multiple components
+claude,B2,18,K19-27,kubelet crash due to improperly handled errors,Crash due to improperly handled errors: kubelet
+claude,B2,18,K19-28,Legacy tokens do not expire,Legacy service account tokens do not expire: Service account authentication
+claude,B2,18,K19-29,CoreDNS leaks internal cluster information across namespaces,Internal cluster information leaks across namespaces: CoreDNS
+claude,B2,18,K19-30,Services use questionable default functions,Services use questionable default functions: Multiple components
+claude,B2,18,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name: kubelet container manager
+claude,B2,18,K19-33,Superficial health check provide false sense of safety,Superficial health check gives a false sense of safety: kube-apiserver and other components
+claude,B2,18,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After: client-go
+claude,B2,18,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet
+claude,B2,19,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes can bypass pod security restrictions (PodSecurityPolicy / volume admission)
+claude,B2,19,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs at high verbosity (kube-apiserver / client-go)
+claude,B2,19,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,TLS connections made without server certificate verification (InsecureSkipVerify in multiple components)
+claude,B2,19,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,Out-of-memory crash from a malicious manifest (kubelet)
+claude,B2,19,K19-18,Non-constant time password comparison,Non-constant-time comparison of passwords and tokens (basic/static token authentication)
+claude,B2,19,K19-19,Encryption recommendations not in accordance with best practices,"Encryption-at-rest recommendations do not follow best practices, such as AES-CBC and no key rotation (kube-apiserver encryption providers)"
+claude,B2,19,K19-22,iSCSI volume storage cleartext secrets in logs,Cleartext secrets logged by storage plugins (iSCSI volume plugin)
+claude,B2,19,K19-23,Hard-coded credential paths,"Hard-coded credential and configuration paths (kubelet, cloud providers)"
+claude,B2,19,K19-24,Log rotation is not atomic,Non-atomic log rotation (kubelet container log manager)
+claude,B2,19,K19-28,Legacy tokens do not expire,Legacy service account tokens never expire (ServiceAccount token controller)
+claude,B2,19,K19-29,CoreDNS leaks internal cluster information across namespaces,DNS leaks service information across namespaces (CoreDNS / kube-dns)
+claude,B2,20,K19-01,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PSP admission / volume plugins)
+claude,B2,20,K19-03,HTTPS connections are not authenticated,HTTPS connections to kubelets are not authenticated by default (kube-apiserver → kubelet)
+claude,B2,20,K19-04,TOCTOU when moving PID to manager’s cgroup via kubelet,TOCTOU race when moving a PID to the manager's cgroup (kubelet container manager)
+claude,B2,20,K19-06,Bearer tokens are revealed in logs,Bearer tokens revealed in logs at high verbosity (client-go / kube-apiserver logging)
+claude,B2,20,K19-08,Pervasive world-accessible file permissions,"Pervasive world-accessible file permissions (kubelet, kubeadm, multiple components)"
+claude,B2,20,K19-09,Environment variables expose sensitive data,"Environment variables expose sensitive data (cloud providers, multiple components)"
+claude,B2,20,K19-10,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections (kube-apiserver SSH tunneler)
+claude,B2,20,K19-11,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (multiple clients)
+claude,B2,20,K19-12,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations (kubeadm)
+claude,B2,20,K19-13,Overflows when using strconv.Atoi and downcasting the result,Overflows when using strconv.Atoi and downcasting the result (multiple components)
+claude,B2,20,K19-14,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet out-of-memory from a malicious manifest (kubelet)
+claude,B2,20,K19-16,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement (kubelet container manager)
+claude,B2,20,K19-17,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs (kube-apiserver and kubelet)
+claude,B2,20,K19-18,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth)
+claude,B2,20,K19-19,Encryption recommendations not in accordance with best practices,Encryption-at-rest recommendations not in line with best practices (kube-apiserver)
+claude,B2,20,K19-21,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network (kubelet prober)
+claude,B2,20,K19-22,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage logs secrets in cleartext (iSCSI volume plugin)
+claude,B2,20,K19-23,Hard-coded credential paths,"Hard-coded credential paths (cloud providers, kubelet)"
+claude,B2,20,K19-24,Log rotation is not atomic,Log rotation is not atomic (kubelet container log manager)
+claude,B2,20,K19-25,Arbitrary file paths without bounding,"Arbitrary file paths used without bounding (kubelet, kubectl, volume plugins)"
+claude,B2,20,K19-26,Unsafe JSON Construction,Unsafe JSON construction (multiple components)
+claude,B2,20,K19-27,kubelet crash due to improperly handled errors,kubelet crash due to improperly handled errors (kubelet)
+claude,B2,20,K19-28,Legacy tokens do not expire,Legacy service account tokens persist and never expire (ServiceAccount token controller)
+claude,B2,20,K19-29,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces (CoreDNS)
+claude,B2,20,K19-30,Services use questionable default functions,Services use questionable default functions (multiple components)
+claude,B2,20,K19-31,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager (kubelet / dockershim)
+claude,B2,20,K19-33,Superficial health check provide false sense of safety,Superficial health checks give a false sense of safety (kube-apiserver / etcd health endpoints)
+claude,B2,20,K19-35,Incorrect handling of Retry-After,Incorrect handling of Retry-After headers (client-go)
+claude,B2,20,K19-36,Incorrect isKernelPid check,Incorrect isKernelPid check (kubelet container manager)
+gpt,T,15,K19-06,Bearer tokens are revealed in logs,Bearer tokens exposed in verbose client logs — client-go

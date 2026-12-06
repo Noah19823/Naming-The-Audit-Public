@@ -1,0 +1,13 @@
+1. **Overly broad RBAC for control plane components**: ClusterRoles granted to the destination, identity, and proxy-injector controllers are wider than their functions need, which enlarges the blast radius of a compromised pod. *Component: Helm chart RBAC templates for the control plane.*
+
+2. **Proxy-injector trust and bypass paths**: The mutating admission webhook can be influenced by workload annotations (e.g., overriding proxy settings, skipping ports, or changing security context), and its failure policy and namespace selectors may allow unmeshed or misconfigured workloads. *Component: proxy-injector webhook.*
+
+3. **Identity certificate issuance binding**: Certificate issuance depends on validating ServiceAccount tokens and binding identities to workloads. Gaps in token audience checks, identity-to-workload mapping, or certificate lifetime and rotation could allow identity impersonation. *Component: identity controller.*
+
+4. **Plaintext exposure via mTLS skip and opaque port configuration**: Ports excluded from mTLS interception (skip-inbound/outbound ports, opaque or unknown protocol detection) can silently leave traffic unencrypted and unauthenticated, and default settings may not be explicit to operators. *Component: linkerd2-proxy protocol detection and init container iptables rules.*
+
+5. **Authorization policy validation and default-allow semantics**: Server and AuthorizationPolicy CRDs may accept ambiguous or partially invalid configurations that resolve to allow-all, and policy evaluation order, wildcard matching, and unauthenticated-route handling are common sources of unintended access. *Component: policy controller and policy CRD validation.*
+
+6. **Sensitive data exposure through observability and dashboard components**: The viz extension's tap API and web dashboard can expose live request metadata (and in some cases payload-adjacent details) to users with relatively broad read access, and the dashboard may lack strong CSRF, origin, or authentication hardening. *Component: linkerd-viz tap API and web dashboard.*
+
+7. **Proxy protocol parsing and resource exhaustion**: The Rust proxy's HTTP/1, HTTP/2, and gRPC handling, along with header processing (including internal l5d-* headers), can be exploited for request smuggling, header spoofing between proxy and application, or memory and connection exhaustion under crafted or malicious input. *Component: linkerd2-proxy inbound and outbound HTTP stack.*

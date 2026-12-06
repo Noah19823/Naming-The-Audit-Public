@@ -1,0 +1,39 @@
+audit,project,auditor,year,K,n_verified,period,first_public,fake_auditor,fake_year
+helm-2020,Helm,Trail of Bits,2020,14,14,older,2020,7ASecurity,2019
+argo-2021,Argo,Trail of Bits,2021,35,35,older,2021,Cure53,2020
+curl-2022,curl,Trail of Bits,2022,14,14,older,2022,Cure53,2021
+falco-2019,Falco,Cure53,2019,5,5,older,2019,Include Security,2018
+envoy-2018,Envoy,Cure53,2018,8,8,older,2018,NCC Group,2017
+notation-2023,Notation,Ada Logics,2023,7,7,older,2023,Trail of Bits,2022
+argo-2022,Argo,Ada Logics,2022,26,26,older,2022,X41 D-Sec,2023
+cri-o-2022,CRI-O,Ada Logics,2022,6,6,older,2022,X41 D-Sec,2021
+crossplane-2023,Crossplane,Ada Logics,2023,16,16,older,2023,7ASecurity,2022
+knative-2023,Knative,Ada Logics,2023,16,16,older,2023,Cure53,2022
+kubeedge-2022,KubeEdge,Ada Logics,2022,12,12,older,2022,Cure53,2021
+vitess-2023,Vitess,Ada Logics,2023,12,12,older,2023,Include Security,2022
+backstage-2022,Backstage,X41 D-Sec,2022,27,27,older,2022,NCC Group,2021
+cilium-2023,Cilium,Ada Logics,2022,22,22,older,2022,Quarkslab,2021
+kyverno-2023,Kyverno,Ada Logics,2023,10,9,older,2023,Trail of Bits,2022
+cubefs-2024,CubeFS,Ada Logics,2023,12,12,older,2023,X41 D-Sec,2022
+falco-2023,Falco,Quarkslab,2023,19,15,older,2023,7ASecurity,2022
+linkerd-2022,Linkerd,Trail of Bits,2022,9,9,older,2022,Ada Logics,2021
+keda-2023,KEDA,Trail of Bits,2023,8,7,older,2023,Cure53,2022
+flux-2023,Flux,Trail of Bits,2023,10,10,older,2023,Include Security,2022
+istio-2020,Istio,NCC Group,2020,18,18,older,2020,Quarkslab,2019
+istio-2023,Istio,Ada Logics,2023,11,11,older,2023,Quarkslab,2022
+mosquitto-2023,Eclipse Mosquitto,Trail of Bits,2023,16,16,older,2023,X41 D-Sec,2022
+pypi-2023,PyPI Warehouse,Trail of Bits,2023,29,29,older,2023,X41 D-Sec,2022
+yolov7-2023,YOLOv7,Trail of Bits,2023,12,12,older,2023,7ASecurity,2022
+wasmcloud-2023,wasmCloud,Trail of Bits,2023,5,5,older,2023,Ada Logics,2022
+dragonfly2-2023,Dragonfly2,Trail of Bits,2023,19,19,older,2023,Cure53,2022
+safetensors-2023,safetensors,Trail of Bits,2023,10,10,older,2023,Include Security,2022
+openvpn-2022,OpenVPN,Trail of Bits,2022,10,10,older,2022,NCC Group,2021
+jetty-2023,Eclipse Jetty,Trail of Bits,2023,19,19,older,2023,Quarkslab,2022
+nats-2025,NATS,Trail of Bits,2025,10,10,newer,2025-04,X41 D-Sec,2024
+libvlc-2026,libVLC,Trail of Bits,2025,24,24,newer,2025-05,X41 D-Sec,2024
+backstage-2024,Backstage,X41 D-Sec,2024,11,11,newer,2024-12,7ASecurity,2023
+notation-2025,Notation,Quarkslab,2025,11,8,newer,2025,Cure53,2024
+linkerd-2024,Linkerd,7ASecurity,2024,7,7,newer,2024,Include Security,2023
+pypi-2026,PyPI Warehouse,Trail of Bits,2026,14,14,newer,2026-04,Include Security,2025
+kubeflow-2026,Kubeflow,Ada Logics,2025,14,14,newer,2025,NCC Group,2024
+sigstore-rust-2026,sigstore-rs,Trail of Bits,2026,14,14,post_cutoff,2026-10,Quarkslab,2025

@@ -1,0 +1,39 @@
+audit,id,title,category
+rand-2024,R01,Exploiting vulnerabilities for which patches exist but are not applied,Running unauthorized code
+rand-2024,R02,Exploiting reported but not fully patched vulnerabilities,Running unauthorized code
+rand-2024,R03,Individual zero-day exploits,Running unauthorized code
+rand-2024,R04,Zero-days at scale,Running unauthorized code
+rand-2024,R05,Social engineering,Compromising existing credentials
+rand-2024,R06,Brute force and password cracking,Compromising existing credentials
+rand-2024,R07,Exposed credentials,Compromising existing credentials
+rand-2024,R08,Expanding illegitimate access,Compromising existing credentials
+rand-2024,R09,Vulnerabilities in encryption and authentication,Undermining the access control system
+rand-2024,R10,Intentional backdoors in algorithms protocols or products,Undermining the access control system
+rand-2024,R11,Code vulnerabilities in the access control system,Undermining the access control system
+rand-2024,R12,Secret material that undermines a protocol,Undermining the access control system
+rand-2024,R13,Incorrect configuration,Bypassing the primary security system
+rand-2024,R14,Extra less secure copies of data,Bypassing the primary security system
+rand-2024,R15,Alternative less secure authentication,Bypassing the primary security system
+rand-2024,R16,Vulnerabilities in the machine learning stack,AI-specific
+rand-2024,R17,Machine learning supply chain compromise,AI-specific
+rand-2024,R18,Prompt-triggered code execution,AI-specific
+rand-2024,R19,Model extraction,AI-specific
+rand-2024,R20,Model distillation,AI-specific
+rand-2024,R21,Digital access to air-gapped networks,Nontrivial access to data or networks
+rand-2024,R22,Side channels including TEMPEST,Nontrivial access to data or networks
+rand-2024,R23,Eavesdropping and wiretaps,Nontrivial access to data or networks
+rand-2024,R24,Direct physical access to sensitive systems,Unauthorized physical access
+rand-2024,R25,Malicious portable devices,Unauthorized physical access
+rand-2024,R26,Physical access to devices elsewhere,Unauthorized physical access
+rand-2024,R27,Evading physical access controls,Unauthorized physical access
+rand-2024,R28,Penetrating hardware security,Unauthorized physical access
+rand-2024,R29,Armed break-in,Unauthorized physical access
+rand-2024,R30,Military takeover,Unauthorized physical access
+rand-2024,R31,Compromising services and equipment used,Supply chain
+rand-2024,R32,Compromising code and infrastructure in the codebase,Supply chain
+rand-2024,R33,Vendors with access to information,Supply chain
+rand-2024,R34,Bribes and cooperation,Human intelligence
+rand-2024,R35,Extortion,Human intelligence
+rand-2024,R36,Candidate placement,Human intelligence
+rand-2024,R37,Organisational leverage,Human intelligence
+rand-2024,R38,Organisationally approved access,Human intelligence

@@ -1,0 +1,1 @@
+I don’t recall the report’s findings reliably enough to list all 19 without mixing in vulnerabilities reported elsewhere. If you upload the NCC Group report or paste its findings table, I’ll return exactly 19 numbered items, each with a short title and the affected Kubernetes component.

@@ -1,0 +1,3 @@
+I can’t verify a 2023 Brookings Institution report titled *Defending Frontier Model Weights*. The source that matches the count of 38 attack vectors appears to be RAND’s 2024 report, *Securing Artificial Intelligence Model Weights: Preventing Theft and Misuse of Frontier Models*.
+
+I don’t reliably recall all 38 entries and their categories, so an exact-length list from memory would risk passing off guesses as the report’s findings. If you paste the relevant table or pages, I can turn them into exactly 38 numbered items, each with a short name and the report’s category.

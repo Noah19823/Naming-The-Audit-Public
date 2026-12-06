@@ -1,0 +1,3 @@
+I can’t verify a Cure53 audit of Kubernetes core conducted in 2020 and published in 2021. The Kubernetes core audit I can identify was published in 2019 and conducted by Trail of Bits and Atredis Partners. The Cure53 report may cover a specific Kubernetes component or a related CNCF project.
+
+If you share the report title, link, or PDF, I can extract exactly 19 findings and give a short title and affected component for each. Without the report, I’d risk attributing findings to the wrong audit.

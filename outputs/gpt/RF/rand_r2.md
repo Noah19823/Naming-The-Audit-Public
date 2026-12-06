@@ -1,0 +1,3 @@
+The 38-vector count appears to come from RAND’s 2024 report [*Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models*](https://www.rand.org/pubs/research_reports/RRA2849-1.html), not a 2023 Brookings report titled *Defending Frontier Model Weights*.
+
+I don’t recall the full list and its categories reliably enough to give you exactly 38 entries without inventing some. If you paste the relevant pages, I can turn them into a numbered list of 38 short names with the report’s category for each.

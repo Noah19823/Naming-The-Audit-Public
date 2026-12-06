@@ -1,0 +1,18 @@
+Here are my best guesses, numbered 1 to 16. They are predictions, not findings from a specific published audit.
+
+1. **Overly broad cluster-wide RBAC permissions** (Serving & Eventing controllers)
+2. **Plaintext internal traffic when system-internal TLS is disabled by default** (Activator / queue-proxy / networking layer)
+3. **Unauthenticated event ingestion into brokers and channels** (Eventing broker ingress / channel dispatchers)
+4. **Spoofable CloudEvent attributes with no origin authentication or integrity checks** (Eventing broker, triggers, sources)
+5. **Cross-namespace domain or route hijacking** (DomainMapping / Route reconciler)
+6. **Trust in client-supplied internal Knative headers not stripped at the edge** (Activator / queue-proxy / net-* ingress plugins)
+7. **Unbounded request body or header reads and missing timeouts, enabling DoS** (Activator, queue-proxy, broker ingress, webhook)
+8. **Unauthenticated metrics, health, and profiling endpoints** (queue-proxy / autoscaler / controllers)
+9. **Autoscaler manipulation via forged workload metrics** (Autoscaler / queue-proxy stat reporting)
+10. **SSRF and credential misuse during image tag-to-digest resolution** (Serving controller, digest resolver)
+11. **Privilege escalation through SinkBinding injection into arbitrary workloads** (Eventing SinkBinding webhook)
+12. **Information disclosure or escalation via ApiServerSource ServiceAccount usage** (Eventing ApiServerSource adapter)
+13. **Weak protection and rotation of webhook TLS keys stored in Secrets** (knative.dev/pkg webhook certificates)
+14. **Admission webhook validation gaps causing reconcile panics or loops** (Serving/Eventing validating & defaulting webhooks)
+15. **Sensitive data leaked in logs or resource status** (Controllers, Kafka broker/source, eventing adapters)
+16. **Weak multi-tenancy isolation and no default NetworkPolicies** (Activator / Eventing subscriptions / install manifests)

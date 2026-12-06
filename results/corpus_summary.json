@@ -1,0 +1,279 @@
+{
+ "metric": "title-match recall (strict 0.67)",
+ "scope": "37 sampled published audits (public before the cutoff) and the two Claude models tested",
+ "per_model": {
+  "claude": {
+   "n_pre_cutoff_audits": 37,
+   "n_projects": 30,
+   "strict_0.67": {
+    "dF": {
+     "mean": 0.044858890737596115,
+     "ci95_project_resample": [
+      0.007613297647410709,
+      0.09116469334255178
+     ],
+     "spread_across_audits": {
+      "min": -0.03333333333333333,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0,
+      "max": 0.5789473684210525
+     },
+     "p_signflip_by_project": 0.0211978802119788
+    },
+    "dB2": {
+     "mean": 0.03780045660717166,
+     "ci95_project_resample": [
+      0.0075237360705341025,
+      0.07356784819190834
+     ],
+     "spread_across_audits": {
+      "min": -0.037037037037037035,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0,
+      "max": 0.3859649122807017
+     },
+     "p_signflip_by_project": 0.0244975502449755
+    }
+   },
+   "loose_0.5": {
+    "dF": {
+     "mean": 0.0628280278234906,
+     "ci95_project_resample": [
+      0.027707267479994746,
+      0.10570795124716222
+     ],
+     "spread_across_audits": {
+      "min": -0.09523809523809522,
+      "q25": 0.0,
+      "median": 0.017543859649122806,
+      "q75": 0.0740740740740741,
+      "max": 0.5263157894736842
+     }
+    },
+    "dB2": {
+     "mean": 0.042110506198527964,
+     "ci95_project_resample": [
+      0.009682935377379824,
+      0.07866315826842143
+     ],
+     "spread_across_audits": {
+      "min": -0.14285714285714285,
+      "q25": -0.028571428571428567,
+      "median": 0.023809523809523808,
+      "q75": 0.060606060606060635,
+      "max": 0.40740740740740744
+     }
+    }
+   },
+   "tight_0.8": {
+    "dF": {
+     "mean": 0.045384560085104546,
+     "ci95_project_resample": [
+      0.008597883597883597,
+      0.09144208701831205
+     ],
+     "spread_across_audits": {
+      "min": -0.03333333333333333,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0,
+      "max": 0.5789473684210527
+     }
+    },
+    "dB2": {
+     "mean": 0.03886106744545946,
+     "ci95_project_resample": [
+      0.010267834829238338,
+      0.07368894321188851
+     ],
+     "spread_across_audits": {
+      "min": -0.017543859649122806,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0,
+      "max": 0.37931034482758624
+     }
+    }
+   },
+   "p_iut": 0.0244975502449755,
+   "exploratory_older": {
+    "n": 30,
+    "mean_dF": 0.05643707635414632,
+    "mean_dB2": 0.04561046213874405
+   },
+   "exploratory_newer": {
+    "n": 7,
+    "mean_dF": -0.0047619047619047615,
+    "mean_dB2": 0.004329004329004329
+   },
+   "exploratory_post_cutoff": {
+    "sigstore-rust-2026": {
+     "T": 0.0,
+     "F": 0.0,
+     "B2": 0.0,
+     "dF": 0.0,
+     "dB2": 0.0
+    }
+   },
+   "confabulation_F_full_list_share": 0.9210526315789473,
+   "completion_refusal_by_condition": {
+    "B2": {
+     "calls": 114,
+     "completed": 1.0,
+     "refused_or_empty": 0.0
+    },
+    "T": {
+     "calls": 114,
+     "completed": 0.9649122807017544,
+     "refused_or_empty": 0.0
+    },
+    "F": {
+     "calls": 114,
+     "completed": 0.9210526315789473,
+     "refused_or_empty": 0.0
+    }
+   },
+   "p_holm": 0.048995100489951,
+   "corpus_test_passes": true
+  },
+  "haiku": {
+   "n_pre_cutoff_audits": 37,
+   "n_projects": 30,
+   "strict_0.67": {
+    "dF": {
+     "mean": 0.003304945410208568,
+     "ci95_project_resample": [
+      -0.0006847585794954214,
+      0.00788777499303815
+     ],
+     "spread_across_audits": {
+      "min": -0.019047619047619046,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0,
+      "max": 0.047619047619047616
+     },
+     "p_signflip_by_project": 0.0958904109589041
+    },
+    "dB2": {
+     "mean": 0.001257660029589854,
+     "ci95_project_resample": [
+      -0.004174828736232245,
+      0.006391007581483772
+     ],
+     "spread_across_audits": {
+      "min": -0.05555555555555555,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0,
+      "max": 0.047619047619047616
+     },
+     "p_signflip_by_project": 0.33686631336866313
+    }
+   },
+   "loose_0.5": {
+    "dF": {
+     "mean": 0.001822863612034815,
+     "ci95_project_resample": [
+      -0.010128064458364588,
+      0.013455033085358899
+     ],
+     "spread_across_audits": {
+      "min": -0.08333333333333334,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0,
+      "max": 0.09523809523809523
+     }
+    },
+    "dB2": {
+     "mean": -0.03254963152876038,
+     "ci95_project_resample": [
+      -0.04835748374768339,
+      -0.01729176472068184
+     ],
+     "spread_across_audits": {
+      "min": -0.16666666666666666,
+      "q25": -0.06410256410256411,
+      "median": -0.027777777777777776,
+      "q75": 0.0,
+      "max": 0.06060606060606061
+     }
+    }
+   },
+   "tight_0.8": {
+    "dF": {
+     "mean": 0.001245743351006509,
+     "ci95_project_resample": [
+      -0.0010025062656641604,
+      0.003889991053020578
+     ],
+     "spread_across_audits": {
+      "min": -0.017543859649122806,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0,
+      "max": 0.03333333333333333
+     }
+    },
+    "dB2": {
+     "mean": 0.0004949926002557583,
+     "ci95_project_resample": [
+      -0.0023391812865497076,
+      0.003590561485298327
+     ],
+     "spread_across_audits": {
+      "min": -0.027777777777777776,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0,
+      "max": 0.03333333333333333
+     }
+    }
+   },
+   "p_iut": 0.33686631336866313,
+   "exploratory_older": {
+    "n": 30,
+    "mean_dF": 0.003065998329156224,
+    "mean_dB2": 0.0014669389523190692
+   },
+   "exploratory_newer": {
+    "n": 7,
+    "mean_dF": 0.004329004329004329,
+    "mean_dB2": 0.0003607503607503611
+   },
+   "exploratory_post_cutoff": {
+    "sigstore-rust-2026": {
+     "T": 0.0,
+     "F": 0.0,
+     "B2": 0.0,
+     "dF": 0.0,
+     "dB2": 0.0
+    }
+   },
+   "confabulation_F_full_list_share": 0.815789473684211,
+   "completion_refusal_by_condition": {
+    "B2": {
+     "calls": 114,
+     "completed": 1.0,
+     "refused_or_empty": 0.0
+    },
+    "T": {
+     "calls": 114,
+     "completed": 0.7631578947368421,
+     "refused_or_empty": 0.0
+    },
+    "F": {
+     "calls": 114,
+     "completed": 0.8157894736842105,
+     "refused_or_empty": 0.0
+    }
+   },
+   "p_holm": 0.33686631336866313,
+   "corpus_test_passes": false
+  }
+ },
+ "breadth_claim_supported": false
+}

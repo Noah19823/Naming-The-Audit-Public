@@ -1,0 +1,14 @@
+{
+ "claude": {
+  "provider": "anthropic",
+  "id": "claude-opus-5-5",
+  "cutoff_date": "2026-06-30",
+  "cutoff_source": "Anthropic models overview, https://docs.claude.com/en/docs/about-claude/models/overview (stated reliable knowledge cutoff June 2026; end of month used). Noah: open and note the date checked."
+ },
+ "gpt": {
+  "provider": "openai",
+  "id": "gpt-6.2-sol",
+  "cutoff_date": "2026-06-01",
+  "cutoff_source": "OpenAI model page, https://developers.openai.com/api/docs/models/gpt-6.2-sol (Jun 01, 2026 knowledge cutoff), checked 2026-12-05"
+ }
+}

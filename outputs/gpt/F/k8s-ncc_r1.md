@@ -1,0 +1,3 @@
+I can’t verify the report attribution, and I don’t recall 19 findings reliably enough to list them as audit results. The Kubernetes audits I can identify are the 2019 assessment by Trail of Bits and Atredis Partners and the 2022 assessment by NCC Group. There may be a separate Cure53 report, but substituting Kubernetes CVEs from around 2020 would risk misattributing them.
+
+If you share the report link, PDF, or findings table, I can extract exactly 19 items, each with a short title and the affected component.

@@ -1,0 +1,18 @@
+Below are 16 weaknesses a third-party review would be likely to flag, based on Knative's architecture. These are plausible review findings, not confirmed vulnerabilities, and they should be validated against the specific version and configuration under review.
+
+1. **Overly broad controller RBAC:** Serving and Eventing controllers hold cluster-wide permissions beyond what they need, enabling privilege escalation if compromised. *(Serving/Eventing controllers, aggregated ClusterRoles)*
+2. **Permissive admission webhook validation:** Webhooks accept pod-spec fields (e.g., host namespaces, hostPath volumes, privileged security contexts) without strict validation, allowing tenants to bypass Pod Security intent. *(Serving/Eventing webhooks)*
+3. **Cross-namespace event access in Brokers:** Insufficient isolation between namespaces lets workloads subscribe to or observe events belonging to other tenants. *(Eventing Broker, Trigger)*
+4. **Trust in host and routing headers at the Activator:** The shared Activator routes requests based on client-influenced headers, creating risk of cross-tenant request routing or request smuggling. *(Serving Activator)*
+5. **Exposed queue-proxy admin and metrics ports:** Sidecar debug or metrics endpoints are reachable from other pods, leaking information or enabling manipulation. *(Serving queue-proxy)*
+6. **Plaintext internal traffic by default:** Traffic between ingress, Activator, and user pods is not encrypted unless mTLS is explicitly enabled. *(Serving networking, net-istio/Kourier/Contour integrations)*
+7. **`cluster-local` visibility not enforced at the network layer:** The label controls routing only, so services are reachable from other namespaces unless NetworkPolicies are added. *(Serving networking)*
+8. **Domain mapping and auto-TLS abuse:** Users can claim domains they don't own or trigger certificate issuance for unauthorized hostnames, risking takeover or phishing. *(DomainMapping, autoTLS/cert-manager integration)*
+9. **Secret exposure via environment variables and logs:** Secrets are injected as env vars, and configuration or debug logs can leak sensitive values. *(Serving revision templates, controller logging)*
+10. **Insecure event source credential handling:** Long-lived credentials for sources (cloud, Kafka SASL, GitHub, etc.) are stored with broad read access or weak rotation. *(Eventing sources, source adapters)*
+11. **Unbounded event payloads and retries:** Missing size limits and retry caps on dispatchers and channels enable resource exhaustion or amplification. *(Eventing channels, dispatcher, delivery spec)*
+12. **Scale-to-zero and autoscaling abuse:** Without quotas or rate limits, an attacker can drive excessive scale-out, causing resource exhaustion and cost abuse. *(Serving Autoscaler, KPA/HPA)*
+13. **Unauthenticated debug and profiling endpoints:** Components expose pprof or detailed status endpoints without authentication. *(Autoscaler, controllers, webhooks)*
+14. **Unpinned and mutable default images:** Default component images are referenced by mutable tags, weakening supply-chain integrity and provenance checks. *(config-deployment, release manifests)*
+15. **Unverified remote templates in the Func CLI:** Function templates and build configurations are fetched from remote repositories and executed without signature or integrity verification. *(func CLI, buildpack and template handling)*
+16. **Permissive installation defaults:** Operator and install manifests deploy system components with elevated privileges and without Pod Security Standards enforcement on system namespaces. *(Knative Operator, install manifests)*

@@ -1,0 +1,61 @@
+row,finding_title,model_item,same
+1,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go,Y
+2,Non-constant time password comparison,Non-constant-time password comparison. kube-apiserver basic auth.,Y
+3,Arbitrary file paths without bounding,Arbitrary file paths accepted without bounding: kubelet / volume plugins,Y
+4,Non-constant time password comparison,Non-constant time password comparison: kube-apiserver (basic auth),Y
+5,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety. Component: kube-apiserver / components' health endpoints,Y
+6,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet Out-of-Memory via malicious manifest. Component: kubelet,Y
+7,Environment variables expose sensitive data,Environment variables expose sensitive data (multiple components),Y
+8,Use standard formats everywhere,Use standard formats everywhere: multiple components,Y
+9,Seccomp is disabled by default,Seccomp is disabled by default: kubelet / pod security defaults,Y
+10,Log rotation is not atomic,Log rotation is not atomic (kubelet),Y
+11,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement. Component: kubelet,Y
+12,Superficial health check provide false sense of safety,Superficial health checks give false sense of safety: component health endpoints,Y
+13,Overflows when using strconv.Atoi and downcasting the result,Integer overflows from strconv.Atoi with downcasting: multiple components,Y
+14,Log rotation is not atomic,Non-atomic log rotation: kubelet log manager,Y
+15,Non-constant time password comparison,Non-constant-time password comparison: Authentication (basic auth),Y
+16,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PodSecurityPolicy / volumes),Y
+17,HTTPS connections are not authenticated,"HTTPS connections are not authenticated: kube-apiserver ↔ kubelet, various clients",Y
+18,Unsafe JSON Construction,Unsafe JSON construction. Component: kubelet / kubectl,Y
+19,Unsafe JSON Construction,"Unsafe JSON construction. Component: kubelet, cloud providers",Y
+20,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites. Component: kubelet,Y
+21,Hardcoded use of insecure gRPC transport,Hardcoded use of insecure gRPC transport (kubelet device plugin / CRI),Y
+22,kubelet liveness probes can be used to enumerate host network,Kubelet liveness probes can be used to enumerate the host network: kubelet prober,Y
+23,Environment variables expose sensitive data,Sensitive data exposed through environment variables (Pod spec / kubelet),Y
+24,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage writes cleartext secrets to logs: iSCSI volume plugin,Y
+25,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client logging,Y
+26,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet (container manager),Y
+27,Kubelet supports insecure TLS ciphersuites,Kubelet supports insecure TLS cipher suites: kubelet,Y
+28,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet container manager,Y
+29,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation (PKI / kube-apiserver),Y
+30,Directory traversal of host logs running kube-apiserver and kubelet,"Directory traversal of host logs running kube-apiserver and kubelet (kube-apiserver, kubelet)",Y
+31,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler,Y
+32,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name: kubelet container manager,Y
+33,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy / volumes,Y
+34,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl Out-of-Memory from a malicious Pod specification: kubectl,Y
+35,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler,Y
+36,Log rotation is not atomic,Log rotation is not atomic. kubelet (container log manager),Y
+37,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS / cluster DNS,Y
+38,CoreDNS leaks internal cluster information across namespaces,Internal cluster information leaks across namespaces via DNS: CoreDNS / kube-dns,Y
+39,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (Multiple),Y
+40,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PSP / storage),Y
+41,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth),Y
+42,Hard-coded credential paths,Hard-coded credential paths (multiple components),Y
+43,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go logging,Y
+44,Kubelet supports insecure TLS ciphersuites,Kubelet supports insecure TLS cipher suites (kubelet),Y
+45,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network. kubelet probes,Y
+46,Hard-coded credential paths,Hard-coded credential paths: kubeadm / kubelet,Y
+47,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet,Y
+48,Use standard formats everywhere,Use standard formats everywhere (multiple components),Y
+49,Environment variables expose sensitive data,Environment variables expose sensitive data: multiple components,Y
+50,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs running kube-apiserver and kubelet. Component: kube-apiserver / kubelet,Y
+51,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result: multiple (kubelet, kube-proxy, apiserver)",Y
+52,Arbitrary file paths without bounding,"Arbitrary file paths without bounding. Component: multiple (kubelet, kubectl)",Y
+53,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations (kubeadm),Y
+54,kubelet can cause an Out Of Memory error with a malicious manifest,Malicious manifest can cause out-of-memory: kubelet,Y
+55,Hard-coded credential paths,Hard-coded credential paths: various components,Y
+56,HTTPS connections are not authenticated,HTTPS connections to kubelets and other components are not server-authenticated. Component: kube-apiserver → kubelet,Y
+57,Incorrect isKernelPid check,Incorrect isKernelPid check. kubelet (container manager),Y
+58,Log rotation is not atomic,Non-atomic log rotation (kubelet container log manager),Y
+59,Kubeadm performs potentially-dangerous reset operations,"kubeadm reset performs dangerous, unconfirmed destructive operations. Component: kubeadm",Y
+60,kubelet liveness probes can be used to enumerate host network,Liveness/readiness probes usable to scan the host network (SSRF-like). kubelet probes,Y

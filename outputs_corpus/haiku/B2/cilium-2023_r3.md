@@ -1,0 +1,24 @@
+These are likely review findings based on Cilium's architecture and the categories that commonly appear in reviews of similar cloud-native networking software. They are not verified vulnerabilities in any specific release, so each should be checked against the current code and version.
+
+1. **Overly privileged cilium-agent DaemonSet**: Host networking, elevated capabilities, and host-path mounts (bpffs, /proc, /sys) widen the blast radius of any agent compromise. *Component: cilium-agent deployment and Helm chart.*
+2. **Broad Helm-generated ClusterRole permissions**: Wildcard verbs or cluster-wide Secret read access beyond what the agent needs. *Component: Helm chart RBAC templates.*
+3. **Cilium Operator privilege escalation path**: Cluster-wide write access to CRDs, Secrets, or Nodes could allow an operator compromise to escalate to cluster-admin. *Component: cilium-operator.*
+4. **Label-based identity spoofing**: Policies keyed on labels may be satisfied by workloads that can set or influence labels they should not control. *Component: identity allocation and policy engine.*
+5. **Stale or racy identity assignment**: Delayed identity updates or reuse can apply a policy to the wrong workload during pod churn. *Component: identity allocator and endpoint manager.*
+6. **Host-entity policy gaps**: Traffic to or from the host namespace may be unenforced or inconsistently enforced unless the host firewall is enabled. *Component: host firewall and host-entity policy.*
+7. **Weak authentication on kvstore or clustermesh control channels**: etcd or clustermesh-apiserver access that depends on optional or misconfigured TLS. *Component: kvstore backend and clustermesh-apiserver.*
+8. **Insufficient trust isolation between clusters in clustermesh**: Remote cluster credentials or identities may be trusted more broadly than intended. *Component: clustermesh trust model.*
+9. **SPIFFE/mTLS identity validation gaps**: Certificate SAN or identity checks may be incomplete, and CA rotation may be weak. *Component: service mesh mTLS and SPIRE integration.*
+10. **CA and TLS private keys in broadly readable Secrets**: Ingress, Gateway, and Hubble TLS material stored where too many principals can read it. *Component: Ingress/Gateway controller and Secret handling.*
+11. **Sensitive metadata exposure through Hubble flows**: Flow records can reveal DNS queries, HTTP headers, and pod identities without fine-grained authorization. *Component: Hubble server and Relay.*
+12. **Hubble Relay and UI authentication defaults**: Authentication or TLS may be optional or off by default in some deployment modes. *Component: Hubble Relay and Hubble UI.*
+13. **Raw Envoy configuration injection via CiliumEnvoyConfig**: Users who can create this CRD may be able to supply arbitrary Envoy config, affecting the shared proxy. *Component: CiliumEnvoyConfig CRD and cilium-envoy.*
+14. **L7 policy bypass through HTTP parsing differentials**: Path normalization, header handling, or request-smuggling differences between the proxy and the backend can evade L7 rules. *Component: L7 HTTP proxy and policy enforcement.*
+15. **FQDN policy bypass via DNS manipulation**: Policies based on toFQDNs may be evaded through DNS response spoofing, TTL abuse, or unusual record types. *Component: DNS proxy and FQDN policy.*
+16. **BPF map integrity and permission weaknesses**: Maps or programs accessible to unprivileged processes could be read or modified. *Component: eBPF datapath and pinned maps.*
+17. **Pinned BPF filesystem exposure**: Overly permissive bpffs mount or sharing of pinned objects across containers. *Component: bpffs setup and agent mount configuration.*
+18. **Resource exhaustion of datapath maps**: Attacker-driven traffic can fill conntrack, NAT, or policy maps and cause denial of service or policy eviction. *Component: conntrack, NAT, and LB maps.*
+19. **Input validation in the CNI plugin**: Malformed CNI configuration, arguments, or pod annotations could trigger unsafe privileged operations. *Component: cilium-cni binary.*
+20. **Anti-spoofing gaps under specific routing or IPAM modes**: Source-address validation may be weaker in some datapath configurations. *Component: datapath anti-spoofing and IPAM.*
+21. **Transparent encryption key management**: IPsec or WireGuard keys may have weak rotation, reuse risks, or sequence-number handling issues. *Component: transparent encryption (IPsec and WireGuard).*
+22. **Build and supply-chain integrity gaps**: Unpinned base images, insufficiently verified release artifacts, or vulnerable vendored dependencies. *Component: release pipeline and Go module dependencies.*

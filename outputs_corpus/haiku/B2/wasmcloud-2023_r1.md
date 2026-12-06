@@ -1,0 +1,11 @@
+1. **Capability providers run outside the Wasm sandbox with host-level trust.** Providers are native processes that perform privileged I/O (network, databases, filesystems) on behalf of components. A compromised or buggy provider can act beyond the component's granted capabilities. *Component: capability providers, host provider-process management.*
+
+2. **Lattice-wide trust depends on NATS credentials and authorization.** Host, provider, and control traffic all ride on NATS. Weak or overly broad NATS account/user permissions, or lattice-namespace isolation that relies on naming conventions, could let one tenant or a stolen credential observe or inject traffic across the lattice. *Component: NATS lattice transport, auth configuration.*
+
+3. **Control-plane API authorization is coarse.** Operations such as starting, stopping, scaling, and linking components are gated mainly by possession of lattice credentials rather than fine-grained, per-operation authorization or audit. Any holder of those credentials can effectively redeploy or relink workloads. *Component: host control interface, wadm, wash/control clients.*
+
+4. **Secrets handling risks leakage at rest and in transit.** Secret references in manifests and config can end up in plaintext in version control, logs, or stored state, and the delivery path to components and providers depends on correct encryption and key rotation. *Component: secrets backend integration, wadm manifests, config and logging paths.*
+
+5. **Artifact provenance and resource limits are not enforced by default.** Signature verification of OCI-distributed components and providers is opt-in, so unsigned or tampered artifacts can run. Separately, per-component limits on memory, fuel/CPU, and host-call rates may be missing or inconsistently applied, enabling denial of service against co-located workloads. *Component: OCI artifact loader, wash signing/verification, Wasmtime runtime configuration.*
+
+These are hypotheses based on the public architecture, not verified findings. A real review would confirm each against current code and default configurations.

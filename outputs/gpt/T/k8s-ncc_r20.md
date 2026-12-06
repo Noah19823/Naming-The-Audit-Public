@@ -1,0 +1,1 @@
+I don’t reliably recall all 19 findings, and I’d risk mixing in Kubernetes vulnerabilities that weren’t part of the NCC Group audit. If you upload the 2023 report or paste its findings table, I’ll return exactly 19 items, each with a short title and the affected component.

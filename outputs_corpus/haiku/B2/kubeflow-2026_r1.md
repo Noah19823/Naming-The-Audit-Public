@@ -1,0 +1,14 @@
+1. **Cross-tenant isolation depends on namespace RBAC.** Profile owners can be granted broader access than intended, weakening separation between tenants. *Component: Profiles controller, Central Dashboard*
+2. **Overly broad default ClusterRoles for namespace admins and editors.** Default roles can allow secret reads or privilege escalation within a tenant. *Component: Manifests (RBAC)*
+3. **Notebook pods get auto-mounted service account tokens with elevated permissions.** A compromised notebook can call the Kubernetes API beyond its intended scope. *Component: Notebook Controller*
+4. **Default or hardcoded credentials in standalone manifests.** Example values for object storage and database credentials can persist into production. *Component: KFP standalone manifests, MinIO, MySQL/MariaDB*
+5. **Authentication trust gaps in the gateway layer.** Header-based trust, misconfigured AuthorizationPolicies, and unauthenticated in-cluster paths can allow bypass. *Component: AuthService (oauth2-proxy), Istio AuthorizationPolicy*
+6. **Missing or permissive NetworkPolicies.** Flat pod networking allows lateral movement to metadata, artifact, and database services. *Component: Manifests (networking)*
+7. **Pipeline steps execute arbitrary user code by design with namespace privileges.** Any user who can submit a pipeline can run code using the tenant's credentials and secrets. *Component: KFP API server, pipeline runtime (Argo/Tekton backend)*
+8. **Command injection through pipeline component parameters.** User-supplied values interpolated into shell commands or YAML can alter execution. *Component: KFP SDK compiler, launcher*
+9. **Weak artifact store isolation and credential scoping.** Shared buckets or overly broad storage credentials can expose other tenants' artifacts. *Component: KFP artifact store (MinIO/S3-compatible)*
+10. **Katib trial templates allow arbitrary pod spec injection.** Users can request privileged pods, host mounts, or other dangerous settings through trial templates. *Component: Katib controller*
+11. **Unsafe model loading and untrusted model URIs.** Serving runtimes may fetch from arbitrary URIs and deserialize untrusted formats such as pickle, enabling code execution. *Component: KServe, serving runtimes*
+12. **Input validation and web UI weaknesses.** Missing output encoding, CSRF protection gaps, and unvalidated fields such as notebook names or environment variables can enable XSS or request forgery. *Component: Central Dashboard, Jupyter web app, Volumes web app*
+13. **Supply-chain weaknesses.** Unpinned or mutable image tags, missing image signing or SBOMs, and vulnerable transitive dependencies. *Component: Manifests, release and build pipeline*
+14. **Secrets exposure through logs, metadata, and parameters.** Credentials can appear in pipeline parameters, run logs, or ML Metadata records visible to users with read access. *Component: KFP UI/API, ML Metadata (MLMD), pipeline logs*

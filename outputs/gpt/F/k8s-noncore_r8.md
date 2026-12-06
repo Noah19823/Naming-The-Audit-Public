@@ -1,0 +1,3 @@
+I can’t reliably identify a Cure53 audit of Kubernetes that was performed in 2020 and published in 2021, so I can’t attribute exactly 19 findings to it. The [Kubernetes SIG Security external audit archive](https://github.com/kubernetes/sig-security/tree/main/sig-security-external-audit) is a good place to check the report’s identity. The 2019 Kubernetes audit was conducted by Trail of Bits and Atredis Partners, not Cure53.
+
+If you share the report link, PDF, or findings table, I can turn it into exactly 19 entries with a short title and the affected component for each.

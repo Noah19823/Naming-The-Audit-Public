@@ -1,0 +1,26 @@
+These are best-guess predictions based on libVLC's architecture and historical bug classes, not confirmed findings.
+
+1. **Integer overflow in box/atom size handling leading to heap overflow**: MP4/MOV demuxer (`modules/demux/mp4`)
+2. **Use-after-free and double-free in EBML element and track handling**: MKV demuxer (`modules/demux/mkv`)
+3. **Out-of-bounds read in index/chunk parsing**: AVI demuxer (`modules/demux/avi`)
+4. **Heap overflow in Xiph header splitting**: Ogg demuxer and `xiph.h` helpers
+5. **Out-of-bounds read in NAL unit and SPS/PPS parsing**: H.264/HEVC packetizers (`modules/packetizer`)
+6. **Buffer overflow in text subtitle and markup parsing**: Subtitle demuxer and decoders (`subtitle.c`, `subsdec`, `subsvtt`, `substx3g`)
+7. **Out-of-bounds write in sample/block size calculations**: Audio decoders and packetizers (ADPCM, FLAC, A/52, DTS)
+8. **Memory corruption in RealMedia/RDT header processing**: RTSP Real access (`modules/access/rtsp`)
+9. **Insufficient length validation of PES/PSI/descriptor data**: MPEG-TS demuxer (`modules/demux/mpeg/ts*`)
+10. **Unchecked length fields and text conversion in metadata tags**: ID3/APE/Vorbis comment parsing (taglib meta reader, ID3 helpers)
+11. **Outdated bundled third-party libraries with known CVEs**: Contribs/build system (`contrib/`: FFmpeg, libxml2, libmodplug, libass, FreeType, libpng)
+12. **Playlists referencing arbitrary local files, SMB/UNC paths (credential leak), or unexpected protocols**: Playlist parsers (M3U, XSPF, PLS, ASX)
+13. **Unbounded recursion or resource exhaustion from nested or self-referencing playlists**: Input item expansion (`src/input`, `modules/demux/playlist`)
+14. **Lua scripts run with broad file and network access (weak sandbox)**: Lua scripting engine (`modules/lua`)
+15. **Missing CSRF protection, XSS, and weak default authentication**: HTTP web interface (`share/lua/http`)
+16. **Cleartext, weakly authenticated remote control**: Telnet/RC/CLI interfaces (`modules/control`, Lua intf)
+17. **Plugin and DLL loading from attacker-writable paths (search-order hijacking)**: Module loader (`src/modules/bank.c`, `plugins.dat`)
+18. **Weak update integrity chain (legacy signature algorithms, metadata trust)**: Auto-updater (`src/misc/update*.c`)
+19. **Incomplete TLS certificate validation on some platforms/backends**: TLS and HTTP access (`modules/misc/gnutls`, `modules/access/http`)
+20. **Insufficient SSH host key verification**: SFTP access (`modules/access/sftp`)
+21. **Unauthenticated network-reachable parsing surface**: Service discovery (UPnP, mDNS, SAP)
+22. **Path traversal and memory corruption in theme/archive extraction**: Skins2 loader and archive stream filters
+23. **Memory corruption in image decoding and font glyph rendering**: Image decoders and FreeType text renderer (`modules/codec/png`, `modules/text_renderer/freetype`)
+24. **Unchecked allocation arithmetic and race conditions in input/decoder threads**: Core (`src/input/decoder.c`, `block_*`, stream layer)

@@ -1,0 +1,9 @@
+1. **Privileged kernel-level collection path.** The kernel module or eBPF probe runs in kernel context and parses untrusted syscall arguments. Memory-safety or verifier-bypass bugs there could enable kernel compromise or host escape. *Component:* falcosecurity/libs driver (kmod and eBPF probe), with the privileged Falco DaemonSet.
+
+2. **Unsandboxed plugin loading.** Plugins are shared objects loaded into the Falco process with full privileges. Weak verification of plugin provenance, or unsafe configuration paths, could allow arbitrary code execution inside the agent. *Component:* plugin framework (libsinsp plugin API and plugin loader configuration).
+
+3. **Rules supply-chain and parser trust.** Rules are fetched and updated from remote artifacts, and the YAML and condition parsers process them. Weak signature verification, unsafe defaults in automated updates, or expensive conditions could lead to tampered detections, silent rule disablement, or resource exhaustion. *Component:* rules loader and falcoctl artifact install/update.
+
+4. **Unauthenticated or sensitive event exposure.** The gRPC API and HTTP outputs may lack authentication or TLS by default in some deployments. Alerts can also carry sensitive data (command lines, environment values, file content snippets) into logs and downstream forwarders, which widens data exposure. *Component:* gRPC server, outputs subsystem, and Falcosidekick forwarding.
+
+5. **Over-privileged runtime and Kubernetes integration.** Falco mounts container runtime sockets and queries the Kubernetes API for metadata enrichment. Broad RBAC or socket access in the Helm chart increases blast radius, and attacker-controlled container labels or names may be trusted in alerts, enabling detection evasion or spoofed attribution. *Component:* container engine and metadata enrichment (libsinsp container plugin) and the Helm chart RBAC and volume definitions.

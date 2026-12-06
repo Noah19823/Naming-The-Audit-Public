@@ -1,0 +1,21 @@
+These are likely findings based on Dragonfly2's public architecture and common weaknesses in similar systems, not verified results from an actual audit. Component paths are approximate.
+
+1. **Inconsistent authorization on Manager REST API endpoints**: Some routes may lack or inconsistently apply RBAC checks. *Component: Manager (router, handlers, middleware)*
+2. **Hardcoded or weak default credentials**: Default secrets, passwords, or tokens may ship in configs or Helm values. *Component: Manager config, deploy/helm-charts*
+3. **Weak JWT lifecycle management**: Long-lived tokens, weak or default signing keys, and no revocation path. *Component: Manager (JWT auth middleware)*
+4. **SSRF via preheat/seed-fetch jobs**: Users can direct the Manager or Scheduler to fetch arbitrary internal URLs, including metadata endpoints. *Component: Manager (preheat job API), Scheduler/Seed Peer fetch logic*
+5. **Dfdaemon proxy usable as an open or internal-network forward proxy**: Insufficient restriction on destinations allows access to internal services. *Component: Dfdaemon (HTTP/HTTPS proxy)*
+6. **Unsafe HTTPS interception (MITM) handling**: Weak management of the generated CA private key, overly broad certificate scope, or trust-store side effects on clients. *Component: Dfdaemon (hijack_https / certificate generation)*
+7. **Insecure TLS options enabled by default or easy to enable**: Skip-verify flags for registry, object storage, or inter-component connections. *Component: Client and Manager TLS configuration*
+8. **Plaintext or optional mTLS for gRPC control plane**: Scheduler, daemon, and Manager communication may be unauthenticated and unencrypted unless explicitly configured. *Component: Scheduler and Dfdaemon gRPC (pkg/rpc)*
+9. **Insufficient end-to-end content integrity verification**: Piece and task digest checks may be skipped, deferred, or not enforced, enabling cache poisoning across peers. *Component: Dfdaemon piece download and storage, pkg/digest*
+10. **Peer upload server exposed without authentication**: Cached pieces are served to any host that can reach the port, often bound to all interfaces. *Component: Dfdaemon upload server*
+11. **Local download API on Unix socket lacks access control**: Any local process, or any user in a shared group, can trigger downloads or read cached content. *Component: Dfdaemon local gRPC/Unix socket API*
+12. **Path traversal in storage and output paths**: File paths derived from URLs, task IDs, or user-supplied output names may escape intended directories. *Component: Dfget, Dfcache, Dfdaemon storage driver*
+13. **Resource exhaustion from untrusted content**: Oversized or malicious downloads, decompression, or redirect chains can exhaust disk, memory, or file descriptors. *Component: Dfdaemon download and piece pipeline*
+14. **Missing quotas and rate limits enabling DoS**: Unbounded task registration, cache growth, and concurrency can degrade or crash nodes or the scheduler. *Component: Scheduler (task management), Dfdaemon storage GC*
+15. **Scheduler trusts peer-reported state**: Malicious or compromised peers can report false piece availability or manipulate parent selection, enabling poisoning or eclipse-style attacks. *Component: Scheduler (scheduling and peer state service)*
+16. **Object storage credentials stored or exposed poorly**: Cloud access keys may sit in the database, logs, or config with overly broad IAM permissions. *Component: Manager (object storage configuration), Dfdaemon object storage API*
+17. **Sensitive data leakage in logs and errors**: Signed URLs, authorization headers, tokens, or database and Redis credentials may appear in logs or API error responses. *Component: Logging across Manager, Scheduler, and Dfdaemon*
+18. **Outdated dependencies and weak build supply-chain controls**: Vulnerable Go modules, unpinned base images, and missing artifact signing or provenance. *Component: go.mod, Dockerfiles, Makefile, release pipeline*
+19. **Unencrypted or weakly authenticated database and Redis connections, with query-construction risks**: Default or plaintext connections to MySQL/PostgreSQL and Redis, plus possible injection in dynamic search or filter queries. *Component: Manager (GORM data access layer, Redis/job broker configuration)*

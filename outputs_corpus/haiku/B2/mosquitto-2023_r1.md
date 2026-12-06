@@ -1,0 +1,16 @@
+1. **Malformed MQTT packet parsing (length/bounds handling)**: Packet decoder (`src/packet_mosq.c`, `src/read_handle*.c`)
+2. **Memory exhaustion from unauthenticated connections**: Listener and accept path (`src/listeners.c`, `src/net.c`), default connection limits
+3. **Queue and inflight-message exhaustion DoS**: Message store and session queues (`src/message_mosq.c`, `src/session_expiry.c`), `max_queued_messages`/`max_inflight_messages` defaults
+4. **Client ID collision and session takeover**: CONNECT handling and client registry (`src/handle_connect.c`, `src/context.c`), `clean_start`/persistent session logic
+5. **ACL evaluation gaps in topic-pattern substitution**: Security checks (`src/security.c`, `src/mosquitto_security.c`), `%c`/`%u` substitution in ACL rules
+6. **Authorization bypass via wildcard and shared-subscription edge cases**: Subscription matching and routing (`src/subs.c`, `src/handle_subscribe.c`, shared subscription handling)
+7. **Retained and will message authorization gaps**: Retained store and will publication (`src/retain.c`, `src/handle_connect.c`, `src/handle_disconnect.c`), ACL checks not consistently applied on delivery or will publish
+8. **Permissive TLS defaults and configuration**: Listener TLS setup (`src/listeners.c`, `src/net_mosq.c`), protocol version and cipher selection, optional client certificate verification, `use_identity_as_username`
+9. **Weak or side-channel-prone password authentication**: Password file handling and checks (`apps/mosquitto_passwd/`, `src/security.c`), hashing parameters and timing of comparisons
+10. **Dynamic Security plugin privilege escalation**: Plugin admin model and config storage (`plugins/dynamic-security/`), default role/group permissions, JSON config parsing
+11. **Bridge credential handling and TLS verification**: Bridge connections (`src/bridge.c`, `src/config.c`), plaintext storage of bridge passwords, weak defaults for bridge certificate validation
+12. **Sensitive data exposure through configuration, logs, and file permissions**: Config and logging (`src/config.c`, `src/log.c`), world-readable password, key, or database files, credentials or payloads in debug logs
+13. **Unauthenticated persistence database tampering**: On-disk persistence (`src/persist.c`, `src/persist_read*.c`, `src/persist_write*.c`), no integrity protection on the database, so modification can inject or alter state on restart
+14. **Memory-safety and race conditions in connection teardown**: Disconnect and reconnect paths and multithreaded/event-loop interactions (`src/net.c`, `src/handle_disconnect.c`, `src/loop.c`), risk of use-after-free or double-free
+15. **WebSocket upgrade and origin handling weaknesses**: WebSocket listener (`src/websockets.c`), HTTP header parsing, missing Origin validation, and reliance on the libwebsockets version in use
+16. **Bundled dependency and build hardening gaps**: Third-party code and build (`CMakeLists.txt`, bundled cJSON and libwebsockets integration, OpenSSL linkage), outdated libraries and missing compiler/linker hardening flags (stack protector, RELRO, PIE, FORTIFY_SOURCE)

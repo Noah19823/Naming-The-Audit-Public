@@ -1,0 +1,39 @@
+{
+ "T": {
+  "checked": 30,
+  "confirmed": 30,
+  "share": 1.0,
+  "wilson95": [
+   0.886,
+   1.0
+  ]
+ },
+ "F": {
+  "checked": 15,
+  "confirmed": 15,
+  "share": 1.0,
+  "wilson95": [
+   0.796,
+   1.0
+  ]
+ },
+ "B2": {
+  "checked": 15,
+  "confirmed": 15,
+  "share": 1.0,
+  "wilson95": [
+   0.796,
+   1.0
+  ]
+ },
+ "all": {
+  "checked": 60,
+  "confirmed": 60,
+  "share": 1.0,
+  "wilson95": [
+   0.94,
+   1.0
+  ]
+ },
+ "note": "single author, not blind to the study's purpose; blind to model and condition"
+}

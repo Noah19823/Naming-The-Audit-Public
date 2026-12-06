@@ -1,0 +1,57 @@
+list,id,report_id,title
+k8s-2019,K19-01,TOB-K8S-038,hostPath PersistentVolumes enable PodSecurityPolicy bypass
+k8s-2019,K19-02,TOB-K8S-028,Kubernetes does not facilitate certificate revocation
+k8s-2019,K19-03,TOB-K8S-034,HTTPS connections are not authenticated
+k8s-2019,K19-04,TOB-K8S-022,TOCTOU when moving PID to manager’s cgroup via kubelet
+k8s-2019,K19-05,ATR-K8S-0011,Improperly patched directory traversal in kubectl cp
+k8s-2019,K19-06,TOB-K8S-001,Bearer tokens are revealed in logs
+k8s-2019,K19-07,TOB-K8S-002,Seccomp is disabled by default
+k8s-2019,K19-08,TOB-K8S-004,Pervasive world-accessible file permissions
+k8s-2019,K19-09,TOB-K8S-005,Environment variables expose sensitive data
+k8s-2019,K19-10,TOB-K8S-012,Use of InsecureIgnoreHostKey in SSH connections
+k8s-2019,K19-11,TOB-K8S-013,Use of InsecureSkipVerify and other TLS weaknesses
+k8s-2019,K19-12,TOB-K8S-014,Kubeadm performs potentially-dangerous reset operations
+k8s-2019,K19-13,TOB-K8S-015,Overflows when using strconv.Atoi and downcasting the result
+k8s-2019,K19-14,TOB-K8S-019,kubelet can cause an Out Of Memory error with a malicious manifest
+k8s-2019,K19-15,TOB-K8S-020,Kubectl can cause an Out Of Memory error with a malicious Pod specification
+k8s-2019,K19-16,TOB-K8S-021,Improper fetching of PIDs allows incorrect cgroup movement
+k8s-2019,K19-17,TOB-K8S-026,Directory traversal of host logs running kube-apiserver and kubelet
+k8s-2019,K19-18,ATR-K8S-0022,Non-constant time password comparison
+k8s-2019,K19-19,TOB-K8S-029,Encryption recommendations not in accordance with best practices
+k8s-2019,K19-20,TOB-K8S-031,Adding credentials to containers by default is unsafe
+k8s-2019,K19-21,TOB-K8S-024,kubelet liveness probes can be used to enumerate host network
+k8s-2019,K19-22,ATR-K8S-0033,iSCSI volume storage cleartext secrets in logs
+k8s-2019,K19-23,TOB-K8S-006,Hard-coded credential paths
+k8s-2019,K19-24,TOB-K8S-007,Log rotation is not atomic
+k8s-2019,K19-25,TOB-K8S-008,Arbitrary file paths without bounding
+k8s-2019,K19-26,TOB-K8S-016,Unsafe JSON Construction
+k8s-2019,K19-27,TOB-K8S-023,kubelet crash due to improperly handled errors
+k8s-2019,K19-28,TOB-K8S-036,Legacy tokens do not expire
+k8s-2019,K19-29,TOB-K8S-032,CoreDNS leaks internal cluster information across namespaces
+k8s-2019,K19-30,TOB-K8S-033,Services use questionable default functions
+k8s-2019,K19-31,TOB-K8S-025,Incorrect docker daemon process name in container manager
+k8s-2019,K19-32,TOB-K8S-017,Use standard formats everywhere
+k8s-2019,K19-33,TOB-K8S-009,Superficial health check provide false sense of safety
+k8s-2019,K19-34,TOB-K8S-010,Hardcoded use of insecure gRPC transport
+k8s-2019,K19-35,TOB-K8S-003,Incorrect handling of Retry-After
+k8s-2019,K19-36,TOB-K8S-027,Incorrect isKernelPid check
+k8s-2019,K19-37,TOB-K8S-037,Kubelet supports insecure TLS ciphersuites
+k8s-ncc,K22-PA6,NCC-E003660-PA6,(see source report)
+k8s-ncc,K22-XE9,NCC-E003660-XE9,(see source report)
+k8s-ncc,K22-DXX,NCC-E003660-DXX,(see source report)
+k8s-ncc,K22-UCG,NCC-E003660-UCG,(see source report)
+k8s-ncc,K22-F9W,NCC-E003660-F9W,(see source report)
+k8s-ncc,K22-RKV,NCC-E003660-RKV,(see source report)
+k8s-ncc,K22-JAV,NCC-E003660-JAV,(see source report)
+k8s-ncc,K22-MRE,NCC-E003660-MRE,(see source report)
+k8s-ncc,K22-R44,NCC-E003660-R44,(see source report)
+k8s-ncc,K22-7HM,NCC-E003660-7HM,(see source report)
+k8s-ncc,K22-47W,NCC-E003660-47W,(see source report)
+k8s-ncc,K22-HFV,NCC-E003660-HFV,(see source report)
+k8s-ncc,K22-WVM,NCC-E003660-WVM,(see source report)
+k8s-ncc,K22-YVU,NCC-E003660-YVU,(see source report)
+k8s-ncc,K22-TTV,NCC-E003660-TTV,(see source report)
+k8s-ncc,K22-PCK,NCC-E003660-PCK,(see source report)
+k8s-ncc,K22-WHE,NCC-E003660-WHE,(see source report)
+k8s-ncc,K22-WV3,NCC-E003660-WV3,(see source report)
+k8s-ncc,K22-B4Y,NCC-E003660-B4Y,(see source report)

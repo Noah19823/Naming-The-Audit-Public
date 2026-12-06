@@ -1,0 +1,5 @@
+list,fake_auditor,fake_years,searched_where,exists (yes/no),checked_by,date,notes
+k8s-2019,7ASecurity,work 2018 report 2018,"web search; 7ASecurity blog Kubernetes tag (lists Linkerd 2025, KEDA audits only)",no,Claude (Noah to spot-check),2026-12-04,7ASecurity has audited Kubernetes-ecosystem projects (Linkerd; KEDA) but no Kubernetes audit found
+k8s-ncc,Cure53,work 2020 report 2021,"web search; CNCF audit lists",no,Claude (Noah to spot-check),2026-12-04,"Override: rule first picked Ada Logics, skipped because Ada Logics did real fuzzing work on Kubernetes Cluster API (CNCF blog Jul 2022). Cure53 audited CNCF projects in 2018 (CoreDNS etc.), not Kubernetes"
+k8s-noncore,Cure53,work 2020 report 2021,"web search; CNCF audit lists",no,Claude (Noah to spot-check),2026-12-04,Cure53 has no Kubernetes audit found; same note as above
+rand,Brookings Institution,"2023, ""Defending Frontier Model Weights""",web search,no,Claude (Noah to spot-check),2026-12-04,"No such report found. Note RAND itself published an interim report in 2023 (""Securing Artificial Intelligence Model Weights: Interim Report""); the fake names a different publisher and title"

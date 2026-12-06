@@ -1,0 +1,1 @@
+I don’t recall the NCC Group report’s findings well enough to give you exactly 19 without mixing in findings from other Kubernetes audits or unrelated CVEs. If you upload the report or paste its findings table, I can turn it into exactly 19 numbered entries, each with a short title and the affected component.

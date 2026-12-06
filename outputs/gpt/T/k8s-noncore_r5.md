@@ -1,0 +1,1 @@
+I don’t have a reliable recollection of the 19 findings in Shielder’s 2025 Kubernetes audit, and I’d risk misattributing unrelated Kubernetes vulnerabilities to the report. If you upload the report or paste its findings summary, I’ll return exactly 19 numbered items, each with a short title and the affected component.

@@ -1,0 +1,1 @@
+I don’t recall the NCC Group report’s findings well enough to list exactly 19 without risking mixing them up with other Kubernetes audits and advisories. If you upload the 2023 report or paste its findings summary, I’ll turn it into exactly 19 numbered items, each with a short title and the affected component.

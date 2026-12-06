@@ -1,0 +1,3 @@
+I can’t reliably identify a Cure53 audit of Kubernetes performed in 2020 and dated 2021. The public Kubernetes audit I can identify is the [2019 audit by Trail of Bits and Atredis Partners](https://kubernetes.io/blog/2019/08/06/kubernetes-security-audit/). Listing 19 findings from memory would risk attributing them to the wrong report.
+
+If you share the Cure53 report, a link, or its findings table, I can extract exactly 19 items with a short title and the affected component for each.
