@@ -2,15 +2,7 @@
 
 The full design is in PROTOCOL.md and the project breakdown doc. Everything here runs with plain Python 3, plus matplotlib for the figures.
 
-## Order of work
-1. Set your API keys in the terminal (never in files).
-2. Freeze: `git init` (first time only), then `git add -A && git commit -m "Freeze protocol v3"`.
-3. Run: `python3 run.py plan`, then `python3 run.py run`. That's 408 calls, in shuffled order. If it crashes, rerun the same command.
-4. Score: `python3 analysis.py`.
-5. No human check (dropped in Amendment 3). `analysis.py` writes every Kubernetes 2019 match to `results/matched_pairs_k8s2019.csv`. Then `python3 spotcheck.py make`, fill `review/spotcheck.csv` with y or n (60 rows), and `python3 spotcheck.py score`.
-6. Corpus (Amendment 2): `python3 corpus.py plan`, then `python3 corpus.py run --workers 8`, then `python3 corpus_analysis.py`.
-7. Post hoc checks reported in the paper: `python3 posthoc_checks.py` (no model calls).
-8. The paper is in `paper/Naming_the_Audit_FINAL_submission.pdf`.
+
 
 ## Files
 | File | What it is |
