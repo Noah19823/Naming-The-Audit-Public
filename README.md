@@ -24,6 +24,7 @@ The full design is in PROTOCOL.md and the project breakdown doc. Everything here
 | posthoc_checks.py | Post hoc checks: Trail of Bits exclusion and first-20 rescoring (Sections 4.2 and 4.5) |
 | run_fast.py | Same calls as run.py, several at a time (used for GPT's remaining calls) |
 | spotcheck.py | 60-pair single-author spot check of scorer matches |
+| second_coder.py | Two independent blind coders on 100 pairs (post hoc) |
 | power_sim.py | Power simulation for the primary test and swap gate, with assumptions |
 | make_lists.py | Generates the fake audits (already run) |
 | pre_existing/ | Pilot tags from before the sprint (not used) |

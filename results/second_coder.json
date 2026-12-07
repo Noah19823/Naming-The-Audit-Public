@@ -1,0 +1,35 @@
+{
+ "coder_A.csv": {
+  "spotcheck": {
+   "answered": 60,
+   "said_same": 59
+  },
+  "near_miss": {
+   "answered": 20,
+   "said_same": 15
+  },
+  "random": {
+   "answered": 20,
+   "said_same": 0
+  }
+ },
+ "coder_B.csv": {
+  "spotcheck": {
+   "answered": 60,
+   "said_same": 58
+  },
+  "near_miss": {
+   "answered": 20,
+   "said_same": 15
+  },
+  "random": {
+   "answered": 20,
+   "said_same": 0
+  }
+ },
+ "agreement": {
+  "rows": 100,
+  "percent_agree": 0.93,
+  "cohens_kappa": 0.82
+ }
+}

@@ -1,0 +1,101 @@
+row,finding_title,model_item,same
+1,Environment variables expose sensitive data,Environment variables expose sensitive data: multiple components,y
+2,Kubectl can cause an Out Of Memory error with a malicious Pod specification,kubectl Out-of-Memory from a malicious Pod specification: kubectl,y
+3,Bearer tokens are revealed in logs,kubelet Out-of-Memory from a malicious manifest (kubelet),n
+4,Incorrect handling of Retry-After,Log rotation is not atomic: kubelet container log manager,n
+5,kubelet can cause an Out Of Memory error with a malicious manifest,Malicious manifest can cause out-of-memory: kubelet,y
+6,Kubelet supports insecure TLS ciphersuites,Insecure TLS cipher suites supported: kubelet,y
+7,Hard-coded credential paths,Hard-coded credential paths: various components,y
+8,Kubectl can cause an Out Of Memory error with a malicious Pod specification,Out-of-memory crash when parsing a malicious server response (kubectl),n
+9,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement. Component: kubelet,y
+10,HTTPS connections are not authenticated,Use of InsecureSkipVerify and other TLS weaknesses (multiple components),n
+11,Overflows when using strconv.Atoi and downcasting the result,Integer overflows from strconv.Atoi with downcasting: multiple components,y
+12,Log rotation is not atomic,Log rotation is not atomic. kubelet (container log manager),y
+13,Non-constant time password comparison,Non-constant-time password comparison. kube-apiserver basic auth.,y
+14,iSCSI volume storage cleartext secrets in logs,iSCSI volume CHAP secrets logged in cleartext: kubelet volume plugins,y
+15,Arbitrary file paths without bounding,"Arbitrary file paths without bounding. Component: multiple (kubelet, kubectl)",y
+16,Non-constant time password comparison,"Pervasive world-accessible file permissions: kubeadm, kubelet",n
+17,Arbitrary file paths without bounding,"User-influenced file paths not bounded or validated: volume plugins, kubelet",n
+18,Kubelet supports insecure TLS ciphersuites,No back-off process for scheduling (low confidence): kube-scheduler,n
+19,Improper fetching of PIDs allows incorrect cgroup movement,kubelet crash due to improperly handled errors: kubelet,n
+20,Hard-coded credential paths,"Use of InsecureSkipVerify and other TLS weaknesses. Component: multiple (kube-apiserver, kubelet, kube-proxy)",n
+21,Kubeadm performs potentially-dangerous reset operations,"kubeadm reset performs dangerous, unconfirmed destructive operations. Component: kubeadm",y
+22,Environment variables expose sensitive data,Secrets exposed through environment variables and command-line arguments. Component: control-plane components / pods,y
+23,Incorrect isKernelPid check,Incorrect isKernelPid check. kubelet (container manager),y
+24,Superficial health check provide false sense of safety,Superficial health checks give false sense of safety: component health endpoints,y
+25,Log rotation is not atomic,Non-atomic log rotation (kubelet container log manager),y
+26,kubelet can cause an Out Of Memory error with a malicious manifest,Log rotation is not atomic. kubelet.,n
+27,Encryption recommendations not in accordance with best practices,Anonymous authentication enabled by default (kubelet / kube-apiserver),n
+28,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go,y
+29,kubelet liveness probes can be used to enumerate host network,kubelet liveness probes can be used to enumerate the host network. kubelet probes,y
+30,Seccomp is disabled by default,hostPath PersistentVolumes bypass PodSecurityPolicy restrictions: PSP admission / volume subsystem,n
+31,Unsafe JSON Construction,"Unsafe JSON construction. Component: kubelet, cloud providers",y
+32,Hard-coded credential paths,Hardcoded credential file paths: Multiple components,y
+33,HTTPS connections are not authenticated,HTTPS connections to kubelets and other components are not server-authenticated. Component: kube-apiserver → kubelet,y
+34,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler,y
+35,Hardcoded use of insecure gRPC transport,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy / volumes,n
+36,Environment variables expose sensitive data,Environment variables expose sensitive data (multiple components),y
+37,Use standard formats everywhere,Use standard formats everywhere (multiple components),y
+38,Pervasive world-accessible file permissions,Overly permissive file and directory permissions. kubelet / kubeadm / volume plugins,y
+39,Superficial health check provide false sense of safety,Superficial health check provides a false sense of safety. Component: kube-apiserver / components' health endpoints,y
+40,Directory traversal of host logs running kube-apiserver and kubelet,"Directory traversal of host logs running kube-apiserver and kubelet (kube-apiserver, kubelet)",y
+41,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PSP / storage),y
+42,Hard-coded credential paths,Hardcoded credential and configuration paths: kubelet / kubeadm / cloud providers,y
+43,Kubelet supports insecure TLS ciphersuites,Kubelet supports insecure TLS cipher suites (kubelet),y
+44,kubelet liveness probes can be used to enumerate host network,Liveness/readiness probes usable to scan the host network (SSRF-like). kubelet probes,y
+45,Directory traversal of host logs running kube-apiserver and kubelet,Directory traversal of host logs running kube-apiserver and kubelet. Component: kube-apiserver / kubelet,y
+46,Environment variables expose sensitive data,Sensitive data exposed through environment variables (Pod spec / kubelet),y
+47,Non-constant time password comparison,Non-constant time password comparison: kube-apiserver (basic auth),y
+48,Arbitrary file paths without bounding,Arbitrary file paths accepted without bounding: kubelet / volume plugins,y
+49,Unsafe JSON Construction,Unsafe JSON construction. Component: kubelet / kubectl,y
+50,Kubernetes does not facilitate certificate revocation,No client certificate revocation support (kube-apiserver authentication),n
+51,iSCSI volume storage cleartext secrets in logs,"Inconsistent, non-standard data and configuration formats (Multiple)",n
+52,Hardcoded use of insecure gRPC transport,Hard-coded insecure gRPC transport over local sockets: kubelet ↔ CRI / device plugins,y
+53,Arbitrary file paths without bounding,Insecure temporary file usage (predictable /tmp paths). kubelet / volume plugins,n
+54,Encryption recommendations not in accordance with best practices,Non-constant-time password comparison. Component: kube-apiserver (basic auth),n
+55,Kubelet supports insecure TLS ciphersuites,kubelet supports insecure TLS cipher suites. Component: kubelet,y
+56,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client logging,y
+57,hostPath PersistentVolumes enable PodSecurityPolicy bypass,CoreDNS leaks internal cluster names to external domains. Component: CoreDNS,n
+58,Superficial health check provide false sense of safety,Superficial health checks give a false sense of health. /healthz endpoints,y
+59,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name in container manager: kubelet,y
+60,Bearer tokens are revealed in logs,Bearer tokens revealed in logs: kube-apiserver / client-go logging,y
+61,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler,y
+62,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass (PodSecurityPolicy / volumes),y
+63,Non-constant time password comparison,Non-constant-time password comparison (kube-apiserver basic auth),y
+64,Kubelet supports insecure TLS ciphersuites,Use of InsecureIgnoreHostKey in SSH connections: kube-apiserver SSH tunneler,n
+65,Incorrect isKernelPid check,Incorrect isKernelPid check: kubelet (container manager),y
+66,TOCTOU when moving PID to manager’s cgroup via kubelet,Improper PID retrieval and parsing from /proc (kubelet container manager),n
+67,kubelet liveness probes can be used to enumerate host network,Kubelet liveness probes can be used to enumerate the host network: kubelet prober,y
+68,Hard-coded credential paths,Hard-coded credential paths: kubeadm / kubelet,y
+69,Non-constant time password comparison,Non-constant-time password comparison: Authentication (basic auth),y
+70,Use of InsecureIgnoreHostKey in SSH connections,Use of InsecureSkipVerify and other TLS weaknesses: multiple components,n
+71,Improper fetching of PIDs allows incorrect cgroup movement,Improper PID fetching allows moving the wrong process into a cgroup. Component: kubelet,y
+72,kubelet can cause an Out Of Memory error with a malicious manifest,Legacy service account tokens never expire: kube-apiserver / token controller,n
+73,Improper fetching of PIDs allows incorrect cgroup movement,Improper fetching of PIDs allows incorrect cgroup movement: kubelet container manager,n
+74,CoreDNS leaks internal cluster information across namespaces,Internal cluster information leaks across namespaces via DNS: CoreDNS / kube-dns,n
+75,Use of InsecureSkipVerify and other TLS weaknesses,Use of InsecureSkipVerify and other TLS weaknesses (Multiple),y
+76,Hardcoded use of insecure gRPC transport,Hardcoded use of insecure gRPC transport (kubelet device plugin / CRI),y
+77,hostPath PersistentVolumes enable PodSecurityPolicy bypass,hostPath PersistentVolumes enable PodSecurityPolicy bypass: PodSecurityPolicy / volumes,y
+78,Incorrect docker daemon process name in container manager,Incorrect Docker daemon process name: kubelet container manager,y
+79,Overflows when using strconv.Atoi and downcasting the result,"Overflows when using strconv.Atoi and downcasting the result: multiple (kubelet, kube-proxy, apiserver)",y
+80,Log rotation is not atomic,Log rotation is not atomic (kubelet),y
+81,Hard-coded credential paths,Legacy service account tokens do not expire (authentication),n
+82,HTTPS connections are not authenticated,"HTTPS connections are not authenticated: kube-apiserver ↔ kubelet, various clients",y
+83,iSCSI volume storage cleartext secrets in logs,Adding credentials to containers by default is unsafe. Component: Service account token automounting,n
+84,Kubelet supports insecure TLS ciphersuites,Kubelet supports insecure TLS cipher suites: kubelet,y
+85,Overflows when using strconv.Atoi and downcasting the result,"Integer overflows from strconv.Atoi results downcast to smaller types (Multiple: kubelet, kubectl, volume code)",y
+86,Encryption recommendations not in accordance with best practices,"Encryption-at-rest options misaligned with best practice (AES-CBC, static keys): kube-apiserver encryption providers",y
+87,Hardcoded use of insecure gRPC transport,Hard-coded insecure plaintext gRPC transport (kubelet CRI / device plugin sockets),y
+88,Kubernetes does not facilitate certificate revocation,No support for certificate revocation: PKI / authentication,y
+89,Kubeadm performs potentially-dangerous reset operations,kubeadm performs potentially dangerous reset operations (kubeadm),y
+90,Encryption recommendations not in accordance with best practices,"Encryption-at-rest recommendations not aligned with best practice (e.g., AES-CBC). kube-apiserver encryption config / etcd",y
+91,Hard-coded credential paths,Hard-coded credential paths (multiple components),y
+92,CoreDNS leaks internal cluster information across namespaces,CoreDNS leaks internal cluster information across namespaces: CoreDNS / cluster DNS,y
+93,iSCSI volume storage cleartext secrets in logs,iSCSI volume storage writes cleartext secrets to logs: iSCSI volume plugin,y
+94,Hardcoded use of insecure gRPC transport,Out-of-memory crash from a maliciously large manifest (kubelet static pod handling),n
+95,Seccomp is disabled by default,Seccomp is disabled by default: kubelet / pod security defaults,y
+96,Kubernetes does not facilitate certificate revocation,Kubernetes does not facilitate certificate revocation (PKI / kube-apiserver),y
+97,Log rotation is not atomic,Non-atomic log rotation: kubelet log manager,y
+98,Improperly patched directory traversal in kubectl cp,Directory traversal via symlinks in kubectl cp (kubectl),y
+99,kubelet can cause an Out Of Memory error with a malicious manifest,kubelet Out-of-Memory via malicious manifest. Component: kubelet,y
+100,Use standard formats everywhere,Use standard formats everywhere: multiple components,y
